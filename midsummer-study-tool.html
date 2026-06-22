@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Midsummer Night's Dream — IGCSE 분석 학습 도구</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#15132b;
+    --night-2:#1d1a38;
+    --panel:#221d42;
+    --panel-2:#2a2450;
+    --moon:#f3eede;
+    --moon-dim:#cfc7b4;
+    --ink:#e9e3d4;
+    --muted:#a39bbf;
+    --violet:#b794e6;   /* 사랑의 묘약 꽃 — 숲 / 마법 */
+    --violet-deep:#7c5db0;
+    --gold:#e0b15a;      /* 아테네 / 질서 / 낮 */
+    --gold-deep:#b88a35;
+    --sage:#7fb59a;      /* 자연 / 숲 */
+    --line:rgba(183,148,230,0.22);
+    --line-gold:rgba(224,177,90,0.28);
+    --serif:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
+    --kr-serif:"Noto Serif KR",serif;
+    --kr-sans:"Noto Sans KR",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1200px 700px at 82% -8%, rgba(124,93,176,0.30), transparent 60%),
+      radial-gradient(900px 600px at 8% 6%, rgba(224,177,90,0.10), transparent 55%),
+      var(--night);
+    color:var(--ink);
+    font-family:var(--kr-sans);
+    line-height:1.7;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* faint stars */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(243,238,222,0.7), transparent),
+      radial-gradient(1px 1px at 70% 20%, rgba(243,238,222,0.5), transparent),
+      radial-gradient(1px 1px at 45% 65%, rgba(243,238,222,0.45), transparent),
+      radial-gradient(1.5px 1.5px at 88% 50%, rgba(243,238,222,0.6), transparent),
+      radial-gradient(1px 1px at 33% 85%, rgba(243,238,222,0.4), transparent),
+      radial-gradient(1px 1px at 60% 78%, rgba(243,238,222,0.5), transparent);
+    opacity:.6;
+  }
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px 90px}
+
+  /* ---------- HERO ---------- */
+  header.hero{position:relative;padding:64px 0 30px;text-align:center}
+  .moon{
+    width:92px;height:92px;border-radius:50%;margin:0 auto 26px;
+    background:radial-gradient(circle at 38% 35%, #fbf7ec, #ece3c9 55%, #d7caa6 100%);
+    box-shadow:0 0 50px 14px rgba(243,238,222,0.28), inset -10px -8px 22px rgba(140,120,80,0.35);
+    position:relative;
+  }
+  .moon::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;
+    background:rgba(160,140,95,0.25);top:24px;left:30px;box-shadow:22px 14px 0 -4px rgba(160,140,95,0.18),10px 40px 0 -6px rgba(160,140,95,0.15)}
+  .eyebrow{font-family:var(--serif);letter-spacing:.42em;text-transform:uppercase;
+    font-size:.74rem;color:var(--violet);margin-bottom:14px}
+  h1.title{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6vw,4.1rem);
+    line-height:1.04;color:var(--moon);letter-spacing:.01em}
+  h1.title .amp{color:var(--gold);font-style:italic}
+  .subtitle{font-family:var(--kr-serif);font-weight:300;color:var(--muted);
+    margin-top:16px;font-size:1.02rem}
+  .credit{font-family:var(--serif);font-style:italic;color:var(--gold);margin-top:6px;letter-spacing:.04em}
+  .hero-quote{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--moon-dim);
+    margin:30px auto 0;max-width:560px;opacity:.92}
+
+  /* ---------- NAV ---------- */
+  .navwrap{position:sticky;top:0;z-index:5;margin:28px -22px 0;
+    background:linear-gradient(180deg,rgba(21,19,43,0.96),rgba(21,19,43,0.82));
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.phasenav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:13px 8px 4px}
+  .ptab{font-family:var(--kr-sans);font-size:.92rem;font-weight:600;color:var(--muted);
+    background:transparent;border:1px solid transparent;border-radius:999px;
+    padding:9px 17px;cursor:pointer;transition:.22s;white-space:nowrap;display:flex;align-items:baseline;gap:7px}
+  .ptab .pi{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--violet);opacity:.8}
+  .ptab:hover{color:var(--moon)}
+  .ptab.active{color:var(--night);background:linear-gradient(135deg,var(--violet),var(--gold));
+    font-weight:700;box-shadow:0 4px 18px rgba(183,148,230,0.35)}
+  .ptab.active .pi{color:var(--night);opacity:.9}
+  .ptab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  nav.subnav{display:flex;justify-content:center;padding:6px 8px 12px}
+  .subgroup{display:none;flex-wrap:wrap;gap:6px;justify-content:center}
+  .subgroup.active{display:flex}
+  .stab{font-family:var(--kr-sans);font-size:.83rem;font-weight:500;color:var(--muted);
+    background:rgba(42,36,80,0.45);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;cursor:pointer;transition:.2s;white-space:nowrap}
+  .stab:hover{color:var(--moon);border-color:var(--violet)}
+  .stab.active{color:var(--moon);background:rgba(124,93,176,0.28);border-color:var(--violet);font-weight:700}
+  .stab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ---------- PANELS ---------- */
+  .panel{display:none;animation:fade .5s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .sec-head{display:flex;align-items:center;gap:14px;margin:46px 0 8px}
+  .flower{flex:0 0 auto;width:26px;height:26px}
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:2rem;color:var(--moon);letter-spacing:.01em}
+  .sec-sub{font-family:var(--kr-serif);font-weight:300;color:var(--muted);margin:0 0 26px 40px;font-size:.96rem}
+
+  .card{background:linear-gradient(160deg,var(--panel),var(--night-2));
+    border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:18px;
+    box-shadow:0 10px 34px rgba(0,0,0,0.28)}
+  .card h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;color:var(--gold);margin-bottom:6px}
+  .card h3 .en{color:var(--violet);font-style:italic;font-weight:500}
+  .card p{color:var(--ink);margin:8px 0;font-size:.97rem}
+  .card p.kr-serif{font-family:var(--kr-serif)}
+  .lead{color:var(--muted);font-size:.95rem;margin-bottom:18px;max-width:760px}
+  strong{color:var(--moon);font-weight:700}
+  em.term{font-style:italic;color:var(--violet);font-weight:500}
+  .quote-inline{font-family:var(--serif);font-style:italic;color:var(--moon-dim)}
+
+  /* world tags */
+  .tag{display:inline-block;font-family:var(--kr-sans);font-size:.72rem;font-weight:700;
+    padding:2px 10px;border-radius:999px;letter-spacing:.02em;vertical-align:middle}
+  .tag.athens{background:rgba(224,177,90,0.16);color:var(--gold);border:1px solid var(--line-gold)}
+  .tag.wood{background:rgba(183,148,230,0.16);color:var(--violet);border:1px solid var(--line)}
+
+  /* structure diagram */
+  .worlds{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  .world{border-radius:16px;padding:22px;position:relative;overflow:hidden}
+  .world.a{background:linear-gradient(160deg,rgba(224,177,90,0.14),rgba(34,29,66,0.6));border:1px solid var(--line-gold)}
+  .world.w{background:linear-gradient(160deg,rgba(124,93,176,0.2),rgba(34,29,66,0.6));border:1px solid var(--line)}
+  .world h4{font-family:var(--serif);font-size:1.3rem;margin-bottom:4px}
+  .world.a h4{color:var(--gold)} .world.w h4{color:var(--violet)}
+  .world .lbl{font-family:var(--kr-sans);font-size:.78rem;color:var(--muted);margin-bottom:12px}
+  .world ul{list-style:none;font-size:.9rem}
+  .world li{padding:5px 0 5px 18px;position:relative;color:var(--ink)}
+  .world li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%}
+  .world.a li::before{background:var(--gold)} .world.w li::before{background:var(--violet)}
+
+  .arc{display:flex;align-items:stretch;gap:0;margin:22px 0 6px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .arc div{flex:1;padding:14px 12px;text-align:center;font-size:.82rem}
+  .arc .s1{background:rgba(224,177,90,0.14)} .arc .s2{background:rgba(124,93,176,0.22)} .arc .s3{background:rgba(224,177,90,0.14)}
+  .arc b{display:block;font-family:var(--serif);font-size:1.05rem;color:var(--moon);margin-bottom:3px}
+  .arc small{color:var(--muted)}
+
+  /* plot list */
+  .plots{display:grid;gap:12px}
+  .plot{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;
+    background:rgba(42,36,80,0.4);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .plot .n{font-family:var(--serif);font-size:1.6rem;color:var(--violet);font-style:italic;line-height:1}
+  .plot b{color:var(--gold);font-family:var(--serif);font-size:1.1rem}
+
+  /* characters */
+  .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .char{background:linear-gradient(160deg,var(--panel),var(--night-2));border:1px solid var(--line);
+    border-radius:14px;padding:18px;transition:.22s}
+  .char:hover{transform:translateY(-3px);border-color:var(--violet);box-shadow:0 12px 28px rgba(124,93,176,0.25)}
+  .char .nm{font-family:var(--serif);font-size:1.25rem;color:var(--moon);font-weight:600}
+  .char .ro{font-size:.78rem;color:var(--muted);margin:2px 0 10px}
+  .char p{font-size:.88rem;color:var(--ink);margin:0}
+  .char .key{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:.92rem;color:var(--violet);
+    border-top:1px dashed var(--line);padding-top:9px}
+
+  /* themes */
+  .theme{border-left:3px solid var(--violet);padding:4px 0 4px 20px;margin-bottom:20px}
+  .theme h3{color:var(--gold);font-family:var(--serif);font-size:1.3rem;margin-bottom:5px}
+  .theme h3 .en{color:var(--violet);font-style:italic;font-weight:500;font-size:1.1rem}
+  .theme p{font-size:.95rem}
+  .theme .ev{margin-top:8px;font-size:.86rem;color:var(--muted)}
+  .theme .ev b{color:var(--sage)}
+
+  /* techniques */
+  .tech{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .tbox{background:rgba(42,36,80,0.45);border:1px solid var(--line);border-radius:13px;padding:18px}
+  .tbox h4{font-family:var(--serif);color:var(--gold);font-size:1.15rem;margin-bottom:4px}
+  .tbox h4 .en{color:var(--violet);font-style:italic;font-weight:500;font-size:.98rem}
+  .tbox p{font-size:.88rem;color:var(--ink)}
+
+  /* quotes — flip cards */
+  .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+  .flip{perspective:1400px;height:230px;cursor:pointer}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+  .flip.on .flip-in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:15px;padding:22px;
+    display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+  .front{background:linear-gradient(160deg,var(--panel-2),var(--night-2))}
+  .front .q{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--moon);line-height:1.4}
+  .front .hint{position:absolute;bottom:14px;left:22px;font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+  .back{background:linear-gradient(160deg,rgba(124,93,176,0.28),var(--night-2));transform:rotateY(180deg);overflow-y:auto}
+  .back .who{font-family:var(--serif);color:var(--gold);font-size:1.05rem;font-weight:600}
+  .back .loc{font-size:.72rem;color:var(--muted);margin-bottom:8px}
+  .back .why{font-size:.84rem;color:var(--ink)}
+  .back .why b{color:var(--violet)}
+
+  /* exam */
+  .ao{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;
+    background:rgba(42,36,80,0.4);border:1px solid var(--line);border-radius:11px;padding:12px 16px;margin-bottom:10px}
+  .ao .b{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.3rem}
+  .ao p{font-size:.9rem;margin:0}
+  .petal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+  .pcell{background:rgba(124,93,176,0.12);border:1px solid var(--line);border-radius:11px;padding:14px;text-align:center}
+  .pcell .L{font-family:var(--serif);font-size:1.7rem;color:var(--violet);font-style:italic}
+  .pcell b{display:block;color:var(--gold);font-size:.9rem;margin:2px 0}
+  .pcell small{color:var(--muted);font-size:.76rem}
+  .note{background:rgba(224,177,90,0.1);border:1px solid var(--line-gold);border-radius:12px;
+    padding:16px 18px;margin-top:16px;font-size:.9rem}
+  .note b{color:var(--gold)}
+
+  /* checklist */
+  .check{background:linear-gradient(160deg,var(--panel),var(--night-2));border:1px solid var(--line);
+    border-radius:14px;padding:8px 8px 8px 8px;margin-bottom:16px}
+  .citem{display:flex;gap:13px;align-items:flex-start;padding:13px 16px;border-radius:10px;
+    cursor:pointer;transition:.18s}
+  .citem:hover{background:rgba(124,93,176,0.1)}
+  .citem + .citem{border-top:1px solid var(--line)}
+  .box{flex:0 0 22px;width:22px;height:22px;border:2px solid var(--violet);border-radius:6px;
+    margin-top:2px;display:flex;align-items:center;justify-content:center;transition:.18s}
+  .citem.done .box{background:var(--violet);border-color:var(--violet)}
+  .box svg{width:13px;height:13px;opacity:0;transition:.18s}
+  .citem.done .box svg{opacity:1}
+  .citem .ct b{color:var(--gold);font-family:var(--serif);font-size:1.05rem}
+  .citem.done .ct{opacity:.55;text-decoration:line-through}
+  .citem .ct p{font-size:.85rem;color:var(--muted);margin:2px 0 0}
+  .progress{font-family:var(--serif);font-style:italic;color:var(--violet);text-align:center;margin:6px 0 18px}
+
+  /* deep reading accordion */
+  .why-intro{font-family:var(--kr-serif);color:var(--muted);max-width:760px;margin-bottom:24px;font-size:.97rem}
+  .acc{background:linear-gradient(160deg,var(--panel),var(--night-2));border:1px solid var(--line);
+    border-radius:14px;margin-bottom:14px;overflow:hidden;transition:.22s}
+  .acc.open{border-color:var(--violet);box-shadow:0 12px 30px rgba(124,93,176,0.22)}
+  .acc-q{display:flex;align-items:center;gap:14px;padding:20px 22px;cursor:pointer}
+  .acc-q .qn{flex:0 0 auto;font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--violet);line-height:1;min-width:30px}
+  .acc-q h3{flex:1;font-family:var(--serif);font-weight:600;font-size:1.28rem;color:var(--gold);margin:0;line-height:1.25}
+  .acc-q .chev{flex:0 0 auto;width:22px;height:22px;color:var(--violet);transition:transform .3s}
+  .acc.open .acc-q .chev{transform:rotate(180deg)}
+  .acc-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .acc.open .acc-a{max-height:680px}
+  .acc-a-in{padding:0 22px 22px 66px}
+  .acc-a p{font-size:.96rem;color:var(--ink);margin:0 0 10px}
+  .acc-a .ex{font-family:var(--kr-serif);font-size:.92rem;color:var(--moon-dim);
+    border-left:3px solid var(--gold);padding:8px 0 8px 16px;margin-top:6px}
+  .acc-a .ex b{color:var(--gold)}
+  @media(max-width:640px){.acc-a-in{padding:0 20px 20px 22px}}
+
+  /* scene dissection */
+  .scene-meta{background:linear-gradient(160deg,rgba(124,93,176,0.2),rgba(34,29,66,0.65));
+    border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:22px}
+  .scene-meta .where{font-family:var(--serif);font-style:italic;color:var(--violet);font-size:1.05rem}
+  .scene-meta h3{font-family:var(--serif);color:var(--moon);font-size:1.6rem;font-weight:600;margin:2px 0 10px}
+  .scene-meta p{font-size:.94rem;color:var(--ink);margin:0}
+  .scene-meta .syn{font-family:var(--kr-serif);color:var(--moon-dim)}
+  .move{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:start;
+    background:linear-gradient(160deg,var(--panel),var(--night-2));border:1px solid var(--line);
+    border-radius:14px;padding:18px 20px;margin-bottom:13px}
+  .move .mlabel{font-family:var(--kr-sans);font-size:.78rem;font-weight:700;color:var(--violet);
+    letter-spacing:.02em;padding-top:3px;text-transform:uppercase}
+  .move .mlabel .step{display:block;font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--gold);text-transform:none;margin-bottom:2px}
+  .anchor{font-family:var(--serif);font-style:italic;color:var(--moon);font-size:1.05rem;
+    border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:0 0 10px}
+  .anchor .spk{display:block;font-family:var(--kr-sans);font-style:normal;font-size:.72rem;color:var(--muted);margin-top:3px}
+  .move .ma{font-size:.93rem;color:var(--ink);margin:0}
+  .move .ma b{color:var(--moon)}
+  @media(max-width:640px){.move{grid-template-columns:1fr;gap:8px}.move .mlabel .step{display:inline;margin-right:8px}}
+
+  /* critical lenses */
+  .lens{background:linear-gradient(160deg,var(--panel),var(--night-2));border:1px solid var(--line);
+    border-left:4px solid var(--violet);border-radius:14px;padding:20px 22px;margin-bottom:15px}
+  .lens h3{font-family:var(--serif);color:var(--gold);font-size:1.35rem;font-weight:600;margin-bottom:3px}
+  .lens h3 .en{color:var(--violet);font-style:italic;font-weight:500;font-size:1.1rem}
+  .lens .row{margin-top:11px}
+  .lens .rl{font-family:var(--kr-sans);font-size:.74rem;font-weight:700;color:var(--sage);letter-spacing:.03em;text-transform:uppercase}
+  .lens .rt{font-size:.93rem;color:var(--ink);margin:2px 0 0}
+  .lens .rt em{font-style:italic;color:var(--violet)}
+  .lens .anchor2{font-family:var(--serif);font-style:italic;color:var(--moon-dim);font-size:.95rem;
+    border-left:2px solid var(--gold);padding-left:12px;margin-top:3px}
+
+  /* reading guide timeline */
+  .passes{position:relative;margin:6px 0 10px;padding-left:6px}
+  .passes::before{content:"";position:absolute;left:32px;top:14px;bottom:30px;width:2px;
+    background:linear-gradient(var(--violet),var(--gold));opacity:.5}
+  .pass{display:grid;grid-template-columns:60px 1fr;gap:18px;align-items:start;margin-bottom:18px;position:relative}
+  .pass .pn{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--night);font-weight:600;
+    background:radial-gradient(circle at 38% 35%,#fbf7ec,#e9d6a8);box-shadow:0 0 22px rgba(243,238,222,0.2);z-index:1}
+  .pass .pc{background:linear-gradient(160deg,var(--panel),var(--night-2));border:1px solid var(--line);
+    border-radius:14px;padding:16px 20px}
+  .pass .pc h4{font-family:var(--serif);color:var(--gold);font-size:1.25rem;font-weight:600;margin-bottom:2px}
+  .pass .pc h4 .en{color:var(--violet);font-style:italic;font-weight:500;font-size:.98rem}
+  .pass .pc p{font-size:.94rem;color:var(--ink);margin:6px 0 0}
+  .watch{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:6px 0 4px}
+  .wbox{background:rgba(124,93,176,0.1);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .wbox b{font-family:var(--serif);color:var(--gold);font-size:1.02rem;display:block;margin-bottom:3px}
+  .wbox p{font-size:.86rem;color:var(--ink);margin:0}
+
+  /* scene switcher */
+  .scene-switch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .ssw{font-family:var(--kr-sans);font-size:.86rem;font-weight:600;color:var(--muted);
+    background:rgba(42,36,80,0.5);border:1px solid var(--line);border-radius:11px;
+    padding:11px 16px;cursor:pointer;transition:.2s;text-align:left}
+  .ssw:hover{color:var(--moon);border-color:var(--violet)}
+  .ssw.on{color:var(--night);background:linear-gradient(135deg,var(--gold),var(--violet));font-weight:700;border-color:transparent}
+  .ssw:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .scene-block{display:none;animation:fade .4s ease}
+  .scene-block.show{display:block}
+
+  /* common-confusion callout */
+  .confuse{background:linear-gradient(160deg,rgba(127,181,154,0.13),rgba(34,29,66,0.6));
+    border:1px solid rgba(127,181,154,0.3);border-left:4px solid var(--sage);
+    border-radius:14px;padding:18px 20px;margin:16px 0}
+  .confuse .ch{display:inline-flex;align-items:center;gap:7px;font-family:var(--kr-sans);
+    font-size:.74rem;font-weight:700;color:var(--sage);letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
+  .confuse .ci{margin:0 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+  .confuse .ci:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .confuse .q{font-family:var(--serif);font-style:italic;color:var(--moon);font-size:1.08rem;margin-bottom:7px}
+  .confuse .x{color:#e0928a;font-weight:700}
+  .confuse .o{color:var(--sage);font-weight:700}
+  .confuse .ci p{font-size:.92rem;color:var(--ink);margin:3px 0 0}
+  .confuse .ci p b{color:var(--gold)}
+  .confuse .ci p .en{font-style:italic;color:var(--violet)}
+
+  /* lovers love-map */
+  .lovemap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 10px}
+  .lm{background:linear-gradient(160deg,var(--panel),var(--night-2));border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
+  .lm.mid{border-color:var(--violet);box-shadow:0 0 22px rgba(124,93,176,0.18)}
+  .lm h4{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--gold);margin-bottom:2px}
+  .lm .stg{font-family:var(--kr-sans);font-size:.72rem;color:var(--muted);margin-bottom:12px}
+  .lm .ln{font-size:.9rem;color:var(--ink);padding:6px 0;border-top:1px solid var(--line)}
+  .lm .ln:first-of-type{border-top:none}
+  .lm .ln .nm{color:var(--moon);font-weight:600}
+  .lm .ln .ar{color:var(--violet);font-weight:700;padding:0 5px}
+  .lm .ln .al{color:var(--muted);font-size:.82rem;display:block;margin-top:1px}
+  .lm .ln.warn .ar{color:#e0928a}
+  .lovemap-note{font-family:var(--kr-serif);font-size:.88rem;color:var(--moon-dim);
+    border-left:3px solid var(--sage);padding:6px 0 6px 14px;margin:4px 0 18px}
+  .lovemap-note b{color:var(--sage)}
+  @media(max-width:640px){.lovemap{grid-template-columns:1fr}}
+
+  /* quote bank builder */
+  .crit-strip{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}
+  .crit-chip{font-family:var(--kr-sans);font-size:.78rem;color:var(--sage);
+    background:rgba(127,181,154,0.12);border:1px solid rgba(127,181,154,0.3);
+    border-radius:999px;padding:6px 13px}
+  .crit-chip b{color:var(--moon)}
+  .qb-form{background:linear-gradient(160deg,var(--panel),var(--night-2));border:1px solid var(--line);
+    border-radius:16px;padding:20px 22px;margin-bottom:20px}
+  .qb-form .fl{display:block;font-family:var(--kr-sans);font-size:.78rem;font-weight:700;
+    color:var(--violet);letter-spacing:.02em;margin:12px 0 5px}
+  .qb-form .fl:first-child{margin-top:0}
+  .qb-form input[type=text],.qb-form textarea,.qb-form select{width:100%;background:rgba(21,19,43,0.7);
+    border:1px solid var(--line);border-radius:10px;color:var(--ink);font-family:var(--kr-sans);
+    font-size:.94rem;padding:11px 14px;transition:.18s}
+  .qb-form input[type=text]:focus,.qb-form textarea:focus,.qb-form select:focus{outline:none;border-color:var(--violet);background:rgba(21,19,43,0.9)}
+  .qb-form input.quote{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--moon)}
+  .qb-form textarea{resize:vertical;min-height:62px;line-height:1.6}
+  .qb-form select{appearance:none;cursor:pointer}
+  .crit-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .cpk{display:inline-flex;align-items:center;gap:7px;font-family:var(--kr-sans);font-size:.82rem;
+    color:var(--muted);background:rgba(42,36,80,0.5);border:1px solid var(--line);border-radius:10px;
+    padding:8px 12px;cursor:pointer;transition:.16s;user-select:none}
+  .cpk:hover{color:var(--moon);border-color:var(--violet)}
+  .cpk.on{color:var(--night);background:linear-gradient(135deg,var(--sage),var(--gold));font-weight:700;border-color:transparent}
+  .qb-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+  .btn{font-family:var(--kr-sans);font-size:.9rem;font-weight:700;border-radius:11px;padding:11px 20px;
+    cursor:pointer;border:1px solid transparent;transition:.2s}
+  .btn-go{background:linear-gradient(135deg,var(--violet),var(--gold));color:var(--night)}
+  .btn-go:hover{box-shadow:0 6px 20px rgba(183,148,230,0.35)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+  .btn-ghost:hover{color:var(--moon);border-color:var(--violet)}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .form-hint{font-size:.8rem;color:var(--muted)}
+
+  .coverage{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 16px;font-family:var(--kr-sans);font-size:.84rem;color:var(--muted)}
+  .coverage .cv{background:rgba(124,93,176,0.12);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .coverage .cv b{color:var(--gold)}
+  .coverage .total b{color:var(--violet)}
+
+  .qb-card{background:linear-gradient(160deg,var(--panel),var(--night-2));border:1px solid var(--line);
+    border-radius:14px;padding:18px 20px;margin-bottom:13px;position:relative}
+  .qb-card.example{border-left:4px solid var(--gold)}
+  .qb-card .ex-badge{position:absolute;top:14px;right:16px;font-family:var(--kr-sans);font-size:.68rem;
+    font-weight:700;color:var(--gold);background:rgba(224,177,90,0.14);border:1px solid var(--line-gold);
+    border-radius:999px;padding:3px 10px}
+  .qb-card .qq{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--moon);line-height:1.4;padding-right:60px}
+  .qb-card .qw{font-family:var(--kr-sans);font-size:.82rem;color:var(--muted);margin:6px 0 10px}
+  .qb-card .qw .grp{color:var(--sage);font-weight:700}
+  .qb-card .qy{font-size:.92rem;color:var(--ink);margin:0 0 12px}
+  .qb-card .qy b{color:var(--gold)}
+  .qb-card .qchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .qb-card .qchip{font-family:var(--kr-sans);font-size:.72rem;color:var(--sage);
+    background:rgba(127,181,154,0.12);border:1px solid rgba(127,181,154,0.3);border-radius:999px;padding:3px 10px}
+  .qb-card .strength{font-family:var(--serif);font-style:italic;font-size:.86rem;margin-left:auto}
+  .qb-card .strength.strong{color:var(--sage)}
+  .qb-card .strength.weak{color:#e0928a}
+  .qb-card .del{position:absolute;bottom:16px;right:16px;background:transparent;border:none;color:var(--muted);
+    font-size:.8rem;cursor:pointer;font-family:var(--kr-sans)}
+  .qb-card .del:hover{color:#e0928a}
+  .qb-empty{text-align:center;color:var(--muted);font-family:var(--kr-serif);padding:24px;font-size:.94rem}
+  #qbExport{width:100%;background:rgba(21,19,43,0.8);border:1px solid var(--line);border-radius:12px;
+    color:var(--ink);font-family:var(--kr-sans);font-size:.85rem;padding:14px;margin-top:12px;
+    min-height:120px;resize:vertical;display:none}
+  .copy-msg{font-size:.82rem;color:var(--sage);margin-left:4px}
+
+  /* learning path map */
+  .pathmap{background:linear-gradient(160deg,rgba(124,93,176,0.16),rgba(34,29,66,0.6));
+    border:1px solid var(--line);border-radius:16px;padding:8px 22px;margin:6px 0 14px}
+  .phase{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:start;
+    padding:18px 0;border-top:1px solid var(--line)}
+  .phase:first-child{border-top:none}
+  .phase .ph-n{display:flex;flex-direction:column;gap:2px}
+  .phase .ph-n .num{font-family:var(--serif);font-style:italic;font-size:1.7rem;color:var(--gold);line-height:1}
+  .phase .ph-n .lab{font-family:var(--kr-sans);font-size:.82rem;font-weight:700;color:var(--violet)}
+  .phase .ph-desc{font-family:var(--kr-serif);font-size:.92rem;color:var(--moon-dim);margin:0 0 9px}
+  .phase .ph-tabs{display:flex;flex-wrap:wrap;gap:7px}
+  .ph-tab{font-family:var(--kr-sans);font-size:.8rem;color:var(--muted);
+    background:rgba(42,36,80,0.55);border:1px solid var(--line);border-radius:999px;
+    padding:5px 13px;cursor:pointer;transition:.16s}
+  .ph-tab:hover{color:var(--night);background:linear-gradient(135deg,var(--violet),var(--gold));font-weight:700;border-color:transparent}
+  .ph-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .transfer-note{font-family:var(--kr-serif);font-size:.93rem;color:var(--ink);
+    border-left:3px solid var(--sage);padding:8px 0 8px 16px;margin:2px 0 26px}
+  .transfer-note b{color:var(--sage)}
+  @media(max-width:640px){.phase{grid-template-columns:1fr;gap:8px}}
+
+  footer{text-align:center;margin-top:60px;padding-top:26px;border-top:1px solid var(--line)}
+  footer p{font-family:var(--serif);font-style:italic;color:var(--moon-dim);font-size:1.05rem}
+  footer small{color:var(--muted);display:block;margin-top:8px;font-family:var(--kr-sans)}
+
+  @media(max-width:640px){
+    .worlds{grid-template-columns:1fr}
+    .arc{flex-direction:column}
+    h1.title{font-size:2.3rem}
+    .navwrap{margin:24px -22px 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .flip-in{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="moon" aria-hidden="true"></div>
+    <div class="eyebrow">작품을 깊이 읽는 법 · 한여름 밤의 꿈으로 연습</div>
+    <h1 class="title">A Midsummer Night's<br><span class="amp">Dream</span></h1>
+    <p class="subtitle">한여름 밤의 꿈 — 어떤 작품에도 쓰는 읽기 근육 기르기</p>
+    <p class="credit">William Shakespeare (c. 1595)</p>
+    <p class="hero-quote">"The course of true love never did run smooth."</p>
+  </header>
+
+  <div class="navwrap">
+    <nav class="phasenav" id="phaseNav">
+      <button class="ptab active" data-p="p1"><span class="pi">1</span>다가가기</button>
+      <button class="ptab" data-p="p2"><span class="pi">2</span>파악하기</button>
+      <button class="ptab" data-p="p3"><span class="pi">3</span>분석하기</button>
+      <button class="ptab" data-p="p4"><span class="pi">4</span>근거 모으기</button>
+      <button class="ptab" data-p="p5"><span class="pi">5</span>넓히고 표현</button>
+    </nav>
+    <nav class="subnav" id="subNav">
+      <div class="subgroup active" data-pg="p1">
+        <button class="stab active" data-t="read">읽기 가이드</button>
+        <button class="stab" data-t="overview">개요 &amp; 구조</button>
+      </div>
+      <div class="subgroup" data-pg="p2">
+        <button class="stab active" data-t="chars">등장인물</button>
+        <button class="stab" data-t="themes">주제</button>
+        <button class="stab" data-t="tech">기법</button>
+      </div>
+      <div class="subgroup" data-pg="p3">
+        <button class="stab active" data-t="deep">깊이 읽기 · 왜?</button>
+        <button class="stab" data-t="checklist">분석 체크리스트</button>
+        <button class="stab" data-t="scene">장면 해부</button>
+      </div>
+      <div class="subgroup" data-pg="p4">
+        <button class="stab active" data-t="quotes">핵심 인용구</button>
+        <button class="stab" data-t="qbank">인용 은행 (연습)</button>
+      </div>
+      <div class="subgroup" data-pg="p5">
+        <button class="stab active" data-t="lens">비평적 관점</button>
+        <button class="stab" data-t="exam">에세이·시험 적용</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section class="panel" id="overview">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>개요 &amp; 구조</h2>
+    </div>
+    <p class="sec-sub">분석의 출발점: 이 희곡은 <strong>네 개의 줄거리</strong>가 <strong>두 개의 세계</strong>를 오가며 짜인다.</p>
+
+    <p class="lead">한여름 밤의 꿈을 읽을 때 가장 먼저 잡아야 할 틀은 <em class="term">구조(structure)</em>입니다. 셰익스피어는 서로 다른 네 무리의 이야기를 교차시키고, 그것을 <strong>아테네(질서)</strong>와 <strong>숲(혼돈·마법)</strong>이라는 두 공간 사이에서 움직이게 합니다. 거의 모든 주제와 효과가 이 구조에서 흘러나오므로, "이 장면은 어느 세계에 있고 어떤 줄거리에 속하나"를 항상 먼저 물어보세요.</p>
+
+    <div class="card">
+      <h3>두 개의 세계 <span class="en">Athens vs. The Wood</span></h3>
+      <div class="worlds">
+        <div class="world a">
+          <h4>Athens</h4>
+          <div class="lbl">질서 · 법 · 낮 · 이성 · 권위</div>
+          <ul>
+            <li>Theseus의 궁정, 법(Egeus의 권리)</li>
+            <li>blank verse(무운시)로 말하는 격식의 세계</li>
+            <li>1막과 5막의 무대 — 시작과 결말의 '액자'</li>
+          </ul>
+        </div>
+        <div class="world w">
+          <h4>The Wood</h4>
+          <div class="lbl">혼돈 · 마법 · 밤 · 욕망 · 변형</div>
+          <ul>
+            <li>요정의 영역, 사랑의 묘약, 뒤바뀐 사랑</li>
+            <li>규칙이 무너지고 정체성이 흔들리는 공간</li>
+            <li>2~4막 — 모든 변화가 일어나는 곳</li>
+          </ul>
+        </div>
+      </div>
+      <p class="kr-serif" style="margin-top:6px;color:var(--muted)">분석 팁 — 인물이 숲에 들어가는 순간 통제력을 잃고, 아테네로 돌아올 때 질서가 회복됩니다. 공간 이동 자체가 '변화'의 신호입니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>희극의 형태 <span class="en">Comedy Structure</span></h3>
+      <p>셰익스피어 희극의 전형적 곡선: <strong>질서 → 혼돈 → 회복(결혼)</strong>. 이 작품은 그 곡선을 거의 교과서처럼 따릅니다.</p>
+      <div class="arc">
+        <div class="s1"><b>Order</b><small>아테네의 법, 막힌 사랑</small></div>
+        <div class="s2"><b>Confusion</b><small>숲 · 묘약 · 뒤바뀐 짝</small></div>
+        <div class="s3"><b>Resolution</b><small>세 쌍의 결혼, 축복</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>네 개의 줄거리 <span class="en">Four interwoven plots</span></h3>
+      <div class="plots">
+        <div class="plot"><span class="n">i</span><div><b>The Court</b> <span class="tag athens">Athens</span><p>Theseus와 Hippolyta의 결혼 준비 — 이야기를 여닫는 <strong>액자(frame)</strong>. 질서와 권위의 목소리.</p></div></div>
+        <div class="plot"><span class="n">ii</span><div><b>The Lovers</b> <span class="tag wood">Wood</span><p>Hermia–Lysander, Helena–Demetrius. 사랑의 비합리성과 혼란이 가장 직접적으로 드러나는 중심 줄거리.</p></div></div>
+        <div class="plot"><span class="n">iii</span><div><b>The Fairies</b> <span class="tag wood">Wood</span><p>Oberon·Titania의 다툼, Puck의 장난, 묘약. 자연 질서의 어긋남이 인간 세계까지 흔든다.</p></div></div>
+        <div class="plot"><span class="n">iv</span><div><b>The Mechanicals</b> <span class="tag athens">Athens</span><p>Bottom 일행의 극중극 <em class="quote-inline">'Pyramus and Thisbe'</em>. 희극·메타연극, 그리고 연인 줄거리의 비극적 가능성을 패러디.</p></div></div>
+      </div>
+    </div>
+
+    <div class="confuse">
+      <div class="ch">✦ 헷갈리기 쉬워요</div>
+      <div class="ci">
+        <div class="q">희극인데 왜 '비극'이 나와요?</div>
+        <p>한여름 밤의 꿈은 <b>희극(comedy)</b>입니다 — 결혼으로 끝나고 질서가 회복되죠. 그런데 직공들이 5막에서 올리는 극중극 <span class="en">'Pyramus and Thisbe'</span>는 연인이 죽는 <b>비극</b>이에요. 셰익스피어는 비극을 <b>일부러 우스꽝스럽게</b> 연출해, 연인들이 숲에서 겪을 뻔한 위험을 가볍게 웃어넘기게 만듭니다. <span class="o">✓</span> "희극이 그 안에 비극을 품고 길들인다"로 기억하세요.</p>
+      </div>
+      <div class="ci">
+        <div class="q">"translated"가 번역이라는 뜻인가요?</div>
+        <p><span class="x">✗</span> 여기서 <span class="en">"thou art translated"</span>의 translated는 '번역'이 아니라 <span class="o">✓ '모습이 바뀌었다(변신했다)'</span>는 뜻입니다. Bottom이 당나귀 머리로 변한 것을 가리켜요 — 작품의 <b>변형(metamorphosis)</b> 모티프와 직결된 단어입니다.</p>
+      </div>
+    </div>
+
+    <div class="note"> &nbsp;IGCSE에서 높은 점수를 받는 답은 "이 장면이 작품 전체에서 어디에 놓이는가"를 보여줍니다. 네 줄거리가 어떻게 서로를 비추는지(예: mechanicals의 우스꽝스러운 비극이 lovers의 진짜 위험을 가볍게 만든다)를 연결하면 단순 줄거리 요약을 넘어선 <strong>구조적 분석</strong>이 됩니다.
+    </div>
+  </section>
+
+  <!-- ===================== READING GUIDE ===================== -->
+  <section class="panel active" id="read">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>읽기 가이드</h2>
+    </div>
+    <p class="sec-sub">상단 <strong>1단계 · 다가가기</strong>의 첫 항목 — 실제로 <strong>텍스트를 읽는 법</strong>입니다.</p>
+    <p class="transfer-note"><b>먼저 —</b> 상단 5단계(다가가기 → 파악하기 → 분석하기 → 근거 모으기 → 넓히고 표현)는 한여름 밤의 꿈만이 아니라 <b>어떤 작품에도 그대로 쓰는 길</b>이에요. 작품만 바꿔 같은 순서로 걸으면 됩니다.</p>
+
+    <div class="sec-head" style="margin-top:30px"><h2 style="font-size:1.5rem">작품을 읽는 3단계</h2></div>
+    <p class="sec-sub" style="margin-left:0">이건 소설이 아니라 <strong>희곡</strong>이에요. 한 번에 다 분석하려 말고, <strong>목적을 바꿔 세 번</strong> 읽으세요. 가능하면 <strong>소리 내어</strong>.</p>
+
+
+    <div class="passes">
+      <div class="pass">
+        <div class="pn">1</div>
+        <div class="pc">
+          <h4>1차 · 줄거리와 재미 <span class="en">for the story</span></h4>
+          <p>분석은 잊고 <b>무슨 일이 벌어지는지</b>만 따라가세요. 모르는 옛 단어엔 멈추지 말고 넘어갑니다. 막이 끝날 때마다 <b>네 갈래의 이야기</b> — 궁정·연인·요정·직공 — 를 각각 한 문장으로 적어두면 구조가 정리돼요. (네 <b>명</b>이 아니라 네 <b>무리</b>예요. '연인' 갈래만 인물이 넷이라 헷갈리기 쉬운데, 그건 한 갈래 안의 네 사람입니다.)</p>
+        </div>
+      </div>
+      <div class="pass">
+        <div class="pn">2</div>
+        <div class="pc">
+          <h4>2차 · 구조와 기법 <span class="en">for the craft</span></h4>
+          <p>이번엔 <b>어떻게</b> 쓰였는지를 봅니다. 장면마다 "<b>아테네인가 숲인가</b>", "<b>운문인가 산문인가</b>"를 표시하고, 반복 이미지(달·밤·꽃·눈·꿈)에 밑줄을 그어요. 장면끼리 <b>대조·평행</b>되는 곳을 찾으면 작품이 '설계물'로 보이기 시작합니다.</p>
+        </div>
+      </div>
+      <div class="pass">
+        <div class="pn">3</div>
+        <div class="pc">
+          <h4>3차 · 분석과 인용 <span class="en">for analysis</span></h4>
+          <p>이제 <b>분석 체크리스트</b>를 들고 핵심 장면을 골라 깊이 파고듭니다. 동시에 짧고 강한 구절을 화자·맥락과 함께 모아 <b>나만의 인용 은행</b>을 쌓으세요. 이게 나중에 글로 풀어낼 재료가 됩니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:30px"><h2 style="font-size:1.5rem">읽으며 챙길 것</h2></div>
+    <div class="watch">
+      <div class="wbox"><b>지금 어느 세계?</b><p>아테네(질서·낮) / 숲(혼돈·밤). 공간이 바뀌면 인물도 바뀝니다.</p></div>
+      <div class="wbox"><b>운문 vs 산문</b><p>형식이 바뀌는 순간을 표시 — 보통 계급·감정의 신호.</p></div>
+      <div class="wbox"><b>반복 이미지</b><p>달·밤·꽃·눈·꿈이 어디서 다시 나오는지 추적.</p></div>
+      <div class="wbox"><b>소리 내어 읽기</b><p>리듬·말장난·웃음은 눈으로만 보면 놓쳐요.</p></div>
+    </div>
+
+    <div class="note">
+      <b>한 줄 요약</b> &nbsp;세 번 읽고(줄거리 → 기법 → 분석), 위 네 가지를 표시하며 읽으면 충분합니다. 세 번째 통과부터는 윗단계 탭들(파악·분석)과 함께 보세요.
+    </div>
+  </section>
+
+  <!-- ===================== CHARACTERS ===================== -->
+  <section class="panel" id="chars">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>등장인물</h2>
+    </div>
+    <p class="sec-sub">분석 포인트 — 인물을 '성격'이 아니라 <strong>주제를 나르는 장치</strong>로 보세요. "이 인물은 무엇을 대표하는가?"</p>
+
+    <div class="chars">
+      <div class="char"><div class="nm">Theseus</div><div class="ro">아테네의 공작 · 질서/이성</div><p>법과 권위의 목소리. 5막의 <em class="quote-inline">"lunatic, lover, poet"</em> 연설로 상상력을 논함.</p><div class="key">대표: 이성 vs. 상상</div></div>
+      <div class="char"><div class="nm">Hippolyta</div><div class="ro">아마존의 여왕 · 정복된 신부</div><p>Theseus에게 전쟁으로 '얻어진' 신부. 결혼·권력·젠더를 읽는 단서.</p><div class="key">대표: 정복으로서의 결혼</div></div>
+      <div class="char"><div class="nm">Hermia</div><div class="ro">연인 · 반항하는 딸</div><p>아버지(Egeus)의 명령과 법에 맞서 사랑을 택함. 작지만 <em class="quote-inline">"fierce"</em>.</p><div class="key">대표: 가부장제에 대한 저항</div></div>
+      <div class="char"><div class="nm">Helena</div><div class="ro">연인 · 자기비하적 사랑</div><p>Demetrius를 쫓으며 <em class="quote-inline">"I am your spaniel"</em>. 짝사랑·낮은 자존감.</p><div class="key">대표: 사랑의 맹목/굴종</div></div>
+      <div class="char"><div class="nm">Lysander</div><div class="ro">연인 · Hermia의 짝</div><p>묘약으로 마음이 뒤집힘. 사랑의 변덕을 몸으로 보여주는 인물.</p><div class="key">대표: 사랑의 불안정성</div></div>
+      <div class="char"><div class="nm">Demetrius</div><div class="ro">연인 · 마지막까지 마법 속</div><p>유일하게 묘약 효과가 풀리지 않은 채 결말을 맞음 — '진짜 사랑'의 모호함.</p><div class="key">대표: 마법 vs. 진심의 경계</div></div>
+      <div class="char"><div class="nm">Egeus</div><div class="ro">Hermia의 아버지</div><p>딸을 처분할 법적 권리를 주장. 아테네 가부장 질서의 화신.</p><div class="key">대표: 부권/사회의 억압</div></div>
+      <div class="char"><div class="nm">Oberon</div><div class="ro">요정의 왕</div><p>질투에서 모든 마법을 작동시키는 설계자. 통제와 조작의 힘.</p><div class="key">대표: 보이지 않는 권력</div></div>
+      <div class="char"><div class="nm">Titania</div><div class="ro">요정의 여왕</div><p>묘약으로 Bottom(당나귀 머리)을 사랑하게 됨 — 사랑의 우스꽝스러움·굴욕.</p><div class="key">대표: 욕망의 비이성</div></div>
+      <div class="char"><div class="nm">Puck / Robin Goodfellow</div><div class="ro">장난꾸러기 요정</div><p><em class="quote-inline">"Lord, what fools these mortals be!"</em> 혼돈의 동력이자 관객의 안내자. 에필로그 담당.</p><div class="key">대표: 혼돈 · 메타연극</div></div>
+      <div class="char"><div class="nm">Bottom</div><div class="ro">직조공 · 광대 인물</div><p>당나귀로 '변형'되지만 자각이 없음. 과한 자신감, 가장 풍부한 희극성.</p><div class="key">대표: 변형 · 환상 vs 현실</div></div>
+      <div class="char"><div class="nm">Quince &amp; 일행</div><div class="ro">직공들(mechanicals)</div><p>극중극을 올리는 아마추어 극단. 언어 실수(malapropism)로 웃음과 연극론을 함께 전달.</p><div class="key">대표: 연극 그 자체에 대한 성찰</div></div>
+    </div>
+
+    <div class="sec-head" style="margin-top:30px"><h2 style="font-size:1.5rem">연인들의 사랑 지도 · 누가 누구를</h2></div>
+    <p class="sec-sub" style="margin-left:0">이 작품에서 가장 헷갈리는 부분. 사랑의 방향이 <strong>세 단계</strong>로 바뀝니다 — 화살표(→)는 짝사랑, 양방향(↔)은 서로 사랑.</p>
+    <div class="lovemap">
+      <div class="lm">
+        <h4>① 처음 · 1막</h4>
+        <div class="stg">아테네 — 막힌 사랑</div>
+        <div class="ln"><span class="nm">Hermia</span><span class="ar">↔</span><span class="nm">Lysander</span><span class="al">서로 사랑(이게 진짜 짝)</span></div>
+        <div class="ln"><span class="nm">Demetrius</span><span class="ar">→</span><span class="nm">Hermia</span><span class="al">일방적 · 아버지가 미는 짝</span></div>
+        <div class="ln"><span class="nm">Helena</span><span class="ar">→</span><span class="nm">Demetrius</span><span class="al">짝사랑 · 외면당함</span></div>
+      </div>
+      <div class="lm mid">
+        <h4>② 묘약 혼돈 · 3막</h4>
+        <div class="stg">숲 — 약이 뒤섞다</div>
+        <div class="ln"><span class="nm">Lysander</span><span class="ar">→</span><span class="nm">Helena</span><span class="al">Puck이 <b>실수로</b> 약을 묻힘</span></div>
+        <div class="ln"><span class="nm">Demetrius</span><span class="ar">→</span><span class="nm">Helena</span><span class="al">Oberon이 약을 묻힘</span></div>
+        <div class="ln warn"><span class="nm">Hermia</span><span class="ar">✗</span><span class="al">둘 다에게 버림받아 혼자</span></div>
+      </div>
+      <div class="lm">
+        <h4>③ 결말 · 4–5막</h4>
+        <div class="stg">아테네 — 세 쌍의 결혼</div>
+        <div class="ln"><span class="nm">Hermia</span><span class="ar">↔</span><span class="nm">Lysander</span><span class="al">해독됨 — 원래대로</span></div>
+        <div class="ln warn"><span class="nm">Helena</span><span class="ar">↔</span><span class="nm">Demetrius</span><span class="al">약이 <b>안 풀린 채</b> 맺어짐</span></div>
+      </div>
+    </div>
+    <p class="lovemap-note"><b>핵심 함정 —</b> 네 연인 중 <b>Demetrius만</b> 끝까지 묘약이 풀리지 않습니다(해독 약초 <span class="quote-inline">Dian's bud</span>는 Lysander에게만 쓰여요). 그래서 "Demetrius의 사랑은 진짜인가, 마법인가?"라는 질문이 남고, 셰익스피어는 이를 <b>일부러 답하지 않습니다</b>. 시험에서 쓰기 좋은 포인트예요.</p>
+
+    <div class="confuse">
+      <div class="ch">✦ 헷갈리기 쉬워요</div>
+      <div class="ci">
+        <div class="q">Hermia와 Helena, 누가 누구죠?</div>
+        <p><b>Hermia</b> = <span class="o">키 작고</span>, 처음에 <b>두 남자 모두에게</b> 사랑받는 쪽. Lysander를 사랑하고 아버지에게 맞섭니다. <b>Helena</b> = <span class="o">키 크고</span>(작중 <span class="quote-inline">"painted maypole"</span>로 놀림받음), 처음엔 <b>아무에게도</b> 사랑받지 못하는 쪽. Demetrius를 짝사랑하죠. <br>👉 기억법: <b>He</b>lena는 <b>He</b>(그, Demetrius)를 쫓아다니지만 외면당하는 인물.</p>
+      </div>
+      <div class="ci">
+        <div class="q">Puck과 Robin Goodfellow는 다른 인물?</div>
+        <p><span class="x">✗ 같은 인물</span>입니다. <span class="o">✓</span> 'Puck'은 장난꾸러기 요정을 뜻하는 일종의 별칭이고, <b>Robin Goodfellow</b>가 그의 이름이에요. 영국 민담 속 장난 요정에서 온 캐릭터입니다.</p>
+      </div>
+      <div class="ci">
+        <div class="q">직공들 이름이랑 극중극 배역이 자꾸 섞여요.</div>
+        <p>실제 인물명 ≠ 그들이 연기하는 <span class="en">'Pyramus and Thisbe'</span> 배역. 정리하면: <b>Bottom</b>→Pyramus(남주인공, 당나귀로 변하는 그 인물), <b>Flute</b>→Thisbe(여주인공을 남자가 연기), <b>Snout</b>→Wall(벽), <b>Snug</b>→Lion(사자), <b>Starveling</b>→Moonshine(달빛), <b>Quince</b>→연출·해설.</p>
+      </div>
+      <div class="ci">
+        <div class="q">두 '왕과 왕비'가 헷갈려요.</div>
+        <p>둘은 <b>거울처럼 짝</b>을 이룹니다. <b>Theseus &amp; Hippolyta</b> = <span class="o">인간</span> 통치자(아테네·낮·질서). <b>Oberon &amp; Titania</b> = <span class="o">요정</span> 통치자(숲·밤·마법). 두 커플 다 '갈등 → 화해'를 거친다는 점에서 평행을 이뤄요.</p>
+      </div>
+      <div class="ci">
+        <div class="q">'changeling boy'는 왜 안 나와요?</div>
+        <p>Oberon과 Titania가 다투는 <b>원인</b>인 인도 소년인데, <span class="o">무대에 등장하지도, 대사도 없습니다</span>. 등장하지 않는데도 요정 세계 전체의 갈등(나아가 자연의 혼란)을 일으키는, 일종의 '보이지 않는 중심'이에요.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:22px"> &nbsp;Hermia ↔ Helena(외모·태도), Theseus/Hippolyta ↔ Oberon/Titania(인간 통치자 ↔ 요정 통치자), 그리고 lovers ↔ mechanicals(진지한 사랑 ↔ 그 사랑의 패러디). 대조는 시험 답안에서 분석을 깊게 만드는 가장 빠른 길입니다.
+    </div>
+  </section>
+
+  <!-- ===================== THEMES ===================== -->
+  <section class="panel" id="themes">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>주제 (Themes)</h2>
+    </div>
+    <p class="sec-sub">각 주제마다 <strong>근거 장면/인용</strong>을 1개씩 묶어 외우면 시험에서 바로 쓸 수 있어요.</p>
+
+    <div class="theme">
+      <h3>사랑의 비합리성 <span class="en">Love &amp; its irrationality</span></h3>
+      <p>이 작품의 중심. 사랑은 변덕스럽고 맹목적이며, 외부의 힘(묘약)으로 손쉽게 뒤바뀝니다. 묘약 = 욕망이 얼마나 임의적인가에 대한 상징적 장치.</p>
+      <p class="ev"><b>근거:</b> Helena의 <em class="quote-inline">"Love looks not with the eyes, but with the mind"</em> / 묘약으로 뒤집히는 네 연인.</p>
+    </div>
+    <div class="theme">
+      <h3>꿈과 현실 · 환상 <span class="en">Dreams vs. Reality</span></h3>
+      <p>밤의 사건들이 '꿈'으로 처리되며, 무엇이 진짜인지 경계가 흐려집니다. 제목과 Puck의 에필로그가 작품 전체를 하나의 꿈으로 감싸요.</p>
+      <p class="ev"><b>근거:</b> 깨어난 연인들의 혼란 / Bottom의 <em class="quote-inline">"I have had a most rare vision"</em> / 에필로그.</p>
+    </div>
+    <div class="theme">
+      <h3>질서와 혼돈 <span class="en">Order vs. Disorder</span></h3>
+      <p>아테네의 법과 요정 세계의 다툼이 평행을 이룹니다. Oberon·Titania의 불화가 계절까지 어지럽힌다는 점에서, 권력의 불화 = 자연 질서의 붕괴.</p>
+      <p class="ev"><b>근거:</b> Titania의 '뒤틀린 계절(distemperature)' 대사 / 아테네 법 → 숲의 혼란 → 결혼으로 회복.</p>
+    </div>
+    <div class="theme">
+      <h3>변형과 정체성 <span class="en">Transformation &amp; Identity</span></h3>
+      <p>Bottom의 당나귀 머리, 연인들의 갑작스런 감정 전환 — 정체성이 얼마나 불안정한지 보여줍니다. <em class="term">metamorphosis</em>가 핵심어.</p>
+      <p class="ev"><b>근거:</b> Bottom의 변신 / 한 인물을 두고 갈리는 연인들의 마음.</p>
+    </div>
+    <div class="theme">
+      <h3>젠더와 권력 <span class="en">Gender &amp; Power</span></h3>
+      <p>Egeus의 부권, 정복된 Hippolyta, 통제하려는 Oberon. 엘리자베스 시대 가부장제를 비추되, Hermia의 저항으로 균열도 보여줍니다.</p>
+      <p class="ev"><b>근거:</b> 1막의 법 장면 / Oberon이 Titania를 '길들이는' 과정 / changeling boy를 둘러싼 다툼.</p>
+    </div>
+    <div class="theme">
+      <h3>상상력과 연극 <span class="en">Imagination &amp; Theatre</span></h3>
+      <p>극중극과 Theseus의 연설은 '연극·상상력이란 무엇인가'를 묻습니다. 메타연극을 통해 관객에게 자기 자신을 보게 만들죠.</p>
+      <p class="ev"><b>근거:</b> <em class="quote-inline">"The lunatic, the lover, and the poet…"</em> / Pyramus and Thisbe 공연 / 에필로그의 직접 호명.</p>
+    </div>
+
+    <div class="confuse">
+      <div class="ch">✦ 헷갈리기 쉬워요</div>
+      <div class="ci">
+        <div class="q">결국 '꿈'은 누가 꾼 건가요?</div>
+        <p>한 사람이 아니라 <b>여러 층</b>으로 겹쳐 있어요. <span class="o">①</span> 네 연인은 숲의 사건을 <b>흐릿한 꿈</b>처럼 기억하고, <span class="o">②</span> Bottom은 자기 변신을 <span class="quote-inline">"Bottom's Dream"</span>이라 부르며, <span class="o">③</span> 마지막에 Puck은 <b>관객에게</b> 이 연극 전체를 한바탕 꿈으로 여기라 청합니다. 즉 '꿈'은 인물 → 작품 → 객석으로 점점 넓어지는 <b>액자 장치</b>예요.</p>
+      </div>
+      <div class="ci">
+        <div class="q">묘약에 걸린 사랑은 '가짜'인가요?</div>
+        <p>작품은 <b>일부러 모호하게</b> 둡니다. Demetrius는 끝까지 약이 풀리지 않은 채 Helena와 맺어지는데, 셰익스피어는 그게 가짜라고도 진짜라고도 <span class="o">말하지 않아요</span>. 바로 그 점이 <b>"사랑이 마법으로 켜질 수 있다면 무엇이 진짜 사랑인가"</b>라는 핵심 질문을 남깁니다 — 답을 적기보다 이 <b>긴장 자체</b>를 짚는 게 좋은 분석입니다.</p>
+      </div>
+    </div>
+
+    <div class="note"> &nbsp;예: "묘약"이라는 한 장치가 <strong>사랑의 비합리성 + 환상 + 변형 + 권력</strong>을 동시에 건드립니다. 하나의 장면을 여러 주제로 읽어내는 연습이 곧 고득점 연습입니다.
+    </div>
+  </section>
+
+  <!-- ===================== TECHNIQUES ===================== -->
+  <section class="panel" id="tech">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>기법 (Dramatic &amp; Language Methods)</h2>
+    </div>
+    <p class="sec-sub">IGCSE의 핵심 질문은 늘 <strong>"How does Shakespeare…"</strong> — 즉 <em class="term">방법(methods)</em>과 <strong>관객에게 주는 효과</strong>입니다.</p>
+
+    <div class="tech">
+      <div class="tbox"><h4>운문 vs. 산문 <span class="en">Verse / Prose</span></h4><p>귀족·연인은 <strong>blank verse(약강 5보격)</strong>로, 직공들은 <strong>prose(산문)</strong>로 말합니다. 말의 형식이 <strong>계급</strong>을 드러내는 장치예요. 요정의 마법 대사는 종종 <strong>운율 있는 2행연(rhyming couplets)</strong>.</p></div>
+      <div class="tbox"><h4>극적 아이러니 <span class="en">Dramatic Irony</span></h4><p>관객은 누가 묘약에 걸렸는지 알지만 인물은 모릅니다. 이 간극이 혼란 장면의 웃음과 긴장을 만듭니다.</p></div>
+      <div class="tbox"><h4>극중극 / 메타연극 <span class="en">Play-within-a-play</span></h4><p>'Pyramus and Thisbe'는 lovers 줄거리의 <strong>비극적 가능성을 패러디</strong>합니다. 연극이 연극을 비추며 관객을 자각시키는 장치.</p></div>
+      <div class="tbox"><h4>이미지: 달·밤·꽃·눈 <span class="en">Imagery</span></h4><p>달빛(변덕·여성성), 밤(무의식·자유), 꽃(love-in-idleness=욕망), 눈/시선(<em class="quote-inline">'love looks…'</em>)이 반복됩니다. 모티프를 추적하세요.</p></div>
+      <div class="tbox"><h4>희극 기법 <span class="en">Comic devices</span></h4><p>직공들의 <strong>malapropism</strong>(말 오용), 슬랩스틱, 착각(mistaken identity), Bottom의 변신 — 웃음의 원천이자 주제 전달 수단.</p></div>
+      <div class="tbox"><h4>공간을 상징으로 <span class="en">Setting as symbol</span></h4><p>숲 = 무의식·욕망·위험, 아테네 = 의식·법. 무대 이동이 곧 심리·도덕 상태의 변화를 의미합니다.</p></div>
+      <div class="tbox"><h4>구조와 평행 <span class="en">Parallel plotting</span></h4><p>네 줄거리가 같은 주제(사랑·통제·환상)를 서로 다른 톤으로 변주. 한 장면을 다른 줄거리와 '겹쳐 읽기'가 핵심.</p></div>
+      <div class="tbox"><h4>제4의 벽 허물기 <span class="en">Epilogue / direct address</span></h4><p>Puck의 마지막 대사 <em class="quote-inline">"If we shadows have offended…"</em>가 관객에게 직접 말 걸며 작품 전체를 '꿈'으로 봉인합니다.</p></div>
+    </div>
+
+    <div class="confuse">
+      <div class="ch">✦ 헷갈리기 쉬워요</div>
+      <div class="ci">
+        <div class="q">묘약은 어쩌다 그렇게 엉켰나요?</div>
+        <p>꽃(<span class="quote-inline">love-in-idleness</span>)의 즙은 <b>깨어나서 처음 본 대상</b>을 사랑하게 만듭니다. 혼란의 원인은 <b>Puck의 실수</b> — Oberon은 "아테네 옷을 입은 남자(Demetrius)"에게 바르라 했는데, Puck이 <span class="o">엉뚱하게 Lysander</span>에게 발라버려요. 그 바람에 두 남자가 모두 Helena를 사랑하게 됩니다.</p>
+      </div>
+      <div class="ci">
+        <div class="q">약은 어떻게 풀리나요? 다 풀리나요?</div>
+        <p>해독에는 <b>다른 약초</b>(<span class="quote-inline">Dian's bud</span>)가 쓰입니다 — 사랑의 묘약과는 별개예요. 이걸로 <span class="o">Titania와 Lysander는 풀립니다.</span> 하지만 <b>Demetrius에게는 쓰지 않아</b> 그는 마법에 걸린 채 결말을 맞죠. "모두 원래대로 돌아왔다"가 아니라는 점 — 이 미세한 차이가 작품 해석의 열쇠입니다.</p>
+      </div>
+    </div>
+
+    <div class="note"> &nbsp;"이건 metaphor다"로 끝내면 점수가 낮습니다. <strong>기법 → 의미 → 관객/연극적 효과</strong>까지 이어야 합니다. 예: "산문은 직공들의 계급을 드러내고(method), 격식 없는 친근함을 만들어(effect) 연인들의 격앙된 운문과 대비된다(structure)."
+    </div>
+  </section>
+
+  <!-- ===================== DEEP READING ===================== -->
+  <section class="panel" id="deep">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>깊이 읽기 · 왜 그렇게 작동하는가</h2>
+    </div>
+    <p class="sec-sub">"무엇을"이 아니라 <strong>"왜"</strong>를 묻는 곳입니다. 장치가 왜 효과적인지, 구조가 왜 그렇게 짜였는지.</p>
+    <p class="why-intro">앞 탭들이 작품의 <em class="term">부품</em>을 보여줬다면, 여기서는 그 부품들이 <strong>왜 그렇게 설계됐는가</strong>를 따집니다. 좋은 분석은 "이건 metaphor다"에서 멈추지 않고 "왜 셰익스피어가 *하필 이 방식*을 택했고, 그게 왜 효과적인가"까지 갑니다. 아래 질문을 <strong>탭해서 펼치기</strong> 전에, 먼저 스스로 답을 떠올려보세요.</p>
+
+    <div id="acc-wrap"></div>
+
+    <div class="note" style="margin-top:24px">
+      <b>이 탭을 쓰는 법</b> &nbsp;질문 제목만 보고 30초간 스스로 설명해본 뒤 펼쳐 비교하세요. "왜"에 답할 수 있게 되면, 어떤 시험 문항이 나와도 같은 논리를 끌어다 쓸 수 있습니다 — 외운 답이 아니라 <strong>이해한 원리</strong>이기 때문입니다.
+    </div>
+  </section>
+
+  <!-- ===================== SCENE DISSECTION ===================== -->
+  <section class="panel" id="scene">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>장면 해부 · 워크드 예시</h2>
+    </div>
+    <p class="sec-sub">두 장면을 같은 <strong>7단계 틀</strong>로 해부했습니다. 하나는 <strong>아테네(질서)</strong>, 하나는 <strong>숲(혼돈)</strong> — 작품의 두 축을 짝으로 보세요.</p>
+
+    <div class="scene-switch" id="sceneSwitch">
+      <button class="ssw on" data-s="s1">Act 1, Sc 1 · 아테네 · 법과 사랑의 출발</button>
+      <button class="ssw" data-s="s2">Act 3, Sc 1 · 숲 · 사랑의 맹목이 정점에</button>
+    </div>
+
+    <!-- ===== Scene block 1: Act 1 Sc 1 ===== -->
+    <div class="scene-block show" id="s1">
+      <div class="scene-meta">
+        <div class="where">Act 1, Scene 1 · 아테네, 낮 · Theseus의 궁정</div>
+        <h3>법이 사랑을 가로막다 — 작품의 출발점</h3>
+        <p class="syn">Theseus와 Hippolyta가 나흘 뒤 결혼을 앞둔 가운데, Egeus가 분노하며 딸 Hermia를 끌고 옵니다. Hermia는 Lysander를 사랑하지만, 아버지는 Demetrius와의 결혼을 강요하며 <b>'아테네의 오랜 법'</b>을 내세웁니다 — 따르지 않으면 죽음 아니면 수녀원. 홀로 남은 두 연인은 <em class="quote-inline">"course of true love"</em>를 한탄하며 숲으로 달아날 계획을 세우고, 짝사랑에 빠진 Helena가 그 계획을 엿듣습니다.</p>
+      </div>
+
+      <div class="move"><div class="mlabel"><span class="step">1</span>위치</div><div>
+        <p class="ma">작품의 <b>첫 장면</b>입니다. 여기서 <b>모든 것이 설정</b>돼요 — 아테네의 법과 권위, 네 연인의 관계, 그리고 풀어야 할 갈등. 무엇보다 이 장면은 <b>'질서'의 상태</b>를 보여줍니다. 이 질서가 숲에서 무너졌다가(2~4막) 결혼으로 회복(5막)되죠. 시작과 끝이 모두 아테네라는 점에서, 이 장면은 작품을 여는 <b>액자(frame)</b>의 한쪽입니다.</p>
+      </div></div>
+
+      <div class="move"><div class="mlabel"><span class="step">2</span>운문 vs 산문</div><div>
+        <p class="ma">이 장면은 전부 <b>격식 있는 무운시(blank verse)</b>로 쓰였습니다. 직공들의 산문은 아직 등장하지 않아요. 이 <b>운문 일색</b> 자체가 아테네라는 세계의 <b>격식·위계·통제</b>를 소리로 전달합니다 — 나중에 숲과 직공들의 헝클어진 말과 대비될 질서의 기준점이죠.</p>
+      </div></div>
+
+      <div class="move"><div class="mlabel"><span class="step">3</span>복선과 설정</div><div>
+        <p class="anchor">"So quick bright things come to confusion."<span class="spk">— Lysander</span></p>
+        <p class="ma">순수한 극적 아이러니보다 <b>복선(foreshadowing)</b>이 핵심입니다. Lysander는 사랑이 <b>그림자처럼 짧고 번개처럼 스러진다</b>고 말하는데, 이 대사는 곧 숲에서 벌어질 <b>'confusion(혼돈)'</b>을 그대로 예고합니다. 관객은 나중에 이 줄을 떠올리게 되죠.</p>
+      </div></div>
+
+      <div class="move"><div class="mlabel"><span class="step">4</span>핵심어 · 이미지</div><div>
+        <p class="anchor">"Love looks not with the eyes, but with the mind."<span class="spk">— Helena</span></p>
+        <p class="ma">두 대사가 작품 전체의 열쇠입니다. Lysander의 <em class="quote-inline">"the course of true love never did run smooth"</em>는 <b>주제문</b>이고, Helena의 위 대사는 <b>사랑의 맹목</b>이라는 핵심 역설을 압축합니다. <b>눈(현실) vs 마음(환상)</b>의 대립 이미지가 여기서 처음 제시돼, 3막의 Titania 장면에서 문자 그대로 실현됩니다.</p>
+      </div></div>
+
+      <div class="move"><div class="mlabel"><span class="step">5</span>주제</div><div>
+        <p class="anchor">"To you your father should be as a god."<span class="spk">— Theseus</span></p>
+        <p class="ma"><b>가부장제·권력·젠더</b>가 전면에 나옵니다. Egeus는 딸을 처분할 법적 권리를 주장하고, Theseus는 아버지를 '신'에 비유하며 그 질서를 승인하죠. 동시에 Theseus가 Hippolyta를 <b>전쟁으로 얻었다</b>는 사실은 결혼=정복이라는 또 다른 층을 더합니다. 그러나 Hermia의 <b>저항</b>은 그 질서의 균열도 함께 보여줘요.</p>
+      </div></div>
+
+      <div class="move"><div class="mlabel"><span class="step">6</span>관객 효과</div><div>
+        <p class="ma">관객은 즉시 <b>연인들 편</b>에 서게 됩니다 — 경직된 법과 분노한 아버지에 맞선 젊은 사랑. 이 <b>공감과 긴장</b>이 희극이 풀어야 할 '문제'를 만들죠. Helena의 마지막 독백은 관객을 그녀의 계획에 <b>공모자</b>로 끌어들여, 다음 혼란을 기대하게 만듭니다.</p>
+      </div></div>
+
+      <div class="move"><div class="mlabel"><span class="step">7</span>전체와 연결</div><div>
+        <p class="ma">이 장면의 <b>법의 위협(죽음·수녀원)</b>이 바로 연인들을 숲으로 내모는 동력입니다. 즉 1막의 질서가 2~4막의 혼돈을 <b>촉발</b>하죠. Helena의 <em class="quote-inline">"with the mind"</em>는 <b>3막 1장</b>(요정 여왕이 당나귀를 사랑하는 장면)에서 무대화되고, 여기서 막힌 사랑은 5막의 <b>세 쌍의 결혼</b>으로 풀립니다. 작품 전체의 <b>출발 신호</b>인 셈.</p>
+      </div></div>
+
+      <div class="note">
+        <b>두 장면을 짝으로 —</b> 이 장면(아테네/질서/낮/법)을 옆 탭의 Act 3 Sc 1(숲/혼돈/밤/마법)과 나란히 두면, 셰익스피어가 <strong>두 세계를 어떻게 대조</strong>시키는지가 한눈에 보입니다. 1장이 던진 <em class="quote-inline">"love looks with the mind"</em>가 3장에서 그대로 실현되는 흐름을 직접 추적해보세요.
+      </div>
+    </div>
+
+    <!-- ===== Scene block 2: Act 3 Sc 1 (existing) ===== -->
+    <div class="scene-block" id="s2">
+
+    <div class="scene-meta">
+      <div class="where">Act 3, Scene 1 · 숲, 한밤중 · Titania의 꽃 침상 곁</div>
+      <h3>Titania, 당나귀 머리의 Bottom과 사랑에 빠지다</h3>
+      <p class="syn">직공들이 숲에서 연극을 연습하던 중, Puck이 Bottom의 머리를 당나귀로 바꿔놓습니다. 동료들은 비명을 지르며 달아나고(<em class="quote-inline">"thou art translated!"</em>), 영문 모르는 Bottom은 겁먹지 않은 척 노래합니다. 그 노래가 묘약에 걸린 요정 여왕 Titania를 깨우고 — 그녀는 깨어나자마자 이 괴물을 향해 <em class="quote-inline">"What angel wakes me?"</em>라고 외칩니다.</p>
+    </div>
+
+    <div class="move">
+      <div class="mlabel"><span class="step">1</span>위치</div>
+      <div>
+        <p class="ma">이 장면은 <b>혼돈이 정점에 이르는 지점</b>입니다. 인간 연인들의 뒤엉킨 사랑(3막 2장)과 <b>평행</b>을 이루며, 같은 시간 숲의 다른 한쪽에서 벌어지죠. 더 중요한 건 이 모든 게 Oberon의 <b>설계</b>라는 점 — Titania를 망신 주어 changeling boy를 빼앗으려는 권력 다툼의 수단입니다. 즉 웃긴 장면이지만 그 밑에는 통제와 굴욕이 깔려 있어요.</p>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="mlabel"><span class="step">2</span>운문 vs 산문</div>
+      <div>
+        <p class="anchor">"What angel wakes me from my flowery bed?"<span class="spk">— Titania (운문)</span></p>
+        <p class="ma">Titania는 서정적인 <b>운문</b>으로, Bottom은 무덤덤한 <b>산문</b>으로 말합니다. 두 형식이 한 무대에서 충돌하면서 부조화가 극대화돼요 — 여왕은 그를 천사·아름다움으로 노래하는데, 정작 그는 <b>현실적인 산문</b>으로 김을 뺍니다(<em class="quote-inline">"reason and love keep little company together"</em>). 형식의 격차가 곧 <b>환상과 현실의 격차</b>를 소리로 들려주는 것.</p>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="mlabel"><span class="step">3</span>극적 아이러니</div>
+      <div>
+        <p class="ma">관객은 두 가지를 압니다 — Titania가 묘약에 걸렸다는 것, 그리고 Bottom이 당나귀 머리라는 것. 하지만 두 인물 다 자기 상태를 모릅니다. 이 <b>이중의 무지</b>가 웃음의 엔진이에요. 우리는 그녀가 보지 못하는 것을 보기 때문에 우월한 위치에서 장면을 내려다보게 됩니다.</p>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="mlabel"><span class="step">4</span>핵심어 · 이미지</div>
+      <div>
+        <p class="anchor">"Bless thee, Bottom! Thou art translated."<span class="spk">— Quince</span></p>
+        <p class="ma"><b>"translated"</b>는 '변형됐다'는 뜻이자, 작품 전체의 <em class="quote-inline">변형(metamorphosis)</em> 모티프를 압축한 단어입니다. Titania의 대사엔 <b>꽃·천사·달빛</b> 이미지가 쏟아지는데, 이 아름다운 언어가 당나귀라는 대상과 충돌하며 <b>그로테스크</b>(우스꽝스러우면서 섬뜩한)를 만들어냅니다.</p>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="mlabel"><span class="step">5</span>주제</div>
+      <div>
+        <p class="ma">이 장면은 <b>"사랑은 눈이 아니라 마음으로 본다"는 명제를 문자 그대로 무대화</b>합니다. 요정 여왕이 괴물을 사랑하는 것 — 사랑의 맹목성이 이보다 더 극단적일 수 없죠. 동시에 <b>변형·환상·권력</b>이 한 장면에 겹칩니다. 한 장면이 네다섯 주제를 동시에 건드리는 전형적인 예입니다.</p>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="mlabel"><span class="step">6</span>관객 효과</div>
+      <div>
+        <p class="ma">일차적으로는 <b>웃음</b> — 위엄 있는 여왕과 당나귀 머리 직조공의 부조화. 그러나 그 밑에는 <b>불편함</b>이 흐릅니다. Titania는 판단력을 빼앗긴 채 조종당하고 있으니까요. 셰익스피어는 관객이 웃으면서도 <b>"사랑이 이렇게 조작될 수 있다면 무엇이 진짜인가"</b>를 느끼게 만듭니다. 순수한 코미디가 아니라 <b>씁쓸함이 섞인 웃음</b>.</p>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="mlabel"><span class="step">7</span>전체와 연결</div>
+      <div>
+        <p class="ma">이 장면은 인간 연인들의 뒤바뀐 사랑을 <b>요정 차원에서 되비춥니다</b> — 묘약의 임의성이라는 같은 원리. 또한 Bottom이 나중에 회상하는 <em class="quote-inline">"Bottom's Dream"</em>(4막 1장)으로 이어져 <b>꿈/현실</b> 주제에 연결되고, Oberon의 승리 → 화해 → 5막의 질서 회복이라는 <b>큰 곡선</b>의 중간 지점이 됩니다. 혼돈의 절정이자, 회복으로 가는 전환점.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>이렇게 쓰면 무엇이 좋은가</b> &nbsp;위 일곱 단계 중 어느 두세 개만 묶어도 완결된 <strong>PETAL 문단</strong>이 나옵니다. 예: 2번(형식)+5번(주제)+6번(효과)을 엮으면 "셰익스피어는 운문과 산문의 충돌로 환상과 현실의 간극을 들려주며(method), 사랑의 맹목을 무대화해(theme) 관객에게 웃음과 불편함을 동시에 안긴다(effect)"가 됩니다.
+    </div>
+    </div><!-- /#s2 -->
+  </section>
+
+  <!-- ===================== CRITICAL LENSES ===================== -->
+  <section class="panel" id="lens">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>비평적 관점 · Critical Lenses</h2>
+    </div>
+    <p class="sec-sub">하나의 작품을 <strong>여러 렌즈</strong>로 읽으면 다른 의미가 드러납니다. 각 관점은 정답이 아니라 <strong>해석의 도구</strong>예요.</p>
+    <p class="why-intro">비평적 관점은 "이렇게 읽어야 한다"는 규칙이 아니라 "이렇게도 읽을 수 있다"는 <em class="term">제안</em>입니다. IGCSE에서 이런 관점을 자연스럽게 끌어오면 <strong>개인적·비평적 반응(AO A)</strong>이 깊어 보여요. 단, 렌즈를 작품에 억지로 씌우지 말고 <strong>반드시 텍스트 근거에 묶어</strong> 쓰세요. 학자들 사이에서도 논쟁적인 독법들이라는 점도 기억하면 좋습니다.</p>
+
+    <div class="lens">
+      <h3>페미니즘 비평 <span class="en">Feminist</span></h3>
+      <div class="row"><div class="rl">이 렌즈가 묻는 것</div><p class="rt">작품이 <em>권력·젠더·여성의 행위성</em>을 어떻게 다루는가? 여성은 통제받는가, 저항하는가?</p></div>
+      <div class="row"><div class="rl">이 작품에서</div><p class="rt">Egeus의 부권, Theseus가 전쟁으로 '얻은' 신부 Hippolyta, Titania를 굴복시켜 아이를 빼앗는 Oberon — 여러 층위의 <b>가부장적 통제</b>가 보입니다. 동시에 Hermia의 저항과 Hermia–Helena의 우정은 그 질서에 난 <b>균열</b>로 읽힐 수 있어요.</p></div>
+      <div class="row"><div class="rl">근거</div><p class="anchor2">Egeus가 딸을 처분할 법적 권리를 주장하는 1막 / Oberon이 changeling boy를 차지하는 결말</p></div>
+    </div>
+
+    <div class="lens">
+      <h3>정신분석 비평 <span class="en">Psychoanalytic</span></h3>
+      <div class="row"><div class="rl">이 렌즈가 묻는 것</div><p class="rt">표면 아래의 <em>무의식·욕망·억압</em>은 무엇인가? 꿈은 무엇을 드러내는가?</p></div>
+      <div class="row"><div class="rl">이 작품에서</div><p class="rt">숲은 낮의 규칙이 풀리고 <b>억눌린 욕망이 분출하는 무의식</b>으로 읽힙니다. 묘약은 통제 불가능한 욕망의 임의성을, Bottom의 변신은 일종의 <b>소원 성취/환상</b>을 상징하죠. '꿈'이라는 틀 자체가 욕망을 안전하게 다루는 장치예요.</p></div>
+      <div class="row"><div class="rl">근거</div><p class="anchor2">밤의 숲에서만 일어나는 감정의 폭주 / Bottom의 <em class="quote-inline">"most rare vision"</em>(4막 1장)</p></div>
+    </div>
+
+    <div class="lens">
+      <h3>마르크스주의 · 계급 비평 <span class="en">Marxist / Class</span></h3>
+      <div class="row"><div class="rl">이 렌즈가 묻는 것</div><p class="rt"><em>계급·노동·권력관계</em>가 텍스트에 어떻게 새겨져 있는가? 누가 누구를 내려다보는가?</p></div>
+      <div class="row"><div class="rl">이 작품에서</div><p class="rt">직공들(mechanicals)은 손으로 일하는 <b>노동 계급</b>입니다. 그들이 <b>산문</b>을 쓰고 귀족은 <b>운문</b>을 쓰는 것부터가 계급의 표지예요. 5막에서 궁정이 직공들의 서툰 연극을 즐기는 구도는 <b>관객/공연, 후원자/예인</b>의 권력관계를 드러냅니다.</p></div>
+      <div class="row"><div class="rl">근거</div><p class="anchor2">운문 vs 산문의 분할 / 궁정이 'Pyramus and Thisbe'를 구경하며 논평하는 5막</p></div>
+    </div>
+
+    <div class="lens">
+      <h3>탈식민·타자화 비평 <span class="en">Postcolonial / Othering</span></h3>
+      <div class="row"><div class="rl">이 렌즈가 묻는 것</div><p class="rt">누가 <em>'타자(the Other)'</em>로 그려지는가? 이국·정복·지배의 흔적은 어디에 있는가?</p></div>
+      <div class="row"><div class="rl">이 작품에서</div><p class="rt">Theseus가 <b>정복한</b> 아마존 여왕 Hippolyta, 그리고 다툼의 핵심인 <b>'Indian boy'</b>(이국에서 온 changeling)는 <b>이국적 타자</b>를 둘러싼 소유와 지배의 모티프로 읽힙니다. 동양적 존재가 욕망과 소유의 대상으로만 존재한다는 점이 단서예요.</p></div>
+      <div class="row"><div class="rl">근거</div><p class="anchor2">Hippolyta 정복을 언급하는 1막 도입 / Titania가 묘사하는 인도 출신 changeling의 내력</p></div>
+    </div>
+
+    <div class="lens">
+      <h3>공연·역사주의 비평 <span class="en">Performance / Historicist</span></h3>
+      <div class="row"><div class="rl">이 렌즈가 묻는 것</div><p class="rt">엘리자베스 시대 <em>무대 관습</em>과 당대 맥락이 의미를 어떻게 빚는가?</p></div>
+      <div class="row"><div class="rl">이 작품에서</div><p class="rt">여성 역을 <b>소년 배우</b>가 연기했다는 사실은 젠더가 <b>'수행(performance)'</b>임을 부각합니다. 맨 무대에서 상상력에 기대던 관습은 극중극의 자기 풍자(벽·달을 일일이 설명하는 직공들)와 직접 연결돼, 셰익스피어가 <b>연극의 작동 원리</b>를 무대 위에서 논하게 만들죠.</p></div>
+      <div class="row"><div class="rl">근거</div><p class="anchor2">직공들이 무대 장치를 과잉 설명하는 5막 / 상상력을 논하는 Theseus·Puck의 메타적 대사</p></div>
+    </div>
+
+    <div class="lens">
+      <h3>생태 비평 <span class="en">Ecocriticism</span></h3>
+      <div class="row"><div class="rl">이 렌즈가 묻는 것</div><p class="rt">인간과 <em>자연·질서</em>의 관계는 어떻게 그려지는가?</p></div>
+      <div class="row"><div class="rl">이 작품에서</div><p class="rt">Titania는 자신과 Oberon의 불화가 <b>계절을 뒤틀고 농작물을 망쳤다</b>고 말합니다(<em class="quote-inline">distemperature</em>). 통치자의 불화가 곧 <b>자연 질서의 붕괴</b>로 번진다는 발상은, 인간 권력과 자연이 분리되지 않았다는 당대 세계관(Great Chain of Being)을 보여줍니다.</p></div>
+      <div class="row"><div class="rl">근거</div><p class="anchor2">뒤틀린 계절을 묘사하는 Titania의 2막 1장 긴 대사</p></div>
+    </div>
+
+    <div class="note">
+      <b>시험에서 쓰는 법</b> &nbsp;한 답안에서 렌즈를 여러 개 나열할 필요는 없어요. 질문에 가장 잘 맞는 <strong>하나</strong>를 골라, <em class="quote-inline">"이 장면은 페미니즘 관점에서 …로도 읽힌다"</em>처럼 <strong>대안적 해석 한 문장</strong>을 덧붙이는 것만으로 충분합니다. 핵심은 항상 — 렌즈보다 <strong>텍스트가 먼저</strong>.
+    </div>
+  </section>
+
+  <!-- ===================== QUOTES ===================== -->
+  <section class="panel" id="quotes">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>핵심 인용구</h2>
+    </div>
+    <p class="sec-sub">카드를 <strong>탭/클릭</strong>하면 화자·맥락·분석 포인트가 나옵니다. 인용구를 가린 채 스스로 설명해보는 자가 점검용이에요.</p>
+
+    <div class="qgrid" id="qgrid"></div>
+
+    <div class="note" style="margin-top:22px">
+      <b>인용은 짧고 정확하게.</b> &nbsp;긴 인용보다 <strong>핵심 단어 한두 개를 문장 안에 끼워 넣는(embedded quotation)</strong> 방식이 IGCSE에서 더 높이 평가됩니다. 예: Helena가 사랑을 눈이 아닌 <em class="quote-inline">"the mind"</em>로 본다고 말할 때… 처럼요.
+    </div>
+  </section>
+
+  <!-- ===================== QUOTE BANK ===================== -->
+  <section class="panel" id="qbank">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>인용 은행 · 직접 만들기</h2>
+    </div>
+    <p class="sec-sub">"마음에 드는 문장"이 아니라 <strong>할 말이 많은 문장</strong>을 고르는 연습. 아래 기준을 체크하며 채워보세요.</p>
+    <p class="why-intro">좋은 인용은 보통 아래 다섯 기준 중 <strong>둘 이상</strong>을 만족합니다. 구절을 넣고 화자·위치와 "왜 골랐나"를 적은 뒤, 해당하는 기준을 눌러보세요. 둘 이상 켜지면 <strong>강한 인용</strong>, 하나뿐이면 보강이 필요하다는 신호예요. (입력한 내용은 이 화면에서만 유지되니, 다 채운 뒤 <strong>내보내기</strong>로 저장하세요.)</p>
+
+    <div class="crit-strip">
+      <span class="crit-chip"><b>① 기법</b> 뜯어볼 장치가 있다</span>
+      <span class="crit-chip"><b>② 핵심어</b> 한두 단어로 떼어 쓸 수 있다</span>
+      <span class="crit-chip"><b>③ 주제</b> 주제와 연결된다</span>
+      <span class="crit-chip"><b>④ 인물</b> 인물을 드러낸다</span>
+      <span class="crit-chip"><b>⑤ 전체 연결</b> 복선·모티프·구조</span>
+    </div>
+
+    <div class="sec-head"><h2 style="font-size:1.4rem">본보기 — 이렇게 채웁니다</h2></div>
+    <div class="qb-card example">
+      <span class="ex-badge">예시</span>
+      <div class="qq">"Love looks not with the eyes, but with the mind."</div>
+      <div class="qw"><span class="grp">연인</span> · Helena · Act 1, Sc 1</div>
+      <p class="qy"><b>왜 골랐나 —</b> '눈 vs 마음'의 <b>대조</b>가 박혀 있고(기법), <span class="quote-inline">"mind"</span> 한 단어로 사랑의 맹목을 말할 수 있으며(핵심어), 3막 Titania 장면의 <b>복선</b>이 된다.</p>
+      <div class="qchips"><span class="qchip">① 기법</span><span class="qchip">② 핵심어</span><span class="qchip">③ 주제</span><span class="qchip">⑤ 전체 연결</span><span class="strength strong">강한 인용 · 4/5</span></div>
+    </div>
+    <div class="qb-card example">
+      <span class="ex-badge">예시</span>
+      <div class="qq">"Lord, what fools these mortals be!"</div>
+      <div class="qw"><span class="grp">요정</span> · Puck · Act 3, Sc 2</div>
+      <p class="qy"><b>왜 골랐나 —</b> Puck의 <b>장난기와 관찰자 위치</b>를 동시에 드러내고(인물), <span class="quote-inline">"fools"</span> 한 단어가 강하며(핵심어), 인간의 어리석음이라는 주제를 메타적으로 짚는다(전체 연결).</p>
+      <div class="qchips"><span class="qchip">② 핵심어</span><span class="qchip">③ 주제</span><span class="qchip">④ 인물</span><span class="qchip">⑤ 전체 연결</span><span class="strength strong">강한 인용 · 4/5</span></div>
+    </div>
+
+    <div class="sec-head" style="margin-top:30px"><h2 style="font-size:1.4rem">내 인용 추가</h2></div>
+    <div class="qb-form">
+      <label class="fl" for="qbQuote">구절 (짧게)</label>
+      <input type="text" id="qbQuote" class="quote" placeholder='예: "So quick bright things come to confusion."' maxlength="180">
+      <label class="fl" for="qbGroup">줄거리 갈래</label>
+      <select id="qbGroup">
+        <option value="궁정">궁정 (Court)</option>
+        <option value="연인" selected>연인 (Lovers)</option>
+        <option value="요정">요정 (Fairies)</option>
+        <option value="직공">직공 (Mechanicals)</option>
+      </select>
+      <label class="fl" for="qbWho">화자 · 위치 (누가, 몇 막 몇 장)</label>
+      <input type="text" id="qbWho" placeholder="예: Lysander · Act 1, Sc 1" maxlength="80">
+      <label class="fl" for="qbWhy">왜 골랐나 (어떤 기법/주제 때문에?)</label>
+      <textarea id="qbWhy" placeholder="예: 사랑이 번개처럼 스러진다는 이미지로 숲의 혼돈을 미리 가리키는 복선."></textarea>
+      <label class="fl">충족하는 기준 (눌러서 켜기)</label>
+      <div class="crit-pick" id="qbCrit">
+        <span class="cpk" data-c="① 기법">① 기법</span>
+        <span class="cpk" data-c="② 핵심어">② 핵심어</span>
+        <span class="cpk" data-c="③ 주제">③ 주제</span>
+        <span class="cpk" data-c="④ 인물">④ 인물</span>
+        <span class="cpk" data-c="⑤ 전체 연결">⑤ 전체 연결</span>
+      </div>
+      <div class="qb-actions">
+        <button class="btn btn-go" id="qbAdd">은행에 추가</button>
+        <span class="form-hint" id="qbHint">구절은 꼭 입력하세요.</span>
+      </div>
+    </div>
+
+    <div class="coverage" id="qbCoverage"></div>
+    <div id="qbList"></div>
+
+    <div class="qb-actions" style="margin-top:8px">
+      <button class="btn btn-ghost" id="qbExportBtn">내보내기 (복사용 텍스트)</button>
+      <button class="btn btn-ghost" id="qbClear">전체 지우기</button>
+      <span class="copy-msg" id="qbCopyMsg"></span>
+    </div>
+    <textarea id="qbExport" readonly></textarea>
+
+    <div class="note">
+      <b>목표는 8~10개</b> &nbsp;많이가 아니라 <strong>잘 쓰이는</strong> 인용을 모으세요. 위 <strong>갈래 표시</strong>를 보며 궁정·연인·요정·직공에 <strong>골고루</strong> 분포시키고, 각 인용으로 "이건 [기법]을 써서 [의미]를 만들고 관객에게 [효과]를 준다"는 한 문장이 바로 나오는지 시험해보세요. 안 나오면 약한 인용입니다.
+    </div>
+  </section>
+
+  <!-- ===================== EXAM ===================== -->
+  <section class="panel" id="exam">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>IGCSE 시험 전략</h2>
+    </div>
+    <p class="sec-sub">문제 유형은 보통 <strong>지문 기반(passage)</strong> 또는 <strong>일반 에세이(essay)</strong> 두 가지입니다.</p>
+
+    <div class="card">
+      <h3>평가 목표 <span class="en">Assessment Objectives</span></h3>
+      <p class="lead">시험관이 보는 것은 '줄거리를 아는가'가 아니라 아래 능력입니다. 답안의 모든 문단이 이 중 하나 이상을 만족해야 해요.</p>
+      <div class="ao"><span class="b">A</span><p><strong>개인적·비평적 이해</strong> — 작품에 대한 자기 해석을 근거와 함께 제시한다.</p></div>
+      <div class="ao"><span class="b">B</span><p><strong>방법 분석</strong> — 언어·구조·형식(연극적 장치)이 <em>어떻게</em> 의미와 효과를 만드는지 설명한다.</p></div>
+      <div class="ao"><span class="b">C</span><p><strong>긴밀한 텍스트 활용</strong> — 적절한 인용을 골라 분석에 녹인다(embedded quotation).</p></div>
+      <div class="ao"><span class="b">D</span><p><strong>관객/공연 인식</strong> — 이것이 '읽는 글'이 아니라 <em>무대 위 희곡</em>임을 의식한다.</p></div>
+      <p style="color:var(--muted);font-size:.84rem;margin-top:10px">※ 시험 보드(Cambridge 0475/0992 vs. Edexcel)에 따라 AO 번호·문항 형식이 조금 다릅니다. 본인 학교가 쓰는 보드의 mark scheme을 꼭 확인하세요.</p>
+    </div>
+
+    <div class="card">
+      <h3>문단 구조 <span class="en">PETAL / PEEL</span></h3>
+      <p>문학 분석 문단을 만드는 뼈대입니다. 특히 <strong>A(분석)</strong>와 <strong>관객 효과</strong>를 빠뜨리지 마세요.</p>
+      <div class="petal">
+        <div class="pcell"><span class="L">P</span><b>Point</b><small>주장(질문에 직접 답)</small></div>
+        <div class="pcell"><span class="L">E</span><b>Evidence</b><small>짧은 인용</small></div>
+        <div class="pcell"><span class="L">T</span><b>Technique</b><small>사용된 기법</small></div>
+        <div class="pcell"><span class="L">A</span><b>Analysis</b><small>효과 + 관객 반응</small></div>
+        <div class="pcell"><span class="L">L</span><b>Link</b><small>질문/주제로 회귀</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>맥락 <span class="en">Context</span></h3>
+      <p>맥락은 '장식'이 아니라 <strong>해석을 깊게 하는 도구</strong>로 쓰세요. 분석과 연결될 때만 가치가 있습니다.</p>
+      <p class="kr-serif" style="color:var(--ink)">· 엘리자베스 시대의 <strong>결혼·가부장제</strong>(아버지의 권리, 여성의 순종) → Egeus·Hermia 장면 해석에 활용<br>· <strong>요정·초자연</strong>에 대한 당대 민간 믿음 → 숲 장면의 긴장감<br>· <strong>대우주의 질서(Great Chain of Being)</strong> → 질서/혼돈 주제와 계절 교란<br>· 엘리자베스 <strong>극장 관습</strong>(남자 배우, 맨 무대, 극중극) → 메타연극 해석</p>
+    </div>
+
+    <div class="note">
+      <b>피해야 할 함정</b> &nbsp;① 줄거리 다시 말하기(retelling) — 분석이 아니라 요약이 되면 점수가 낮습니다. ② 기법 이름만 나열(feature-spotting). ③ 작품이 희곡임을 잊고 '소설처럼' 다루기. ④ 인용을 통째로 길게 베끼기. 항상 <strong>"그래서 관객에게 어떤 효과?"</strong>로 자문하세요.
+    </div>
+  </section>
+
+  <!-- ===================== CHECKLIST ===================== -->
+  <section class="panel" id="checklist">
+    <div class="sec-head">
+      <svg class="flower" viewBox="0 0 24 24" fill="none"><g fill="#b794e6"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="2.4" fill="#e0b15a"/></svg>
+      <h2>지문 분석 체크리스트</h2>
+    </div>
+    <p class="sec-sub">시험에서 지문(passage)을 받았을 때, 분석을 시작하기 전 이 순서대로 점검하세요. <strong>탭하면 체크</strong>됩니다.</p>
+
+    <div class="progress" id="progress"></div>
+    <div class="check" id="check"></div>
+
+    <div class="note">
+      <b>연습 방법</b> &nbsp;아무 장면이나 골라 이 체크리스트를 끝까지 적용해 한 문단을 PETAL로 써보세요. 일주일에 서로 다른 줄거리(연인/요정/직공/궁정)에서 한 장면씩 연습하면, IGCSE 본수업 전에 작품 전체를 분석적으로 훑게 됩니다.
+    </div>
+  </section>
+
+  <footer>
+    <p>"Lord, what fools these mortals be!"</p>
+    <small>한여름 밤의 꿈으로 연습하는 '작품 읽는 법' · 같은 5단계를 다른 작품에도 그대로 적용해보세요.</small>
+  </footer>
+</div>
+
+<script>
+  // ---- two-level navigation (phase → sub-tab → panel) ----
+  const phaseTabs=document.querySelectorAll('.ptab');
+  const subGroups=document.querySelectorAll('.subgroup');
+  const subTabs=document.querySelectorAll('.stab');
+  const panels=document.querySelectorAll('.panel');
+
+  function showPanel(id){
+    panels.forEach(p=>p.classList.remove('active'));
+    const el=document.getElementById(id); if(el) el.classList.add('active');
+  }
+  // sub-tab click → activate within its group, show its panel
+  subTabs.forEach(s=>s.addEventListener('click',()=>{
+    const group=s.closest('.subgroup');
+    group.querySelectorAll('.stab').forEach(x=>x.classList.remove('active'));
+    s.classList.add('active');
+    showPanel(s.dataset.t);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+  // phase click → reveal its sub-group, show whichever sub-tab is active there
+  phaseTabs.forEach(t=>t.addEventListener('click',()=>{
+    phaseTabs.forEach(x=>x.classList.remove('active'));
+    subGroups.forEach(g=>g.classList.remove('active'));
+    t.classList.add('active');
+    const group=document.querySelector('.subgroup[data-pg="'+t.dataset.p+'"]');
+    group.classList.add('active');
+    const current=group.querySelector('.stab.active')||group.querySelector('.stab');
+    showPanel(current.dataset.t);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+
+  // ---- quotes ----
+  const quotes=[
+    {q:'"The course of true love never did run smooth."',who:'Lysander',loc:'Act 1, Sc 1',why:'사랑은 본래 장애와 함께한다는 작품의 <b>중심 명제</b>. 이후 모든 혼란을 예고하는 일종의 주제문이다.'},
+    {q:'"Love looks not with the eyes, but with the mind."',who:'Helena',loc:'Act 1, Sc 1',why:'사랑의 <b>맹목성</b>을 압축. 눈(겉모습)과 마음(상상)의 대립은 작품 전체의 시선·환상 모티프와 연결된다.'},
+    {q:'"Lord, what fools these mortals be!"',who:'Puck',loc:'Act 3, Sc 2',why:'관객을 대신해 인간의 어리석음을 논평하는 <b>메타적 시선</b>. Puck이 혼돈의 관찰자임을 보여준다.'},
+    {q:'"The lunatic, the lover, and the poet / Are of imagination all compact."',who:'Theseus',loc:'Act 5, Sc 1',why:'광인·연인·시인을 한데 묶어 <b>상상력</b>을 논함. 이성의 인물인 Theseus가 환상을 평가하는 아이러니가 있다.'},
+    {q:'"And though she be but little, she is fierce."',who:'Helena (about Hermia)',loc:'Act 3, Sc 2',why:'외모와 기질의 <b>대조</b>. 연인들의 다툼이 신체적 조롱으로 번지는 희극적 절정에서 나온다.'},
+    {q:'"I am your spaniel; and, the more you beat me, I will fawn on you."',who:'Helena',loc:'Act 2, Sc 1',why:'사랑의 <b>굴종과 자기비하</b>를 강아지 이미지로. 젠더·권력·사랑의 맹목을 동시에 건드린다.'},
+    {q:'"Ill met by moonlight, proud Titania."',who:'Oberon',loc:'Act 2, Sc 1',why:'요정 부부의 <b>불화</b>가 시작되는 대사. 달빛 이미지와 권력 다툼이 결합—이 불화가 자연 질서를 어지럽힌다.'},
+    {q:'"If we shadows have offended, / Think but this, and all is mended…"',who:'Puck (Epilogue)',loc:'Act 5, Sc 1',why:'관객에게 직접 말 걸며 작품 전체를 <b>하나의 꿈</b>으로 봉인. 메타연극·꿈/현실 주제의 마침표.'},
+    {q:'"So quick bright things come to confusion."',who:'Lysander',loc:'Act 1, Sc 1',why:'아름다운 것이 순식간에 <b>혼란</b>에 빠진다—희극의 질서→혼돈 구조를 예고하는 복선.'},
+    {q:'"Are you sure / That we are awake? It seems to me / That yet we sleep, we dream."',who:'Demetrius',loc:'Act 4, Sc 1',why:'깨어난 뒤에도 <b>꿈과 현실의 경계</b>를 의심. 작품의 핵심 모티프가 인물의 입으로 직접 발화된다.'}
+  ];
+  const qg=document.getElementById('qgrid');
+  quotes.forEach(o=>{
+    const d=document.createElement('div');d.className='flip';d.tabIndex=0;
+    d.innerHTML=`<div class="flip-in">
+      <div class="face front"><div class="q">${o.q}</div><div class="hint">탭하여 분석 보기 ↻</div></div>
+      <div class="face back"><div class="who">${o.who}</div><div class="loc">${o.loc}</div><div class="why">${o.why}</div></div>
+    </div>`;
+    const flip=()=>d.classList.toggle('on');
+    d.addEventListener('click',flip);
+    d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+    qg.appendChild(d);
+  });
+
+  // ---- deep reading ----
+  const deep=[
+    {q:'왜 "마법의 꽃"이 그토록 강력한 장치인가?',
+     a:'사랑은 눈에 보이지 않습니다. 셰익스피어는 그 보이지 않는 욕망의 <b>임의성</b>을 무대 위에서 눈에 보이게 만들어야 했어요. love-in-idleness 묘약은 바로 그 역할을 합니다 — 사랑이 외부의 사소한 힘으로 켜지고 꺼진다는 것을 시각화하죠. 그래서 이 장치는 단순한 줄거리 도구가 아니라 <b>"사랑은 이성이 아니라 우연"</b>이라는 주제 자체의 구현물입니다.',
+     ex:'결정적 단서 — Demetrius만은 끝까지 해독제를 받지 않습니다. 그의 결혼은 마법 위에 서 있는 셈인데, 셰익스피어는 이를 일부러 풀지 않아요. "진짜 사랑과 마법에 걸린 사랑이 무엇이 다른가?"라는 불편한 질문을 관객에게 남기는 것.'},
+    {q:'왜 숲과 아테네가 단순한 배경이 아닌가?',
+     a:'두 공간은 <b>심리적 지형</b>입니다. 아테네는 법·낮·이성 — 사회가 우리에게 요구하는 자아. 숲은 밤·마법·욕망 — 사회적 통제가 풀리면 드러나는 억눌린 자아예요. 인물들이 숲에서 통제력을 잃는 건 우연이 아니라, <b>밤이 낮의 규칙을 벗겨내기 때문</b>입니다.',
+     ex:'그래서 희극이 "작동"합니다 — 혼돈은 숲 안에 담겼다가, 아테네로 돌아오며 수습됩니다. 위험을 겪되 살아남는 것. 공간 이동 자체가 인물의 도덕·심리 상태 변화를 의미합니다.'},
+    {q:'왜 셰익스피어 희극은 하필 결혼으로 끝나는가?',
+     a:'결혼은 단순한 해피엔딩이 아니라 <b>사회 질서의 회복</b>을 상징합니다. 개인의 욕망(숲에서 폭발한 것)이 공동체의 규칙(아테네)과 화해하는 지점이죠. 비극이 개인의 파멸로 끝난다면, 희극은 공동체가 스스로를 <b>갱신</b>하며 끝납니다.',
+     ex:'세 쌍의 결혼이 동시에 이뤄지는 것도 의미심장합니다. 1막의 막힌 사랑(Egeus의 법) → 숲의 혼돈 → 5막의 다중 결혼. 개인의 어긋남이 공동체 차원의 조화로 봉합되는 구조.'},
+    {q:'왜 직공들의 극중극이 그냥 웃긴 장면이 아닌가?',
+     a:'\'Pyramus and Thisbe\'는 연인들이 <b>겪을 뻔한 비극의 패러디</b>입니다. 관객은 방금 숲에서 진짜로 위험했던 사랑을 우스꽝스러운 버전으로 다시 보며, 안도하는 동시에 "비극과 희극이 종이 한 장 차이"임을 깨닫죠. 게다가 이 장면은 <b>연극에 대한 연극</b>이에요 — 서툰 극은 벽·달을 일일이 설명하지만, 좋은 극은 관객의 상상을 믿습니다.',
+     ex:'즉 셰익스피어는 극중극을 통해 "내 연극은 어떻게 봐야 하는가"를 가르칩니다. 직공들의 실패가 곧 진짜 연극이 무엇인지를 역으로 비추는 거울.'},
+    {q:'왜 Puck의 에필로그가 작품 전체를 바꾸는가?',
+     a:'마지막에 Puck은 이 모든 것을 <b>한바탕 꿈</b>으로 부르며 관객에게 용서를 구합니다. 이 순간 무대와 객석의 경계가 허물어져요 — 등장인물만 꿈을 꾼 게 아니라, <b>관객인 우리도 함께 꿈을 꾼 셈</b>이 됩니다. 제목이 약속한 "꿈"이 작품 전체를 감싸며 닫히는 것.',
+     ex:'이로써 "꿈 vs 현실" 주제가 무대 안에 머물지 않고 객석까지 확장됩니다. 관객을 공범으로 끌어들이는 메타연극의 정점.'},
+    {q:'왜 "사랑은 눈이 아니라 마음으로 본다"가 핵심 역설인가?',
+     a:'Helena의 이 대사에서 "mind"는 이성이 아니라 <b>상상·환상(fancy)</b>을 뜻합니다. 즉 사랑은 객관적 현실(눈)이 아니라 주관적 환상(마음)을 본다는 거예요. 작품은 이 명제를 계속 시험합니다 — 사랑이 고귀한 것인가, 아니면 묘약 한 방울에 뒤집히는 <b>화학적·마법적 사고(accident)</b>인가?',
+     ex:'Titania가 당나귀 머리의 Bottom을 사랑하는 장면이 이 역설의 극단입니다. 마음(환상)이 눈(현실)을 완전히 압도할 때 사랑이 얼마나 우스꽝스럽고 동시에 진지해질 수 있는지를 보여주죠.'},
+    {q:'왜 대조(foil)가 그 자체로 의미를 만드는가?',
+     a:'드라마에서 의미는 <b>관계 속에서</b> 생깁니다. 우리는 한 가지를 그것이 맞세워진 다른 것을 통해 이해해요. Hermia의 당참은 Helena의 굴종과 나란히 놓일 때 선명해지고, 연인들의 진지한 사랑은 직공들의 패러디와 대비될 때 그 위태로움이 드러납니다.',
+     ex:'그래서 "이 인물/장면은 무엇과 짝지어져 있는가"를 묻는 것이 분석의 지름길입니다. 평행과 대조를 짚는 순간, 셰익스피어가 의도적으로 설계한 구조를 읽고 있다는 신호가 됩니다.'}
+  ];
+  const aw=document.getElementById('acc-wrap');
+  deep.forEach((o,i)=>{
+    const el=document.createElement('div');el.className='acc';
+    el.innerHTML=`<div class="acc-q" tabindex="0" role="button" aria-expanded="false">
+        <span class="qn">${i+1}</span>
+        <h3>${o.q}</h3>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="acc-a"><div class="acc-a-in"><p>${o.a}</p><div class="ex"><b>더 깊이 —</b> ${o.ex}</div></div></div>`;
+    const head=el.querySelector('.acc-q');
+    const toggle=()=>{const open=el.classList.toggle('open');head.setAttribute('aria-expanded',open);};
+    head.addEventListener('click',toggle);
+    head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+    aw.appendChild(el);
+  });
+
+  // ---- scene switcher ----
+  const sceneSwitch=document.getElementById('sceneSwitch');
+  if(sceneSwitch){
+    const sbtns=sceneSwitch.querySelectorAll('.ssw');
+    sbtns.forEach(b=>b.addEventListener('click',()=>{
+      sbtns.forEach(x=>x.classList.remove('on'));
+      document.querySelectorAll('.scene-block').forEach(p=>p.classList.remove('show'));
+      b.classList.add('on');
+      document.getElementById(b.dataset.s).classList.add('show');
+    }));
+  }
+
+  // ---- quote bank builder ----
+  (function(){
+    const bank=[];
+    const critEls=document.querySelectorAll('#qbCrit .cpk');
+    critEls.forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
+    const $=id=>document.getElementById(id);
+    const groups=['궁정','연인','요정','직공'];
+
+    function clearForm(){
+      $('qbQuote').value='';$('qbWho').value='';$('qbWhy').value='';
+      critEls.forEach(c=>c.classList.remove('on'));
+    }
+    function escapeHtml(s){return (s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+
+    function render(){
+      // coverage
+      const cov=$('qbCoverage');
+      if(bank.length===0){cov.innerHTML='';}
+      else{
+        let html='';
+        groups.forEach(g=>{const n=bank.filter(b=>b.group===g).length; if(n) html+=`<span class="cv">${g} <b>${n}</b></span>`;});
+        html+=`<span class="cv total">합계 <b>${bank.length}</b> / 권장 8~10</span>`;
+        cov.innerHTML=html;
+      }
+      // list
+      const list=$('qbList');
+      if(bank.length===0){list.innerHTML='<div class="qb-empty">아직 모은 인용이 없어요. 위 양식으로 첫 인용을 추가해보세요.</div>';return;}
+      list.innerHTML=bank.map((b,i)=>{
+        const strong=b.crit.length>=2;
+        const chips=b.crit.map(c=>`<span class="qchip">${escapeHtml(c)}</span>`).join('');
+        const badge=b.crit.length===0
+          ? '<span class="strength weak">기준 미선택 · 보강 필요</span>'
+          : (strong?`<span class="strength strong">강한 인용 · ${b.crit.length}/5</span>`
+                   :`<span class="strength weak">보강 필요 · ${b.crit.length}/5</span>`);
+        const q=escapeHtml(b.quote);
+        const who=escapeHtml(b.who)||'<span style="opacity:.5">화자·위치 미입력</span>';
+        const why=b.why?`<p class="qy"><b>왜 골랐나 —</b> ${escapeHtml(b.why)}</p>`:'';
+        return `<div class="qb-card">
+          <div class="qq">${q}</div>
+          <div class="qw"><span class="grp">${escapeHtml(b.group)}</span> · ${who}</div>
+          ${why}
+          <div class="qchips">${chips}${badge}</div>
+          <button class="del" data-i="${i}">삭제</button>
+        </div>`;
+      }).join('');
+      list.querySelectorAll('.del').forEach(btn=>btn.addEventListener('click',()=>{
+        bank.splice(+btn.dataset.i,1);render();syncExport();
+      }));
+    }
+
+    function syncExport(){
+      const ta=$('qbExport');
+      if(ta.style.display==='none'||ta.style.display==='')return;
+      ta.value=buildText();
+    }
+    function buildText(){
+      if(bank.length===0)return '아직 모은 인용이 없습니다.';
+      return '◆ 나의 인용 은행 — 한여름 밤의 꿈\n\n'+bank.map((b,i)=>
+        `${i+1}. "${b.quote}"\n   - 화자·위치: ${b.who||'(미입력)'}  | 갈래: ${b.group}\n   - 왜 골랐나: ${b.why||'(미입력)'}\n   - 기준: ${b.crit.join(', ')||'(미선택)'}`
+      ).join('\n\n');
+    }
+
+    $('qbAdd').addEventListener('click',()=>{
+      const quote=$('qbQuote').value.trim();
+      const hint=$('qbHint');
+      if(!quote){hint.textContent='구절을 먼저 입력하세요.';hint.style.color='#e0928a';return;}
+      hint.textContent='구절은 꼭 입력하세요.';hint.style.color='';
+      bank.push({
+        quote, who:$('qbWho').value.trim(), why:$('qbWhy').value.trim(),
+        group:$('qbGroup').value,
+        crit:[...critEls].filter(c=>c.classList.contains('on')).map(c=>c.dataset.c)
+      });
+      clearForm();render();syncExport();
+      $('qbQuote').focus();
+    });
+    $('qbQuote').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('qbAdd').click();}});
+
+    $('qbExportBtn').addEventListener('click',()=>{
+      const ta=$('qbExport');const msg=$('qbCopyMsg');
+      ta.style.display='block';ta.value=buildText();ta.focus();ta.select();
+      try{
+        navigator.clipboard.writeText(ta.value).then(
+          ()=>{msg.textContent='클립보드에 복사됐어요.';},
+          ()=>{msg.textContent='아래 칸에서 직접 복사하세요 (Ctrl/Cmd+C).';}
+        );
+      }catch(e){msg.textContent='아래 칸에서 직접 복사하세요 (Ctrl/Cmd+C).';}
+      setTimeout(()=>{msg.textContent='';},4000);
+    });
+    $('qbClear').addEventListener('click',()=>{
+      if(bank.length&&!confirm('모은 인용을 모두 지울까요?'))return;
+      bank.length=0;render();$('qbExport').value='';$('qbExport').style.display='none';
+    });
+
+    render();
+  })();
+
+  // ---- checklist ----
+  const items=[
+    {t:'누가, 누구에게, 어디서?',d:'화자·청자·작품 내 위치(어느 막/줄거리/세계)를 먼저 파악한다.'},
+    {t:'운문인가 산문인가?',d:'형식이 계급·감정·상황을 어떻게 드러내는지 본다(blank verse / prose / couplet).'},
+    {t:'핵심 단어와 이미지',d:'달·밤·꽃·눈·꿈 등 반복 모티프와 의미 있는 어휘를 표시한다.'},
+    {t:'사용된 극적 기법',d:'극적 아이러니·대조·방백·무대 지시문·극중극 등을 찾는다.'},
+    {t:'어떤 주제를 전개하나?',d:'이 장면이 사랑·환상·질서/혼돈·권력 중 무엇을 밀고 나가는지 연결한다.'},
+    {t:'관객에게 주는 효과',d:'웃음·긴장·동정·아이러니 — 무대 위 공연으로서 어떤 반응을 끌어내는가?'},
+    {t:'작품 전체와의 연결',d:'다른 줄거리·앞뒤 장면과 어떻게 평행/대조되는지 한 문장으로 정리한다.'}
+  ];
+  const c=document.getElementById('check');
+  const prog=document.getElementById('progress');
+  const update=()=>{const n=document.querySelectorAll('.citem.done').length;
+    prog.textContent=`점검 완료 ${n} / ${items.length}`+(n===items.length?'  ✦ 이제 PETAL로 써볼 차례':'');};
+  items.forEach((o,i)=>{
+    const el=document.createElement('div');el.className='citem';el.tabIndex=0;
+    el.innerHTML=`<div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#15132b" stroke-width="3.5"><path d="M5 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="ct"><b>${i+1}. ${o.t}</b><p>${o.d}</p></div>`;
+    const toggle=()=>{el.classList.toggle('done');update();};
+    el.addEventListener('click',toggle);
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+    c.appendChild(el);
+  });
+  update();
+</script>
+</body>
+</html>

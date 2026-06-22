@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한여름 밤의 꿈 · 단어의 숲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night-0:#0a0c22; --night-1:#10143c;
+  --card:#171c4d; --card-2:#1e245f;
+  --ink:#efe9da; --text:#d6dbf2; --muted:#8b93c9; --faint:#5a629c;
+  --violet:#bca0ff; --violet-deep:#8a6bff; --glow:#d4ea9b; --gold:#f3d784;
+  --ok:#8fe0a6; --no:#f2978f;
+  --line:#2b3170; --line-soft:#222a63;
+  --shadow:0 18px 50px -20px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Outfit','Noto Sans KR',sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 700px at 78% -8%, rgba(138,107,255,.22), transparent 60%),
+    radial-gradient(900px 600px at 8% 4%, rgba(212,234,155,.10), transparent 55%),
+    linear-gradient(180deg,#0a0c22 0%, #0c103a 45%, #0a0c26 100%);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  position:relative; overflow-x:hidden;
+}
+.stars,.motes{position:fixed;inset:0;pointer-events:none;z-index:0}
+.mote{position:absolute;border-radius:50%;background:var(--glow);
+  filter:blur(.3px);opacity:.0;animation:drift linear infinite}
+@keyframes drift{
+  0%{opacity:0;transform:translateY(12px) translateX(0)}
+  12%{opacity:.55}
+  88%{opacity:.45}
+  100%{opacity:0;transform:translateY(-90px) translateX(26px)}
+}
+@media (prefers-reduced-motion: reduce){.mote{animation:none;opacity:.25}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:30px 20px 80px}
+
+/* Header */
+header{text-align:center;margin-bottom:22px}
+.moon{width:46px;height:46px;display:inline-block;vertical-align:middle;
+  filter:drop-shadow(0 0 14px rgba(243,215,132,.6))}
+.eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--violet);font-weight:500;margin:14px 0 6px}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(2.1rem,6vw,3rem);line-height:1.04;margin:0;color:var(--ink);
+  letter-spacing:.01em}
+h1 .ko{display:block;font-family:'Noto Sans KR',sans-serif;font-weight:500;
+  font-size:.42em;letter-spacing:.05em;color:var(--text);margin-top:10px;opacity:.92}
+.lede{color:var(--muted);font-size:.92rem;max-width:50ch;margin:14px auto 0;line-height:1.6}
+
+/* Progress */
+.prog{margin:22px auto 0;max-width:430px}
+.prog-bar{height:7px;border-radius:99px;background:var(--line-soft);overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.prog-fill{height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--violet-deep),var(--glow));
+  transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.prog-label{display:flex;justify-content:space-between;font-size:.76rem;
+  color:var(--muted);margin-top:8px;letter-spacing:.02em}
+.prog-label b{color:var(--glow);font-weight:600}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 24px}
+.tab{font-family:inherit;font-size:.84rem;font-weight:500;letter-spacing:.01em;
+  color:var(--muted);background:rgba(255,255,255,.03);border:1px solid var(--line-soft);
+  padding:9px 15px;border-radius:99px;cursor:pointer;transition:.18s}
+.tab:hover{color:var(--text);border-color:var(--line)}
+.tab[aria-selected="true"]{color:#13163a;background:linear-gradient(180deg,#d9c2ff,var(--violet));
+  border-color:transparent;font-weight:600;box-shadow:0 6px 18px -8px rgba(138,107,255,.8)}
+.tab:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+
+/* Card */
+.card{background:linear-gradient(180deg,var(--card-2),var(--card));
+  border:1px solid var(--line);border-radius:22px;padding:30px 28px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:-40%;right:-20%;width:240px;height:240px;
+  background:radial-gradient(circle,rgba(188,160,255,.18),transparent 70%);pointer-events:none}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--violet);font-weight:500}
+.tag .dot{width:5px;height:5px;border-radius:50%;background:var(--glow);box-shadow:0 0 8px var(--glow)}
+.counter{float:right;font-size:.78rem;color:var(--faint);letter-spacing:.05em;font-variant-numeric:tabular-nums}
+
+/* Learn */
+.examples{margin:18px 0 4px}
+.example{font-family:'EB Garamond',serif;font-style:italic;font-size:1.16rem;
+  line-height:1.62;color:#e7ecff;margin:0 0 12px;padding-left:16px;
+  border-left:2px solid var(--line)}
+.example .target{font-style:normal;font-weight:500;color:var(--gold);
+  background:linear-gradient(transparent 62%, rgba(243,215,132,.16) 62%);
+  padding:0 2px;border-radius:2px}
+.hint{font-size:.8rem;color:var(--faint);margin:2px 0 18px;letter-spacing:.02em}
+
+.reveal{display:grid;gap:0;margin-top:6px}
+.layer{max-height:0;opacity:0;overflow:hidden;
+  transition:max-height .45s ease,opacity .4s ease,margin .4s ease}
+.layer.open{max-height:340px;opacity:1;margin-top:14px}
+.layer-en{border-top:1px dashed var(--line);padding-top:16px}
+.word-en{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.1rem;
+  color:var(--ink);line-height:1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pos{font-family:'Noto Sans KR',sans-serif;font-size:.74rem;font-weight:500;color:var(--violet);
+  border:1px solid var(--line);border-radius:99px;padding:3px 10px;letter-spacing:.02em}
+.def-en{font-size:1.02rem;color:var(--text);margin-top:10px;line-height:1.55}
+.layer-ko{border-top:1px dashed var(--line);padding-top:16px}
+.def-ko{font-family:'Noto Sans KR',sans-serif;font-size:1.22rem;font-weight:500;color:var(--glow);line-height:1.5}
+.quote{margin-top:12px;font-family:'EB Garamond',serif;font-style:italic;color:var(--muted);
+  font-size:.96rem;padding:10px 14px;background:rgba(255,255,255,.025);border-radius:10px;
+  border-left:2px solid var(--violet-deep)}
+.quote .lbl{display:block;font-family:'Noto Sans KR',sans-serif;font-style:normal;font-size:.66rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+
+/* Buttons */
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.btn{font-family:inherit;font-size:.9rem;font-weight:500;cursor:pointer;border-radius:12px;
+  padding:11px 17px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--text);transition:.16s;letter-spacing:.01em}
+.btn:hover{border-color:var(--violet);color:#fff;background:rgba(188,160,255,.1)}
+.btn:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.btn.primary{background:linear-gradient(180deg,#d9c2ff,var(--violet));color:#15173a;
+  border-color:transparent;font-weight:600}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent}
+.btn.icon{padding:11px 13px;font-size:1.05rem;line-height:1}
+.btn[disabled]{opacity:.4;cursor:default}
+
+.rate{display:flex;gap:8px;margin-top:20px;border-top:1px solid var(--line-soft);padding-top:18px}
+.rate-q{font-size:.82rem;color:var(--muted);margin-bottom:10px;letter-spacing:.02em}
+.rate .btn{flex:1;text-align:center;font-size:.86rem}
+.rate .know:hover{border-color:var(--ok);color:var(--ok)}
+.rate .meh:hover{border-color:var(--gold);color:var(--gold)}
+.rate .no:hover{border-color:var(--no);color:var(--no)}
+
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.nav .mid{font-size:.78rem;color:var(--faint)}
+
+/* Quiz */
+.q-prompt{font-size:.82rem;color:var(--muted);letter-spacing:.04em;margin:14px 0 4px}
+.q-word{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.4rem;color:var(--ink);line-height:1.1}
+.q-ko{font-family:'Noto Sans KR',sans-serif;font-size:1.5rem;font-weight:500;color:var(--glow)}
+.q-sentence{font-family:'EB Garamond',serif;font-style:italic;font-size:1.12rem;line-height:1.6;
+  color:#e7ecff;margin:14px 0 6px;padding-left:14px;border-left:2px solid var(--line)}
+.q-sentence .blank{font-style:normal;color:var(--gold);font-weight:600;letter-spacing:.04em}
+.options{display:grid;gap:10px;margin-top:20px}
+.opt{font-family:inherit;text-align:left;font-size:1rem;cursor:pointer;border-radius:13px;
+  padding:14px 16px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  color:var(--text);transition:.14s;display:flex;align-items:center;gap:12px}
+.opt:hover:not(:disabled){border-color:var(--violet);background:rgba(188,160,255,.08)}
+.opt:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.opt .key{width:24px;height:24px;flex:none;border-radius:7px;display:grid;place-items:center;
+  font-size:.78rem;font-weight:600;background:var(--line-soft);color:var(--muted)}
+.opt.correct{border-color:var(--ok);background:rgba(143,224,166,.14);color:#eafff0}
+.opt.correct .key{background:var(--ok);color:#0c2916}
+.opt.wrong{border-color:var(--no);background:rgba(242,151,143,.13);color:#ffeceb}
+.opt.wrong .key{background:var(--no);color:#3a0f0c}
+.opt:disabled{cursor:default}
+
+.answer-box{display:flex;gap:10px;margin-top:20px}
+.answer-box input{flex:1;font-family:'Cormorant Garamond',serif;font-size:1.4rem;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:13px;
+  padding:12px 16px;color:var(--ink);outline:none}
+.answer-box input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(188,160,255,.12)}
+.feedback{margin-top:16px;font-size:1rem;padding:14px 16px;border-radius:13px;line-height:1.5;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(143,224,166,.12);border:1px solid rgba(143,224,166,.4);color:#eafff0}
+.feedback.bad{background:rgba(242,151,143,.1);border:1px solid rgba(242,151,143,.4);color:#ffeceb}
+.feedback b{font-family:'Cormorant Garamond',serif;font-size:1.2rem}
+.feedback .ko{font-family:'Noto Sans KR',sans-serif;color:var(--glow)}
+.qbar{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--faint);margin-bottom:4px}
+.qbar .score b{color:var(--glow)}
+
+/* result / empty */
+.center{text-align:center;padding:18px 6px}
+.big-num{font-family:'Cormorant Garamond',serif;font-size:3.4rem;color:var(--ink);line-height:1}
+.center p{color:var(--muted);line-height:1.6}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;line-height:1.7}
+.empty .ic{font-size:2rem;margin-bottom:8px}
+.foot{text-align:center;color:var(--faint);font-size:.74rem;margin-top:30px;line-height:1.7}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* ===== supplemental styles for app-rendered markup ===== */
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.card-top .counter{float:none}
+.act-tag{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--violet);font-weight:600}
+.act-tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--glow);box-shadow:0 0 8px var(--glow)}
+
+.ex-block{margin:16px 0 4px}
+.ex-hint{font-size:.8rem;color:var(--faint);margin:0 0 14px;letter-spacing:.02em}
+.ex{font-family:'EB Garamond',serif;font-style:normal;font-weight:500;font-size:1.22rem;line-height:1.75;
+  color:#eef2ff;margin:0 0 12px;padding:2px 0 2px 16px;border-left:2px solid var(--line);position:relative}
+.ex-n{position:absolute;left:-2px;top:.15em;transform:translateX(-50%);
+  width:18px;height:18px;border-radius:50%;background:var(--card);border:1px solid var(--line);
+  color:var(--muted);font-family:'Outfit',sans-serif;font-style:normal;font-size:.62rem;font-weight:600;
+  display:none;align-items:center;justify-content:center}
+.ex mark{font-style:normal;font-weight:600;color:var(--gold);background:linear-gradient(transparent 60%,rgba(243,215,132,.18) 60%);
+  padding:0 2px;border-radius:2px}
+
+.reveal-btn{width:100%;justify-content:center;text-align:center;margin-top:4px}
+.word-reveal{margin-top:14px;border-top:1px dashed var(--line);padding-top:18px;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.headword-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.headword{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.1rem;color:var(--ink);line-height:1}
+.speak{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;
+  width:38px;height:38px;cursor:pointer;font-size:1rem;line-height:1;color:var(--text);transition:.15s;align-self:center}
+.speak:hover{border-color:var(--violet);background:rgba(188,160,255,.12)}
+.speak:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.en-def{font-size:1.02rem;color:var(--text);margin:12px 0 16px;line-height:1.55}
+.ko-block{border-top:1px dashed var(--line);padding-top:16px;margin-top:4px;animation:fade .4s ease}
+.ko-def{font-family:'Noto Sans KR',sans-serif;font-size:1.22rem;font-weight:500;color:var(--glow);line-height:1.5;margin:0}
+.line{margin-top:13px;font-family:'EB Garamond',serif;font-style:italic;color:var(--muted);
+  font-size:.98rem;padding:11px 14px;background:rgba(255,255,255,.025);border-radius:10px;
+  border-left:2px solid var(--violet-deep);line-height:1.5}
+.line-label{display:block;font-family:'Noto Sans KR',sans-serif;font-style:normal;font-size:.64rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+
+.rate{flex-direction:column;align-items:stretch}
+.rate-btns{display:flex;gap:8px}
+.rate-b{flex:1;font-family:inherit;font-size:.86rem;font-weight:500;cursor:pointer;border-radius:12px;
+  padding:11px 8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);transition:.16s}
+.rate-b.good:hover{border-color:var(--ok);color:var(--ok);background:rgba(143,224,166,.1)}
+.rate-b.mid:hover{border-color:var(--gold);color:var(--gold);background:rgba(243,215,132,.1)}
+.rate-b.bad:hover{border-color:var(--no);color:var(--no);background:rgba(242,151,143,.1)}
+.rate-b:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+
+.nav-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center;justify-content:space-between}
+
+.is-known{border-color:rgba(143,224,166,.45)}
+.is-known .headword{color:var(--ok)}
+
+/* quiz extras */
+.q-word{display:flex;align-items:center;gap:12px}
+.q-ex{font-family:'EB Garamond',serif;font-style:normal;font-weight:500;font-size:1.2rem;line-height:1.7;
+  color:#eef2ff;margin:14px 0 6px;padding-left:14px;border-left:2px solid var(--line)}
+.q-ex mark{font-style:normal;font-weight:600;color:var(--gold)}
+.q-ex .blank,.blank{font-style:normal;color:var(--gold);font-weight:600;letter-spacing:.06em}
+.q-ko-big{font-family:'Noto Sans KR',sans-serif;font-size:1.5rem;font-weight:500;color:var(--glow);margin:10px 0 2px}
+.q-ko-hint{font-size:.92rem;color:var(--muted);margin:10px 0 2px}
+.opt.mono{font-family:'Cormorant Garamond',serif;font-size:1.2rem;letter-spacing:.01em}
+
+/* feedback: visible only when populated */
+.feedback{display:block;background:rgba(255,255,255,.03);border:1px solid var(--line-soft)}
+.feedback:empty{display:none;padding:0;margin:0;border:0}
+.fb-ok{color:var(--ok);font-weight:600}
+.fb-no{color:var(--no);font-weight:600}
+.fb-extra{color:var(--muted);font-size:.9rem}
+.feedback b{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--ink)}
+
+.weak-note{font-size:.84rem;color:var(--gold);background:rgba(243,215,132,.08);
+  border:1px solid rgba(243,215,132,.25);border-radius:10px;padding:10px 13px;margin:0 0 18px;line-height:1.5}
+.weak-note b{color:var(--ink)}
+
+/* headword shown at top of the learn card */
+.headword-row.top{margin:14px 0 4px}
+.headword-row.top .headword{font-size:2.5rem}
+
+/* keyboard hints + kbd chips */
+.kbd-hint{margin:18px 0 0;font-size:.74rem;color:var(--faint);line-height:2;letter-spacing:.01em;
+  border-top:1px solid var(--line-soft);padding-top:14px}
+kbd{font-family:'Outfit',sans-serif;font-size:.72em;font-weight:600;color:var(--text);
+  background:var(--line-soft);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;
+  padding:1px 6px;margin:0 1px;line-height:1.4;display:inline-block;min-width:1.1em;text-align:center}
+.reveal-btn kbd,.rate-b kbd{opacity:.8}
+.rate-b kbd{margin-right:4px}
+.opt .key{font-family:'Outfit',sans-serif}
+
+/* ===== grammar helper ===== */
+.card.grammar{padding:28px 26px}
+.g-intro{color:var(--text);line-height:1.7;margin:10px 0 6px;font-size:.96rem}
+.g-intro b{color:var(--gold)}
+.gsec{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-soft)}
+.gsec:first-of-type{border-top:0;margin-top:14px}
+.gsec h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;color:var(--ink);
+  margin:0 0 4px;display:flex;align-items:center;gap:12px;letter-spacing:.01em}
+.gnum{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:700;color:#15173a;
+  background:linear-gradient(180deg,#d9c2ff,var(--violet));box-shadow:0 5px 14px -6px rgba(138,107,255,.8)}
+.gsub{color:var(--muted);font-size:.86rem;margin:2px 0 12px;line-height:1.5}
+.gtbl{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px;
+  background:rgba(255,255,255,.02);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+.gtbl th{font-family:'Outfit',sans-serif;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--violet);font-weight:600;text-align:left;padding:10px 12px;background:rgba(188,160,255,.07);
+  border-bottom:1px solid var(--line)}
+.gtbl td{padding:9px 12px;border-top:1px solid var(--line-soft);color:var(--text);line-height:1.5;vertical-align:top}
+.gtbl tr:first-child td{border-top:0}
+.gtbl td.g-key{font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:600;color:var(--gold);white-space:nowrap}
+.gtbl i{font-family:'EB Garamond',serif;font-style:italic;color:#dfe6ff}
+.gtbl b{color:var(--glow)}
+.glist{margin:6px 0 0;padding-left:20px;color:var(--text);line-height:1.75}
+.glist li{margin-bottom:9px}
+.glist b{color:var(--gold)}
+.glist i{font-family:'EB Garamond',serif;font-style:italic;color:#dfe6ff}
+.g-foot{margin-top:24px;padding-top:18px;border-top:1px solid var(--line-soft);
+  color:var(--muted);font-size:.86rem;line-height:1.7}
+@media (max-width:520px){
+  .gtbl{font-size:.82rem}
+  .gtbl th,.gtbl td{padding:8px 9px}
+}
+
+/* ===== famous lines (phrases tab) ===== */
+.qlines{margin-top:8px;display:grid;gap:12px}
+.qline{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.025);
+  border-left:2px solid var(--violet-deep)}
+.qen{font-family:'EB Garamond',serif;font-size:1.18rem;font-weight:500;color:var(--ink);
+  line-height:1.5;margin:0 0 6px}
+.qko{font-family:'Noto Sans KR',sans-serif;font-size:.92rem;color:var(--text);line-height:1.6;margin:0}
+.qref{color:var(--faint);font-size:.78rem;margin-left:4px}
+
+/* ===== shared done heading ===== */
+.done-h{font-family:'Cormorant Garamond',serif;color:var(--ink);font-size:1.8rem;margin:6px 0}
+
+/* ===== word list ===== */
+.listcard{padding:22px 18px}
+.list-top{position:sticky;top:0;z-index:3;margin:-22px -18px 14px;padding:18px 18px 14px;
+  background:linear-gradient(180deg,var(--card-2) 78%,rgba(30,36,95,0));backdrop-filter:blur(2px)}
+.list-intro{color:var(--muted);font-size:.86rem;line-height:1.6;margin:0 0 12px}
+.list-intro b{color:var(--text)}
+.list-toggles{display:flex;gap:8px}
+.ltoggle{font-family:inherit;font-size:.84rem;font-weight:500;cursor:pointer;border-radius:99px;
+  padding:8px 15px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);transition:.16s}
+.ltoggle:hover{color:var(--text);border-color:var(--violet)}
+.ltoggle:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.ltoggle.on{color:#15173a;background:linear-gradient(180deg,#d9c2ff,var(--violet));border-color:transparent;font-weight:600}
+.wlist{display:flex;flex-direction:column;gap:0}
+.lrow{padding:12px 4px;border-top:1px solid var(--line-soft)}
+.lrow:first-child{border-top:0}
+.lhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.lnum{flex:none;font-family:'Outfit',sans-serif;font-size:.7rem;color:var(--faint);
+  font-variant-numeric:tabular-nums;min-width:24px}
+.lword{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.45rem;color:var(--ink);line-height:1.1}
+.l-speak{width:30px;height:30px;font-size:.86rem;border-radius:8px}
+.l-kind{font-family:'Noto Sans KR',sans-serif;font-size:.66rem;font-weight:500;color:var(--violet);
+  border:1px solid var(--line);border-radius:99px;padding:2px 8px;letter-spacing:.02em}
+.l-act{margin-left:auto;font-size:.68rem;color:var(--faint);letter-spacing:.04em;white-space:nowrap}
+.lmeans{margin:8px 0 0 33px;display:flex;flex-direction:column;gap:5px}
+.lmean{display:flex;align-items:baseline;gap:9px}
+.l-lbl{flex:none;font-family:'Outfit',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.1em;
+  color:var(--faint);border:1px solid var(--line-soft);border-radius:5px;padding:1px 5px;margin-top:2px}
+.lmean.en .l-lbl{color:var(--violet)}
+.lmean.ko .l-lbl{color:var(--glow)}
+.l-text{line-height:1.5;font-size:.95rem}
+.lmean.en .l-text{color:var(--text)}
+.lmean.ko .l-text{font-family:'Noto Sans KR',sans-serif;color:var(--glow)}
+.en-cell,.ko-cell{filter:blur(5px);opacity:.4;cursor:pointer;user-select:none;transition:filter .2s,opacity .2s}
+.wlist.show-en .en-cell,.en-cell.revealed{filter:none;opacity:1;cursor:default;user-select:text}
+.wlist.show-ko .ko-cell,.ko-cell.revealed{filter:none;opacity:1;cursor:default;user-select:text}
+@media (max-width:520px){
+  .lword{font-size:1.3rem}
+  .lmeans{margin-left:0}
+}
+
+/* ===== Yena watermark ===== */
+.watermark{position:fixed;right:16px;bottom:13px;z-index:2;pointer-events:none;user-select:none;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.15rem;
+  letter-spacing:.06em;opacity:.72}
+.foot .sig{display:inline-block;margin-top:8px;font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.92rem;letter-spacing:.06em;color:var(--gold);opacity:.85}
+@media (max-width:520px){ .watermark{font-size:.95rem;right:12px;bottom:10px} }
+
+/* footer: keep Korean upright (Korean has no true italic) */
+.foot .src-word{font-style:normal;font-family:'Noto Sans KR',sans-serif;font-weight:500;color:var(--violet)}
+
+/* sparkling purple "Yena" + heart in the footer signature */
+.yena{font-style:italic;font-weight:600;
+  background:linear-gradient(100deg,#a98bff 0%,#efe6ff 28%,#8a6bff 50%,#efe6ff 72%,#a98bff 100%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  text-shadow:0 0 12px rgba(160,130,255,.5);
+  animation:yenaShine 3s linear infinite}
+@keyframes yenaShine{to{background-position:-220% center}}
+.heart{display:inline-block;font-style:normal;color:#c9a6ff;text-shadow:0 0 10px rgba(201,166,255,.65);
+  animation:heartPulse 1.8s ease-in-out infinite}
+@keyframes heartPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.22);opacity:1}}
+@media (prefers-reduced-motion: reduce){.yena{animation:none}.heart{animation:none}}
+
+</style>
+</head>
+<body>
+<div class="motes" id="motes" aria-hidden="true"></div>
+<div class="watermark" aria-hidden="true"><span class="yena">Yena</span><span class="heart"> ♥</span></div>
+<div class="wrap">
+  <header>
+    <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><radialGradient id="mg" cx="38%" cy="34%" r="75%">
+        <stop offset="0%" stop-color="#fff7e0"/><stop offset="55%" stop-color="#f3d784"/>
+        <stop offset="100%" stop-color="#caa84a"/></radialGradient></defs>
+      <path d="M64 8a44 44 0 1 0 24 70A52 52 0 0 1 64 8Z" fill="url(#mg)"/>
+    </svg>
+    <div class="eyebrow">A Midsummer Night's Dream</div>
+    <h1>Vocabulary<span class="ko">한여름 밤의 꿈 · 단어의 숲</span></h1>
+    <p class="lede">원문을 직접 읽기 위해 꼭 필요한 단어와 표현 <b style="color:var(--text)">196개</b>를 1막부터 5막까지 등장 순서로 모았어요. 단어와 예문을 먼저 보고, 막히면 영어 → 한국어 순서로 펼쳐 보세요. 옛 문법은 <b style="color:var(--text)">문법 도우미</b> 탭에 정리해 두었어요.</p>
+    <div class="prog">
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-label"><span>익힌 단어 <b id="masteredN">0</b> / 196</span><span id="progPct">0%</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="학습 모드">
+    <button class="tab" role="tab" data-mode="learn" aria-selected="true">📖 배우기</button>
+    <button class="tab" role="tab" data-mode="list" aria-selected="false">📋 단어 목록</button>
+    <button class="tab" role="tab" data-mode="mc" aria-selected="false">📝 객관식</button>
+    <button class="tab" role="tab" data-mode="short" aria-selected="false">✍️ 주관식</button>
+    <button class="tab" role="tab" data-mode="cloze" aria-selected="false">🔤 빈칸 채우기</button>
+    <button class="tab" role="tab" data-mode="grammar" aria-selected="false">📜 문법 도우미</button>
+  </nav>
+
+  <main id="app"></main>
+
+  <p class="foot">예문은 단어 뜻을 추측하도록 새로 쓴 문장이고, 맨 아래 <span class="src-word">원문</span> 줄은 셰익스피어 희곡에 나오는 실제 구절이에요.<br>진도는 이 파일을 내려받아 열면 자동으로 저장됩니다.<br><span class="sig">A Midsummer Night's Dream · made for Yena</span></p>
+</div>
+<script>
+const WORDS = [
+  {word:"nuptial", pos:"형용사/명사", act:"1막 1장",
+   ex1:"They mailed out nuptial invitations and booked a chapel for the ceremony.",
+   ex2:"After the nuptial vows, the newlyweds walked down the aisle together.",
+   en:"having to do with a wedding or marriage", ko:"결혼(식)의, 혼례의",
+   line:"our nuptial hour draws on apace"},
+  {word:"apace", pos:"부사", act:"1막 1장",
+   ex1:"With the deadline near, the whole team worked apace to finish in time.",
+   ex2:"The river rose apace after the storm, faster than anyone expected.",
+   en:"quickly; at a fast pace", ko:"빨리, 신속하게",
+   line:"our nuptial hour draws on apace"},
+  {word:"wane", pos:"동사", act:"1막 1장",
+   ex1:"As autumn came, the daylight began to wane a little earlier each evening.",
+   ex2:"His energy waned after the long hike, until he could barely walk.",
+   en:"to slowly grow smaller, weaker, or less", ko:"줄어들다, 약해지다, (달이) 이지러지다",
+   line:"how slow this old moon wanes!"},
+  {word:"dowager", pos:"명사", act:"1막 1장",
+   ex1:"The dowager, an elderly widow, still lived in her late husband's grand estate.",
+   ex2:"After the duke died, the dowager managed the family fortune for years.",
+   en:"a wealthy widow, often with a title from her dead husband", ko:"(작위·재산을 물려받은) 미망인, 귀부인",
+   line:"Like to a step-dame or a dowager"},
+  {word:"revenue", pos:"명사", act:"1막 1장",
+   ex1:"The shop's revenue grew after more customers came in each day.",
+   ex2:"The kingdom's revenue came from taxes and trade.",
+   en:"money that comes in as income", ko:"수입, 수익",
+   line:"withering out a young man's revenue"},
+  {word:"melancholy", pos:"명사/형용사", act:"1막 1장",
+   ex1:"A melancholy mood filled the room as everyone remembered their lost friend.",
+   ex2:"Rainy afternoons always made her feel quiet and melancholy.",
+   en:"a deep, lasting sadness", ko:"우울(함), 깊은 슬픔",
+   line:"Turn melancholy forth to funerals"},
+  {word:"pomp", pos:"명사", act:"1막 1장",
+   ex1:"The royal wedding was full of pomp, with golden carriages and grand parades.",
+   ex2:"They celebrated the victory with great pomp and ceremony.",
+   en:"grand, showy ceremony and display", ko:"화려함, 성대함, 장관",
+   line:"is not for our pomp"},
+  {word:"vexation", pos:"명사", act:"1막 1장",
+   ex1:"The broken printer caused him endless vexation right before the meeting.",
+   ex2:"Her face showed vexation when the bus left without her.",
+   en:"the feeling of being annoyed or troubled", ko:"짜증, 분함, 골칫거리",
+   line:"Full of vexation come I"},
+  {word:"feigning", pos:"형용사/동사", act:"1막 1장",
+   ex1:"He kept feigning a headache so he could skip the boring class.",
+   ex2:"Feigning surprise, she pretended she didn't already know about the party.",
+   en:"pretending; faking something that isn't real", ko:"~인 척하는, 거짓의, 꾸며낸",
+   line:"With feigning voice verses of feigning love"},
+  {word:"filch", pos:"동사", act:"1막 1장",
+   ex1:"The thief tried to filch a watch from the counter when no one was looking.",
+   ex2:"Someone filched my pencil right off my desk!",
+   en:"to steal something small, secretly", ko:"슬쩍 훔치다, 몰래 가져가다",
+   line:"thou hast filch'd my daughter's heart"},
+  {word:"cunning", pos:"형용사/명사", act:"1막 1장",
+   ex1:"The cunning fox found a clever way to sneak past the guard dog.",
+   ex2:"With a cunning plan, she tricked her brother into doing her chores.",
+   en:"clever in a sneaky, tricky way", ko:"교활한, 약삭빠른; 교묘함",
+   line:"With cunning hast thou filch'd"},
+  {word:"gaud", pos:"명사", act:"1막 1장",
+   ex1:"The fair was full of cheap gauds — shiny rings and trinkets that broke in a day.",
+   ex2:"She tossed the worthless gaud aside; it only looked valuable.",
+   en:"a showy but cheap or worthless ornament", ko:"값싸고 번지르르한 장신구, 싸구려 장식",
+   line:"rings, gawds, conceits"},
+  {word:"conceit", pos:"명사", act:"1막 1장",
+   ex1:"His latest conceit was a poem comparing the moon to a silver coin.",
+   ex2:"The artist's clever conceit turned an old idea into something fresh.",
+   en:"(here) a clever idea or small fancy ornament; (modern) too much pride", ko:"기발한 착상·장식품; (현대) 자만심",
+   line:"rings, gawds, conceits"},
+  {word:"abjure", pos:"동사", act:"1막 1장",
+   ex1:"The knight had to abjure his old loyalties and swear to serve a new king.",
+   ex2:"She decided to abjure sweets completely and never eat them again.",
+   en:"to give up or reject something solemnly, by oath", ko:"(맹세코) 포기하다, 단념하다, 끊다",
+   line:"or to abjure for ever the society of men"},
+  {word:"livery", pos:"명사", act:"1막 1장",
+   ex1:"The servants wore the duke's livery — matching blue coats with gold buttons.",
+   ex2:"Each driver put on the company's livery before starting work.",
+   en:"a special uniform showing whom you serve or belong to", ko:"(특정 집단의) 제복, 정복",
+   line:"endure the livery of a nun"},
+  {word:"cloister", pos:"명사", act:"1막 1장",
+   ex1:"The monks lived quietly in the cloister, far from the noisy town.",
+   ex2:"She felt shut away, as if living in a silent cloister.",
+   en:"a quiet, enclosed place where monks or nuns live, cut off from the world", ko:"수도원; (세상과 격리된) 은둔처",
+   line:"in shady cloister mew'd"},
+  {word:"mew", pos:"동사", act:"1막 1장",
+   ex1:"The hawk was mewed up in a cage and not allowed to fly free.",
+   ex2:"She felt mewed up indoors all winter, longing for open air.",
+   en:"to shut up or cage in; to confine", ko:"가두다, 가둬 두다",
+   line:"in shady cloister mew'd"},
+  {word:"barren", pos:"형용사", act:"1막 1장",
+   ex1:"Nothing grew in the dry, barren field — not a single plant.",
+   ex2:"The barren branches held no fruit and no leaves.",
+   en:"empty and unable to produce life, fruit, or children", ko:"메마른, 황량한, (아이가) 없는",
+   line:"To live a barren sister all your life"},
+  {word:"extenuate", pos:"동사", act:"1막 1장",
+   ex1:"Nothing could extenuate the crime; the judge refused to make the sentence lighter.",
+   ex2:"He tried to extenuate his mistake by blaming the weather.",
+   en:"to make a fault or crime seem less serious", ko:"(죄·잘못을) 가볍게 만들다, 정상참작하다",
+   line:"Which by no means we may extenuate"},
+  {word:"momentary", pos:"형용사", act:"1막 1장",
+   ex1:"There was a momentary flash of lightning, gone in an instant.",
+   ex2:"Her fear was only momentary and quickly passed.",
+   en:"lasting only a very short moment", ko:"순간적인, 잠깐의",
+   line:"Making it momentany as a sound  (momentany = momentary)"},
+  {word:"collied", pos:"형용사", act:"1막 1장",
+   ex1:"The collied sky before the storm was black as coal.",
+   ex2:"In the collied darkness, they couldn't see their own hands.",
+   en:"blackened; dark as coal", ko:"새까만, 검게 그을린",
+   line:"as the lightning in the collied night"},
+  {word:"spleen", pos:"명사", act:"1막 1장",
+   ex1:"In a sudden spleen, he flew into a fit of anger and slammed the door.",
+   ex2:"Her quick spleen flared up, then vanished as fast as it came.",
+   en:"a sudden burst of temper or strong feeling", ko:"격한 감정, 발끈하는 성질, 변덕",
+   line:"That, in a spleen, unfolds both heaven and earth"},
+  {word:"edict", pos:"명사", act:"1막 1장",
+   ex1:"The king issued an edict ordering everyone to stay indoors after dark.",
+   ex2:"By royal edict, the festival was made a holiday for all.",
+   en:"an official command or order from someone in power", ko:"칙령, 명령, 포고",
+   line:"It stands as an edict in destiny"},
+  {word:"beguile", pos:"동사", act:"1막 1장",
+   ex1:"The salesman tried to beguile us with promises that were too good to be true.",
+   ex2:"We played games to beguile the long hours of the rainy trip.",
+   en:"to charm or trick someone; also, to pass time pleasantly", ko:"속이다, 호리다; (시간을) 즐겁게 보내다",
+   line:"How shall we beguile the lazy time"},
+  {word:"vile", pos:"형용사", act:"1막 1장",
+   ex1:"A vile smell came from the rotten garbage in the alley.",
+   ex2:"Spreading such vile lies about a friend is a truly nasty thing to do.",
+   en:"extremely bad, nasty, or disgusting", ko:"비열한, 역겨운, 형편없는",
+   line:"Things base and vile"},
+  {word:"dote", pos:"동사", act:"1막 1장",
+   ex1:"The grandparents dote on their only grandchild, giving her everything.",
+   ex2:"He dotes on his dog so much that it sleeps on a silk pillow.",
+   en:"to love someone so much that you can't see their faults", ko:"맹목적으로 사랑하다, 애지중지하다",
+   line:"doting on Hermia's eyes"},
+  {word:"oath", pos:"명사", act:"1막 1장",
+   ex1:"She took an oath to always tell the truth in court.",
+   ex2:"He broke his oath and let his teammates down.",
+   en:"a serious, solemn promise", ko:"맹세, 서약",
+   line:"He hail'd down oaths"},
+  {word:"beseech", pos:"동사", act:"1막 1장",
+   ex1:"I beseech you to help me, for I have nowhere else to turn.",
+   ex2:"She beseeched the judge to show mercy on her young brother.",
+   en:"to beg or plead for something earnestly", ko:"간청하다, 애원하다",
+   line:"I beseech your grace that I may know"},
+  {word:"befall", pos:"동사", act:"1막 1장",
+   ex1:"I worry about what might befall us if we lose our way in the dark.",
+   ex2:"Whatever should befall me, I will not abandon my friends.",
+   en:"to happen to someone (often something bad)", ko:"(일이) 닥치다, 일어나다",
+   line:"the worst that may befall me in this case"},
+  {word:"entreat", pos:"동사", act:"1막 1장",
+   ex1:"They entreated their father to let them stay one more night.",
+   ex2:"I entreat you, listen to me before you decide.",
+   en:"to ask someone very seriously and politely; to beg", ko:"간청하다, 부탁하다",
+   line:"I do entreat your grace to pardon me"},
+  {word:"belike", pos:"부사", act:"1막 1장",
+   ex1:"He is late; belike the storm has blocked the roads.",
+   ex2:"Belike she forgot, for she is usually very careful.",
+   en:"probably; most likely (old word)", ko:"아마, 십중팔구 (옛말)",
+   line:"Belike for want of rain"},
+  {word:"beteem", pos:"동사", act:"1막 1장",
+   ex1:"The kind queen would beteem her people every comfort she could give.",
+   ex2:"He could not beteem a single harsh word to the frightened child.",
+   en:"to grant, allow, or pour out for someone (archaic)", ko:"베풀다, 내려 주다 (고어)",
+   line:"Beteem them from the tempest of my eyes"},
+  {word:"fancy", pos:"명사/동사", act:"1막 1장",
+   ex1:"Her fancy for him grew quickly, until she could think of no one else.",
+   ex2:"He took a fancy to the little garden and visited it every day.",
+   en:"love or strong liking (not just imagination)", ko:"애정, 연정; 좋아함 (단순한 공상이 아님)",
+   line:"in choice he is so oft beguiled"},
+  {word:"linger", pos:"동사", act:"1막 1장",
+   ex1:"Don't linger by the door; come in and shut out the cold.",
+   ex2:"The slow train lingered at every tiny station along the way.",
+   en:"to delay, dawdle, or be slow to go", ko:"꾸물거리다, 지체하다, 더디게 하다",
+   line:"she lingers my desires"},
+  {word:"withering", pos:"형용사/동사", act:"1막 1장",
+   ex1:"The withering flowers drooped and dried in the summer heat.",
+   ex2:"Without water the whole garden was slowly withering away.",
+   en:"drying up, fading, and dying", ko:"시들어 가는, 말라 죽는",
+   line:"withering on the virgin thorn"},
+  {word:"aught", pos:"대명사", act:"1막 1장",
+   ex1:"If aught troubles you, anything at all, you may tell me.",
+   ex2:"For aught I know, they may already have left the city.",
+   en:"anything (archaic)", ko:"무엇이든, 어떤 것 (고어)",
+   line:"for aught that I could ever read"},
+  {word:"intelligence", pos:"명사", act:"1막 1장",
+   ex1:"He sold the enemy intelligence, secret news of the army's plans.",
+   ex2:"For this intelligence about the meeting, she was richly paid.",
+   en:"news or secret information (false friend, not cleverness here)", ko:"정보, 소식, 첩보 (false friend)",
+   line:"for this intelligence"},
+  {word:"render", pos:"동사", act:"1막 1장",
+   ex1:"He rendered his sword to the victor, handing it over in defeat.",
+   ex2:"Please render unto me what is rightfully mine.",
+   en:"to give or give back; to hand over", ko:"주다, 돌려주다, 내주다",
+   line:"my love shall render him"},
+  {word:"lamentable", pos:"형용사", act:"1막 2장",
+   ex1:"It was a lamentable accident, and everyone wept at the sad news.",
+   ex2:"The team's lamentable loss left the fans heartbroken.",
+   en:"very sad; deserving sorrow", ko:"통탄할, 슬픈, 한탄스러운",
+   line:"The most lamentable comedy"},
+  {word:"condole", pos:"동사", act:"1막 2장",
+   ex1:"Friends came to condole with her after her grandmother passed away.",
+   ex2:"He wrote a gentle note to condole with the grieving family.",
+   en:"to share in someone's sorrow; to express sympathy", ko:"애도하다, 위로하다",
+   line:"I will condole in some measure"},
+  {word:"adieu", pos:"명사/감탄사", act:"1막 2장",
+   ex1:"With a wave and a soft 'adieu,' she left for the airport.",
+   ex2:"He said adieu to his hometown and set off on the long journey.",
+   en:"goodbye (especially a fond or final farewell)", ko:"작별, 안녕(히 가세요)",
+   line:"Take pains; be perfect: adieu."},
+  {word:"lofty", pos:"형용사", act:"1막 2장",
+   ex1:"He spoke in a lofty, grand style, as if addressing a king.",
+   ex2:"The poem's lofty language soared high above plain speech.",
+   en:"grand, high, or noble in style", ko:"고상한, 웅장한, 드높은",
+   line:"This was lofty!"},
+  {word:"forgery", pos:"명사", act:"2막 1장",
+   ex1:"The painting was a clever forgery, not the real masterpiece at all.",
+   ex2:"Signing someone else's name is forgery, a kind of lie on paper.",
+   en:"a fake copy made to trick people; making such fakes", ko:"위조(품), 날조",
+   line:"These are the forgeries of jealousy"},
+  {word:"brawl", pos:"명사/동사", act:"2막 1장",
+   ex1:"A loud brawl broke out in the street, with people shouting and shoving.",
+   ex2:"The two crews started a brawl over who reached the dock first.",
+   en:"a noisy, rough fight or quarrel", ko:"다툼, 싸움, 난투",
+   line:"with thy brawls thou hast disturb'd our sport"},
+  {word:"contagious", pos:"형용사", act:"2막 1장",
+   ex1:"The flu is contagious, so stay home so you don't spread it.",
+   ex2:"Her laughter was contagious, and soon the whole room was giggling.",
+   en:"easily spread from one to another", ko:"전염성의, 옮기 쉬운",
+   line:"Contagious fogs"},
+  {word:"quaint", pos:"형용사", act:"2막 1장",
+   ex1:"We stayed in a quaint little cottage with a thatched roof and a tiny garden.",
+   ex2:"The old town had quaint, winding streets that felt charmingly old-fashioned.",
+   en:"pleasantly old-fashioned or unusual", ko:"예스럽고 멋진, 진기한",
+   line:"the quaint mazes in the wanton green"},
+  {word:"wanton", pos:"형용사", act:"2막 1장",
+   ex1:"The wanton wind tossed the leaves wildly in every direction.",
+   ex2:"The children ran wanton through the field, free and full of mischief.",
+   en:"wild, playful, and unrestrained", ko:"제멋대로의, 분방한, 무성한",
+   line:"the wanton green"},
+  {word:"hoary", pos:"형용사", act:"2막 1장",
+   ex1:"The hoary old man had a long white beard and silver hair.",
+   ex2:"A hoary frost coated the grass white in the early morning.",
+   en:"white or grey, especially from age or frost", ko:"(나이·서리로) 희끗희끗한, 백발의",
+   line:"hoary-headed frosts"},
+  {word:"progeny", pos:"명사", act:"2막 1장",
+   ex1:"The wolf and her progeny — five young pups — lived in the den.",
+   ex2:"His inventions, and all the progeny of ideas they sparked, changed the world.",
+   en:"offspring; children or descendants", ko:"자손, 후손, 소산",
+   line:"this same progeny of evils"},
+  {word:"votaress", pos:"명사", act:"2막 1장",
+   ex1:"As a votaress of the temple, she had vowed to serve the goddess for life.",
+   ex2:"The votaress lit candles each night, devoted to her sacred promise.",
+   en:"a woman who has taken a religious vow; a devoted female follower", ko:"(서약한) 여신도, 헌신적인 여성 추종자",
+   line:"His mother was a votaress of my order"},
+  {word:"vestal", pos:"명사/형용사", act:"2막 1장",
+   ex1:"The vestal had vowed never to marry and to guard the sacred flame.",
+   ex2:"Dressed in white, the vestal lived a pure, dedicated life in the temple.",
+   en:"a pure, chaste woman devoted to a sacred duty", ko:"순결한 처녀, 순결을 서약한 여사제",
+   line:"a fair vestal throned by the west"},
+  {word:"spurn", pos:"동사", act:"2막 1장",
+   ex1:"She spurned his apology and turned her back without a word.",
+   ex2:"Don't spurn good advice just because it's hard to hear.",
+   en:"to reject scornfully; to push away with contempt", ko:"퇴짜 놓다, 경멸하며 거절하다",
+   line:"spurn me, strike me"},
+  {word:"luscious", pos:"형용사", act:"2막 1장",
+   ex1:"We ate luscious, juicy peaches that dripped down our chins.",
+   ex2:"The garden smelled of luscious roses in full bloom.",
+   en:"richly sweet, juicy, and delicious", ko:"감미로운, 향기롭고 달콤한, 탐스러운",
+   line:"over-canopied with luscious woodbine"},
+  {word:"impeach", pos:"동사", act:"2막 1장",
+   ex1:"By wandering alone at night, you impeach your own good name.",
+   ex2:"His careless words impeach the trust people once had in him.",
+   en:"to call into question; to cast doubt on or accuse", ko:"의심받게 하다, 문제 삼다, 비난하다",
+   line:"You do impeach your modesty too much"},
+  {word:"adamant", pos:"명사/형용사", act:"2막 1장",
+   ex1:"You draw me to you like an adamant, and I cannot pull away.",
+   ex2:"Her will was adamant; nothing anyone said could change it.",
+   en:"a magnet or very hard stone; (later) unbreakable, unyielding", ko:"자석; 단단한 돌; 확고한",
+   line:"You hard-hearted adamant"},
+  {word:"wood", pos:"형용사", act:"2막 1장",
+   ex1:"He was nearly wood with worry, pacing and unable to rest.",
+   ex2:"Losing his way, he grew wood and shouted at the empty trees.",
+   en:"mad, frantic, or wild (old meaning, not the forest)", ko:"미친, 광란의 (고어, ‘숲’이 아님)",
+   line:"here am I, and wood within this wood"},
+  {word:"desert", pos:"형용사/명사", act:"2막 1장",
+   ex1:"They were left in a desert place, far from any house or road.",
+   ex2:"The old fort stood desert, empty and silent for many years.",
+   en:"deserted, lonely, and empty (false friend, not the sandy desert here)", ko:"인적 없는, 황량한 (false friend)",
+   line:"the ill counsel of a desert place"},
+  {word:"leviathan", pos:"명사", act:"2막 1장",
+   ex1:"Sailors told tales of a leviathan so huge it could swallow a ship.",
+   ex2:"Faster than a leviathan can swim, the spirit darted across the sea.",
+   en:"a huge sea creature; a giant whale or monster", ko:"거대한 바다 괴물, 큰 고래",
+   line:"ere the leviathan can swim a league"},
+  {word:"henchman", pos:"명사", act:"2막 1장",
+   ex1:"The boy served as the king's henchman, walking always at his side.",
+   ex2:"She wanted the child as her henchman, a young page to attend her.",
+   en:"a personal attendant or page (here, not a criminal's helper)", ko:"시동(侍童), 수행원",
+   line:"To be my henchman"},
+  {word:"square", pos:"동사", act:"2막 1장",
+   ex1:"The two friends began to square over every little thing.",
+   ex2:"Whenever they meet, they square and quarrel until the others flee.",
+   en:"to quarrel or fight (false friend, not the shape)", ko:"다투다, 싸우다 (false friend)",
+   line:"they never meet... but they do square"},
+  {word:"pelting", pos:"형용사", act:"2막 1장",
+   ex1:"Even the smallest, most pelting stream overflowed its banks.",
+   ex2:"He dismissed it as a pelting little matter, hardly worth his time.",
+   en:"paltry, petty, or insignificant (old meaning)", ko:"하찮은, 보잘것없는 (고어)",
+   line:"every pelting river"},
+  {word:"distemperature", pos:"명사", act:"2막 1장",
+   ex1:"A strange distemperature troubled the weather, with snow in summer.",
+   ex2:"The whole household felt the distemperature of the quarrel for days.",
+   en:"disorder, disturbance, or upset (in weather, body, or mood)", ko:"혼란, 이상(異常), 어지러움",
+   line:"this same progeny of evils"},
+  {word:"swain", pos:"명사", act:"2막 1장",
+   ex1:"The young swain followed her about, hoping for a kind word.",
+   ex2:"A country swain sat by the river, watching his sheep.",
+   en:"a young man, especially a country lover or shepherd", ko:"(시골) 젊은이, 연인, 목동",
+   line:"the Athenian swain"},
+  {word:"fawn", pos:"동사", act:"2막 1장",
+   ex1:"The more he scolded the dog, the more it would fawn upon him.",
+   ex2:"She refused to fawn over the powerful, flattering them for favours.",
+   en:"to grovel, flatter, or seek favour in a needy way", ko:"아첨하다, 알랑거리다, 비굴하게 굴다",
+   line:"The more you beat me, I will fawn on you"},
+  {word:"disdainful", pos:"형용사", act:"2막 1장",
+   ex1:"He gave a disdainful look, as if she were beneath his notice.",
+   ex2:"Her disdainful tone made it clear she thought little of the plan.",
+   en:"showing scorn; looking down on someone or something", ko:"경멸하는, 깔보는",
+   line:"a disdainful youth"},
+  {word:"orbs", pos:"명사", act:"2막 1장",
+   ex1:"The fairies danced in green orbs, leaving rings upon the grass.",
+   ex2:"By dawn the dew lay bright in little orbs across the lawn.",
+   en:"circles or rings (here, the green fairy rings on grass)", ko:"둥근 고리, (요정의) 원무 자국",
+   line:"To dew her orbs upon the green"},
+  {word:"pensioners", pos:"명사", act:"2막 1장",
+   ex1:"The tall flowers stood like the queen's pensioners, guarding her path.",
+   ex2:"Her pensioners, dressed in gold, lined the way as she passed.",
+   en:"royal guards or attendants in fine dress", ko:"(왕실) 호위병, 시종",
+   line:"The cowslips tall her pensioners be"},
+  {word:"weeds", pos:"명사", act:"2막 1장",
+   ex1:"He wore the weeds of a poor traveller, plain and worn.",
+   ex2:"The widow dressed in dark weeds for the whole long year.",
+   en:"clothes or garments (false friend, not garden weeds)", ko:"옷, 의복 (false friend)",
+   line:"the weeds of Athens he doth wear"},
+  {word:"woodbine", pos:"명사", act:"2막 1장",
+   ex1:"Sweet woodbine climbed the fence, filling the air with scent.",
+   ex2:"The arch was thick with woodbine, its honey flowers humming with bees.",
+   en:"honeysuckle, a climbing flowering vine", ko:"인동덩굴 (허니서클)",
+   line:"over-canopied with luscious woodbine"},
+  {word:"eglantine", pos:"명사", act:"2막 1장",
+   ex1:"Pink eglantine, a wild rose, grew along the hedgerow.",
+   ex2:"She breathed the soft smell of eglantine after the rain.",
+   en:"sweetbriar, a kind of wild rose", ko:"들장미 (스위트브라이어)",
+   line:"with sweet musk-roses and with eglantine"},
+  {word:"enamelled", pos:"형용사", act:"2막 1장",
+   ex1:"The snake's enamelled skin shone like polished, painted glass.",
+   ex2:"Beetles in enamelled green crawled over the bright leaves.",
+   en:"glossy and brightly coloured, as if coated with shiny paint", ko:"윤이 나는, 알록달록 빛나는",
+   line:"the snake throws her enamell'd skin"},
+  {word:"tarry", pos:"동사", act:"2막 1장",
+   ex1:"Do not tarry by the gate; come inside before it rains.",
+   ex2:"We cannot tarry here any longer, or we shall miss the train.",
+   en:"to wait, stay, or linger (archaic)", ko:"머무르다, 지체하다 (고어)",
+   line:"Tarry, rash wanton"},
+  {word:"revels", pos:"명사", act:"2막 1장",
+   ex1:"The palace revels lasted all night, full of music and dancing.",
+   ex2:"After the harvest, the village held merry revels in the square.",
+   en:"lively festivities or merrymaking", ko:"잔치, 흥겨운 축제, 놀이판",
+   line:"The king doth keep his revels here"},
+  {word:"passing", pos:"부사", act:"2막 1장",
+   ex1:"She was passing fair, more beautiful than anyone in the land.",
+   ex2:"The path was passing narrow, far too thin for a cart.",
+   en:"exceedingly; very (false friend, not 'going by' here)", ko:"매우, 대단히 (false friend)",
+   line:"passing fell and wrath"},
+  {word:"fell", pos:"형용사", act:"2막 1장",
+   ex1:"The fell wolf, fierce and merciless, hunted through the dark.",
+   ex2:"A fell storm tore the roofs from the houses.",
+   en:"fierce, cruel, or deadly (false friend, not 'fell down')", ko:"사나운, 잔인한, 무시무시한 (false friend)",
+   line:"passing fell and wrath"},
+  {word:"rash", pos:"형용사", act:"2막 1장",
+   ex1:"It was a rash decision, made too quickly and without thought.",
+   ex2:"Don't be rash; stop and think before you act.",
+   en:"hasty and reckless; acting without thinking", ko:"성급한, 무모한, 경솔한",
+   line:"Tarry, rash wanton"},
+  {word:"mazed", pos:"형용사", act:"2막 1장",
+   ex1:"The mazed traveller, lost and confused, could not find the road.",
+   ex2:"So many strange sights left her quite mazed.",
+   en:"bewildered, confused, or dazed", ko:"어리둥절한, 혼란스러운",
+   line:"the mazed world"},
+  {word:"debate", pos:"명사", act:"2막 1장",
+   ex1:"Their long debate, a bitter quarrel, split the family in two.",
+   ex2:"Such debate and strife between neighbours helped no one.",
+   en:"a quarrel or strife (false friend, not a polite discussion here)", ko:"다툼, 분쟁 (false friend)",
+   line:"from our debate, from our dissension"},
+  {word:"bolt", pos:"명사", act:"2막 1장",
+   ex1:"The hunter loosed a bolt, a sharp arrow, from his crossbow.",
+   ex2:"Cupid's bolt struck the youth straight through the heart.",
+   en:"an arrow or dart (false friend, not a door bolt here)", ko:"화살, 쇠뇌살 (false friend)",
+   line:"the bolt of Cupid"},
+  {word:"girdle", pos:"명사", act:"2막 1장",
+   ex1:"She tied a golden girdle, a belt, around her waist.",
+   ex2:"He vowed to put a girdle round the whole wide earth.",
+   en:"a belt or band that encircles", ko:"띠, 허리띠; 두르는 것",
+   line:"put a girdle round about the earth"},
+  {word:"league", pos:"명사", act:"2막 1장",
+   ex1:"The ship sailed many a league, miles and miles across the sea.",
+   ex2:"The two kings made a league, a firm alliance, against the enemy.",
+   en:"a unit of distance (about 3 miles); also an alliance or bond", ko:"리그(약 3마일의 거리); 동맹, 약속",
+   line:"ere the leviathan can swim a league"},
+  {word:"spangled", pos:"형용사", act:"2막 1장",
+   ex1:"The spangled night sky glittered with a thousand stars.",
+   ex2:"Her spangled gown sparkled with tiny points of light.",
+   en:"sparkling and glittering, as if covered in bright specks", ko:"반짝이는, 별처럼 빛나는",
+   line:"the spangled starlight sheen"},
+  {word:"favours", pos:"명사", act:"2막 1장",
+   ex1:"The knight wore his lady's favours, a ribbon she had given him.",
+   ex2:"She handed out small favours, little tokens of thanks, to each guest.",
+   en:"gifts or love-tokens (false friend, not just 'kind acts')", ko:"(사랑의) 정표, 선물 (false friend)",
+   line:"rubies, fairy favours"},
+  {word:"ringlets", pos:"명사", act:"2막 1장",
+   ex1:"The fairies danced their ringlets, spinning in circles on the grass.",
+   ex2:"Hand in hand they wove ringlets, round dances, beneath the moon.",
+   en:"circular dances done in a ring (false friend, not hair curls here)", ko:"원무, 둥글게 추는 춤 (false friend)",
+   line:"To dance our ringlets to the whistling wind"},
+  {word:"love-in-idleness", pos:"명사", act:"2막 1장",
+   ex1:"The little purple flower, love-in-idleness, makes anyone fall in love.",
+   ex2:"He squeezed the juice of love-in-idleness onto the sleeper's eyes.",
+   en:"the wild pansy; the magic love-flower of the play", ko:"야생 팬지, ‘사랑의 꽃’ (작품 속 마법 꽃)",
+   line:"maidens call it love-in-idleness"},
+  {word:"anoint", pos:"동사", act:"2막 1장",
+   ex1:"The healer would anoint the wound, gently smearing on the balm.",
+   ex2:"He anointed the sleeper's eyelids with the flower's juice.",
+   en:"to smear or rub a liquid onto something", ko:"(액체를) 바르다, 칠하다",
+   line:"anoint his eyes"},
+  {word:"want", pos:"동사", act:"2막 1장",
+   ex1:"In deep winter the fields want flowers; there are none to be found.",
+   ex2:"They want for nothing here, for the cupboards are always full.",
+   en:"to lack or be without (false friend, not 'to desire' here)", ko:"부족하다, 없다 (false friend)",
+   line:"the human mortals want their winter here"},
+  {word:"wax", pos:"동사", act:"2막 1장",
+   ex1:"As night fell, their joy began to wax, growing greater and greater.",
+   ex2:"The moon waxes each night, swelling little by little toward full.",
+   en:"to grow, increase, or become (false friend, not the candle wax)", ko:"점점 커지다, 자라다, ~해지다 (false friend)",
+   line:"waxen in their mirth"},
+  {word:"surfeit", pos:"명사", act:"2막 2장",
+   ex1:"A surfeit of sweets at the party left the children feeling sick.",
+   ex2:"Too much of a good thing becomes a surfeit, dulling all delight.",
+   en:"too much of something; an unhealthy excess", ko:"과다, 지나침, 물릴 만큼 많음",
+   line:"a surfeit of the sweetest things"},
+  {word:"darkling", pos:"부사/형용사", act:"2막 2장",
+   ex1:"Will you leave me darkling here, alone in the pitch-black wood?",
+   ex2:"They felt their way darkling along the unlit hall.",
+   en:"in the dark; in darkness", ko:"어둠 속에서, 캄캄한 채로",
+   line:"O wilt thou darkling leave me?"},
+  {word:"troth", pos:"명사", act:"2막 2장",
+   ex1:"He gave his troth that he would return before winter.",
+   ex2:"They pledged their troth, promising to be true to each other.",
+   en:"faith, loyalty, or a solemn promise", ko:"맹세, 약속, 진실됨",
+   line:"with half that wish the wisher's eyes be press'd"},
+  {word:"roundel", pos:"명사", act:"2막 2장",
+   ex1:"Come, let us dance a roundel, a ring-dance upon the grass.",
+   ex2:"They joined hands in a roundel and spun in a merry circle.",
+   en:"a round dance done in a ring", ko:"원무(둥글게 추는 춤)",
+   line:"Come, now a roundel and a fairy song"},
+  {word:"clamorous", pos:"형용사", act:"2막 2장",
+   ex1:"The clamorous crowd shouted so loudly no one could be heard.",
+   ex2:"A clamorous flock of crows screeched in the bare trees.",
+   en:"loud and noisy", ko:"시끄러운, 요란한",
+   line:"The clamorous owl that nightly hoots"},
+  {word:"heresy", pos:"명사", act:"2막 2장",
+   ex1:"To question that belief was once treated as a dangerous heresy.",
+   ex2:"He was punished for heresy, for holding a forbidden faith.",
+   en:"a belief that goes against accepted or official teaching", ko:"이단, 잘못된 믿음",
+   line:"as the heresies that men do leave"},
+  {word:"marshal", pos:"동사/명사", act:"2막 2장",
+   ex1:"Reason should marshal our actions, guiding and leading them wisely.",
+   ex2:"The guide marshalled the travellers safely through the dark wood.",
+   en:"to guide, lead, or arrange (also: a leader/guide)", ko:"인도하다, 이끌다; 안내자",
+   line:"Reason becomes the marshal to my will"},
+  {word:"abide", pos:"동사", act:"3막 1장",
+   ex1:"I can't abide rudeness; it's the one thing I truly can't stand.",
+   ex2:"She could not abide the cold and longed for summer.",
+   en:"to put up with; to tolerate or bear", ko:"참다, 견디다",
+   line:"which the ladies cannot abide"},
+  {word:"loam", pos:"명사", act:"3막 1장",
+   ex1:"The gardener planted seeds in rich, dark loam — soft, fertile soil.",
+   ex2:"They patched the old wall with loam, mud, and straw.",
+   en:"rich, soft soil good for growing things", ko:"(비옥한) 흙, 양토, 진흙",
+   line:"let him have some loam"},
+  {word:"swagger", pos:"동사", act:"3막 1장",
+   ex1:"He walked in with a proud swagger, sure that everyone was watching him.",
+   ex2:"Don't swagger about winning before the game is even over.",
+   en:"to walk or behave in a boldly proud, showy way", ko:"으스대며 걷다, 뽐내다",
+   line:"What hempen home-spuns have we swaggering here"},
+  {word:"translated", pos:"동사(고어)", act:"3막 1장",
+   ex1:"Bottom was so changed — translated into a creature with a donkey's head!",
+   ex2:"In the old tale, the prince was translated into a frog by a spell.",
+   en:"(old meaning) changed or transformed into another form", ko:"(옛 의미) 변신한, 모습이 바뀐",
+   line:"thou art translated"},
+  {word:"knavery", pos:"명사", act:"3막 1장",
+   ex1:"He saw through their knavery — a sneaky trick meant to fool him.",
+   ex2:"The con artist's knavery cost many people their savings.",
+   en:"dishonest, tricky behavior; mischief", ko:"못된 장난, 속임수, 악행",
+   line:"I see their knavery"},
+  {word:"enamoured", pos:"형용사", act:"3막 1장",
+   ex1:"She was so enamoured of the puppy that she couldn't stop hugging it.",
+   ex2:"He grew enamoured with painting and did it every single day.",
+   en:"filled with love or great liking for someone or something", ko:"홀딱 반한, 매료된",
+   line:"Mine ear is much enamour'd of thy note"},
+  {word:"enthralled", pos:"형용사", act:"3막 1장",
+   ex1:"The children sat enthralled, unable to look away from the magic show.",
+   ex2:"We were so enthralled by the story that we forgot the time.",
+   en:"completely fascinated; held spellbound", ko:"매혹된, 사로잡힌",
+   line:"So is mine eye enthralled to thy shape"},
+  {word:"perforce", pos:"부사", act:"3막 1장",
+   ex1:"The road was flooded, so perforce we had to take the long way home.",
+   ex2:"Lacking money, he must perforce sell his only horse.",
+   en:"by necessity; whether you want to or not", ko:"어쩔 수 없이, 필연적으로",
+   line:"perforce doth move me"},
+  {word:"gambol", pos:"동사", act:"3막 1장",
+   ex1:"The lambs gambol in the field, leaping and skipping for joy.",
+   ex2:"Puppies love to gambol about, tumbling over each other in play.",
+   en:"to leap and skip about playfully", ko:"뛰놀다, 까불며 뛰어다니다",
+   line:"Hop in his walks and gambol in his eyes"},
+  {word:"auditor", pos:"명사", act:"3막 1장",
+   ex1:"I will be a quiet auditor and simply listen to your rehearsal.",
+   ex2:"As an auditor at the back, he heard every word of the speech.",
+   en:"a listener; a member of an audience", ko:"듣는 사람, 청중",
+   line:"I'll be an auditor"},
+  {word:"parlous", pos:"형용사", act:"3막 1장",
+   ex1:"They were in a parlous spot, with danger on every side.",
+   ex2:"It is a parlous thing to cross that bridge in the storm.",
+   en:"perilous, alarming, or dangerously risky", ko:"위험천만한, 아슬아슬한",
+   line:"a parlous fear"},
+  {word:"gleek", pos:"동사", act:"3막 1장",
+   ex1:"He likes to gleek at his friends, teasing them with sly jokes.",
+   ex2:"She could gleek wittily, mocking gently without giving offence.",
+   en:"to jest, joke, or make mocking remarks", ko:"농담하다, 비꼬다, 놀리다",
+   line:"I can gleek upon occasion"},
+  {word:"fearful", pos:"형용사", act:"3막 1장",
+   ex1:"A fearful roar, frightening to all, came from deep in the cave.",
+   ex2:"There is no more fearful sight than a wildfire at night.",
+   en:"causing fear; frightening (false friend, can mean 'scary' not 'afraid')", ko:"무서운, 두렵게 하는 (false friend)",
+   line:"a more fearful wild-fowl than your lion"},
+  {word:"casement", pos:"명사", act:"3막 1장",
+   ex1:"She opened the casement, the window, to let in the cool air.",
+   ex2:"Moonlight slipped in through the open casement.",
+   en:"a window (especially one on hinges)", ko:"여닫이창, 창문",
+   line:"the moon may shine in at the casement"},
+  {word:"consecrate", pos:"동사", act:"3막 2장",
+   ex1:"The priest came to consecrate the new chapel, making it holy.",
+   ex2:"They consecrate this ground to honor the fallen heroes.",
+   en:"to make or declare something sacred", ko:"신성하게 하다, 봉헌하다",
+   line:"her close and consecrated bower"},
+  {word:"bower", pos:"명사", act:"3막 2장",
+   ex1:"They rested in a leafy bower, shaded by vines and flowers.",
+   ex2:"Deep in the garden was a cozy bower where she liked to read.",
+   en:"a shady, leafy shelter or cozy nook in a garden", ko:"나무 그늘 정자, (수풀 속) 은신처",
+   line:"her close and consecrated bower"},
+  {word:"brake", pos:"명사", act:"3막 2장",
+   ex1:"The rabbit darted into a thick brake of thorns to hide.",
+   ex2:"We pushed through a brake of brambles to reach the stream.",
+   en:"a thick patch of bushes, ferns, or thorns", ko:"덤불, 우거진 수풀",
+   line:"enter'd in a brake"},
+  {word:"cur", pos:"명사", act:"3막 2장",
+   ex1:"'Get away, you cur!' she shouted at the snarling stray dog.",
+   ex2:"He called the bully a cowardly cur and walked off.",
+   en:"a mean or worthless dog; an insult for a contemptible person", ko:"똥개; 비열한 인간(욕설)",
+   line:"Out, dog! out, cur!"},
+  {word:"spite", pos:"명사", act:"3막 2장",
+   ex1:"He hid her keys out of pure spite, just to be mean.",
+   ex2:"She broke the toy from spite when she didn't get her way.",
+   en:"a wish to hurt or annoy someone on purpose", ko:"악의, 심술",
+   line:"O spite! O hell!"},
+  {word:"derision", pos:"명사", act:"3막 2장",
+   ex1:"Their cruel derision — laughing and mocking — made him want to disappear.",
+   ex2:"She met the silly idea with derision and rolled her eyes.",
+   en:"mocking laughter or scorn", ko:"조롱, 비웃음",
+   line:"To conjure tears... with your derision"},
+  {word:"counsel", pos:"명사", act:"3막 2장",
+   ex1:"She asked her grandfather for counsel before making the big choice.",
+   ex2:"Wise counsel from a good friend helped him calm down.",
+   en:"advice; also, a private secret shared between people", ko:"조언, 의논; 비밀",
+   line:"all the counsel that we two have shared"},
+  {word:"counterfeit", pos:"형용사/동사", act:"3막 2장",
+   ex1:"The bill was counterfeit — a fake printed to look like real money.",
+   ex2:"He counterfeited a smile, pretending to be happy.",
+   en:"fake, made to imitate the real thing; to fake", ko:"위조의, 가짜의; 위조하다, ~인 척하다",
+   line:"you counterfeit, you puppet"},
+  {word:"shrewd", pos:"형용사", act:"3막 2장",
+   ex1:"The shrewd shopper compared every price and found the best deal.",
+   ex2:"She made a shrewd guess and turned out to be exactly right.",
+   en:"sharp and clever in judgment", ko:"영리한, 빈틈없는, 약삭빠른",
+   line:"she is keen and shrewd"},
+  {word:"welkin", pos:"명사(고어)", act:"3막 2장",
+   ex1:"Stars glittered across the whole welkin on that clear night.",
+   ex2:"Thunder rolled through the dark welkin above the hills.",
+   en:"the sky; the heavens (old word)", ko:"하늘, 창공(옛말)",
+   line:"The starry welkin cover thou"},
+  {word:"testy", pos:"형용사", act:"3막 2장",
+   ex1:"He gets testy when he's hungry, snapping at everyone.",
+   ex2:"The testy old cat hissed at anyone who came too close.",
+   en:"easily annoyed; quick-tempered", ko:"성마른, 짜증을 잘 내는",
+   line:"lead these testy rivals so astray"},
+  {word:"mechanicals", pos:"명사", act:"3막 2장",
+   ex1:"A group of mechanicals, simple workmen, gathered to put on a play.",
+   ex2:"The mechanicals knew their trades well but not the stage.",
+   en:"manual workers or craftsmen", ko:"직공들, 막일꾼들",
+   line:"A crew of patches, rude mechanicals"},
+  {word:"fond", pos:"형용사", act:"3막 2장",
+   ex1:"It was a fond plan, foolish and doomed from the start.",
+   ex2:"How fond I was to believe such an obvious lie!",
+   en:"foolish or silly (false friend, not 'affectionate' here)", ko:"어리석은, 바보 같은 (false friend)",
+   line:"this fond pageant"},
+  {word:"pageant", pos:"명사", act:"3막 2장",
+   ex1:"The whole quarrel became a pageant for the others to watch.",
+   ex2:"A grand pageant of knights and banners filled the square.",
+   en:"a show, spectacle, or elaborate scene", ko:"구경거리, 볼거리, 화려한 행사",
+   line:"Shall we their fond pageant see?"},
+  {word:"juggler", pos:"명사", act:"3막 2장",
+   ex1:"You juggler! You tricked me with your clever, lying words.",
+   ex2:"She called him a juggler for the way he deceived everyone.",
+   en:"a trickster or deceiver (not only one who tosses balls)", ko:"사기꾼, 협잡꾼",
+   line:"you juggler! you canker-blossom!"},
+  {word:"canker", pos:"명사", act:"3막 2장",
+   ex1:"A canker ate at the rose from within, spoiling its bloom.",
+   ex2:"Jealousy is a canker that slowly destroys a friendship.",
+   en:"a worm or disease that eats away and destroys", ko:"(꽃을 갉아먹는) 벌레, 좀먹는 해악",
+   line:"you canker-blossom!"},
+  {word:"curst", pos:"형용사", act:"3막 2장",
+   ex1:"She was never curst, never bad-tempered or quick to scold.",
+   ex2:"A curst old man, he snapped at everyone who passed.",
+   en:"bad-tempered, quarrelsome, or shrewish", ko:"심술궂은, 사나운, 까칠한",
+   line:"I was never curst"},
+  {word:"shrewish", pos:"형용사", act:"3막 2장",
+   ex1:"In her anger she turned shrewish, scolding everyone in sight.",
+   ex2:"He feared her shrewish tongue more than any sword.",
+   en:"nagging, scolding, and sharp-tongued", ko:"앙칼진, 잔소리 심한",
+   line:"I have no gift at all in shrewishness"},
+  {word:"burr", pos:"명사", act:"3막 2장",
+   ex1:"Hang off, you burr! You cling to me and will not let go.",
+   ex2:"The seed stuck to his coat like a burr, refusing to fall.",
+   en:"a clinging, prickly seed-case; something that won't let go", ko:"(달라붙는) 가시 씨앗; 끈질기게 붙는 것",
+   line:"thou cat, thou burr! vile thing"},
+  {word:"minimus", pos:"명사", act:"3막 2장",
+   ex1:"You minimus, you tiny thing, how dare you speak so boldly!",
+   ex2:"Next to the giant, he looked a mere minimus.",
+   en:"a very tiny creature or smallest thing", ko:"아주 작은 것, 난쟁이 같은 존재",
+   line:"you minimus, of hindering knot-grass made"},
+  {word:"aby", pos:"동사", act:"3막 2장",
+   ex1:"You shall aby this insult dearly before the night is done.",
+   ex2:"He warned them they would aby their cruelty in time.",
+   en:"to pay for or suffer for (a wrong); to atone", ko:"(잘못의) 대가를 치르다, 속죄하다",
+   line:"thou shalt aby it"},
+  {word:"batty", pos:"형용사", act:"3막 2장",
+   ex1:"On batty wings, like a bat's, sleep came softly over them.",
+   ex2:"The creature spread its batty, leathery wings in the dusk.",
+   en:"bat-like (resembling a bat or its wings)", ko:"박쥐 같은",
+   line:"the batty wings of sleep"},
+  {word:"patch", pos:"명사", act:"3막 2장",
+   ex1:"That foolish patch, a clumsy clown, ruined the whole show.",
+   ex2:"A crew of patches, silly fools, stumbled about the stage.",
+   en:"a fool or clown (old slang)", ko:"바보, 얼간이, 광대 (옛 속어)",
+   line:"A crew of patches, rude mechanicals"},
+  {word:"hie", pos:"동사", act:"3막 2장",
+   ex1:"Hie home now, hurry quickly before the storm breaks.",
+   ex2:"She hied to the market, rushing to arrive before it closed.",
+   en:"to hurry or hasten (archaic)", ko:"서두르다, 급히 가다 (고어)",
+   line:"Hie therefore, Robin, overcast the night"},
+  {word:"harbinger", pos:"명사", act:"3막 2장",
+   ex1:"The first warm wind is a harbinger of spring, a sign of what's coming.",
+   ex2:"Dark clouds were the harbinger of the coming storm.",
+   en:"a forerunner; a sign that something is about to come", ko:"전조, 선구자, 앞서 알리는 것",
+   line:"Aurora's harbinger"},
+  {word:"personage", pos:"명사", act:"3막 2장",
+   ex1:"With her tall personage, her striking figure, she won every eye.",
+   ex2:"He cut a fine personage, an impressive presence, on the stage.",
+   en:"a person's bodily figure or appearance", ko:"풍채, 외모, 몸매",
+   line:"her tall personage"},
+  {word:"cheer", pos:"명사", act:"3막 2장",
+   ex1:"She was pale of cheer, her face drained of all colour.",
+   ex2:"His cheer brightened, his face lighting up with sudden joy.",
+   en:"the face or its expression (old meaning)", ko:"얼굴, 표정, 안색 (고어)",
+   line:"All fancy-sick she is and pale of cheer"},
+  {word:"wend", pos:"동사", act:"3막 2장",
+   ex1:"Slowly they wend their way home, making for the distant village.",
+   ex2:"At dusk the shepherd would wend back across the hills.",
+   en:"to go or make one's way (archaic)", ko:"(천천히) 가다, 향해 나아가다 (고어)",
+   line:"back to Athens shall the lovers wend"},
+  {word:"amiable", pos:"형용사", act:"4막 1장",
+   ex1:"Our amiable neighbor always greets us with a warm, friendly smile.",
+   ex2:"He's so amiable that he makes friends wherever he goes.",
+   en:"friendly and pleasant", ko:"상냥한, 붙임성 있는",
+   line:"While I thy amiable cheeks do coy"},
+  {word:"coy", pos:"형용사", act:"4막 1장",
+   ex1:"She gave a coy smile and wouldn't say who sent the gift.",
+   ex2:"He was coy about his plans, hinting but never telling.",
+   en:"shyly playful, or holding back to seem mysterious", ko:"수줍은 척하는, 새치름한",
+   line:"thy amiable cheeks do coy"},
+  {word:"dotage", pos:"명사", act:"4막 1장",
+   ex1:"In his dotage, the old man doted foolishly on his cat above all else.",
+   ex2:"Her silly dotage on the singer made her buy every poster he made.",
+   en:"foolish or excessive affection; also, weak-minded old age", ko:"맹목적 애정; 노망, 망령",
+   line:"Her dotage now I do begin to pity"},
+  {word:"changeling", pos:"명사", act:"4막 1장",
+   ex1:"In the old story, fairies left a changeling in place of the stolen baby.",
+   ex2:"The fairy queen refused to give up the little changeling boy.",
+   en:"a child secretly swapped (in folklore, by fairies)", ko:"(요정이 바꿔치기한) 아이, 바꿔친 아이",
+   line:"I then did ask of her her changeling child"},
+  {word:"wont", pos:"형용사", act:"4막 1장",
+   ex1:"As he was wont to do, Grandpa took his morning walk at dawn.",
+   ex2:"She read before bed, as she was wont to from childhood.",
+   en:"used to (doing something); accustomed", ko:"늘 ~하곤 하는, 습관이 된",
+   line:"Be as thou wast wont to be"},
+  {word:"wot", pos:"동사(고어)", act:"4막 1장",
+   ex1:"'I wot not where he went,' said the puzzled servant — he did not know.",
+   ex2:"By some power, I wot not what, the whole town fell asleep.",
+   en:"to know (old word)", ko:"알다(고어)",
+   line:"I wot not by what power"},
+  {word:"expound", pos:"동사", act:"4막 1장",
+   ex1:"The teacher took time to expound the hard idea until everyone understood.",
+   ex2:"He tried to expound his dream, but it was too strange to explain.",
+   en:"to explain something in detail", ko:"상세히 설명하다, 풀이하다",
+   line:"if he go about to expound this dream"},
+  {word:"provender", pos:"명사", act:"4막 1장",
+   ex1:"The stable held plenty of provender, dry oats and sweet hay.",
+   ex2:"They stored provender for the horses to last the long winter.",
+   en:"dry food for animals; fodder", ko:"(가축) 사료, 꼴",
+   line:"good dry oats... your good dry oats"},
+  {word:"concord", pos:"명사", act:"4막 1장",
+   ex1:"After years of feuding, the families finally lived in concord.",
+   ex2:"Such gentle concord between old rivals surprised everyone.",
+   en:"harmony, agreement, or peace", ko:"화합, 조화, 일치",
+   line:"How comes this gentle concord in the world"},
+  {word:"enmity", pos:"명사", act:"4막 1장",
+   ex1:"The old enmity between them melted into friendship overnight.",
+   ex2:"There was no enmity in his heart, only forgiveness.",
+   en:"deep hostility or hatred", ko:"적의, 증오, 원한",
+   line:"fear no enmity"},
+  {word:"rite", pos:"명사", act:"4막 1장",
+   ex1:"They rose early to perform the rite of May, an old spring custom.",
+   ex2:"Each wedding rite was carried out exactly as tradition required.",
+   en:"a formal ceremony or established custom", ko:"의식, 의례, 관습",
+   line:"to observe the rite of May"},
+  {word:"solemnity", pos:"명사", act:"4막 1장",
+   ex1:"The wedding solemnity lasted three days, with feasts and dancing.",
+   ex2:"They came in grace of our solemnity, to honour the great occasion.",
+   en:"a formal, dignified ceremony or celebration", ko:"엄숙한 의식, 성대한 행사",
+   line:"in grace of our solemnity"},
+  {word:"bully", pos:"명사(고어)", act:"4막 2장",
+   ex1:"'Well done, bully Bottom!' his friends cheered, clapping their good pal on the back.",
+   ex2:"In old times, calling a friend 'bully' meant 'fine fellow,' not a mean person.",
+   en:"(old, friendly meaning) a fine, good-hearted fellow; mate", ko:"(옛 의미) 좋은 친구, 멋진 녀석",
+   line:"O sweet bully Bottom!"},
+  {word:"paramour", pos:"명사", act:"4막 2장",
+   ex1:"In the old tale, the hero meets his paramour in secret each night.",
+   ex2:"She was his paramour, the one he loved above all others.",
+   en:"a lover (especially a secret or romantic one)", ko:"연인, 정인(情人)",
+   line:"a paramour is, God bless us, a thing of naught"},
+  {word:"paragon", pos:"명사", act:"4막 2장",
+   ex1:"He is a paragon of kindness, a model for everyone to follow.",
+   ex2:"Their teacher was a paragon, perfect in patience and skill.",
+   en:"a perfect example or model of excellence", ko:"본보기, 귀감, 모범",
+   line:"he is a very paragon"},
+  {word:"transported", pos:"형용사", act:"4막 2장",
+   ex1:"He is transported, carried clean away, and no one knows where.",
+   ex2:"She seemed transported with delight, lost in pure happiness.",
+   en:"carried away or overcome (here, taken off by spirits)", ko:"넋이 나간, (어디론가) 실려 간; 황홀해진",
+   line:"Out of doubt he is transported"},
+  {word:"antique", pos:"형용사", act:"5막 1장",
+   ex1:"These antique fairy tales are far older than anyone alive today.",
+   ex2:"He collects antique clocks made hundreds of years ago.",
+   en:"very old; from long ago", ko:"아주 오래된, 고대의, 골동품의",
+   line:"I never may believe these antique fables"},
+  {word:"apprehend", pos:"동사", act:"5막 1장",
+   ex1:"It was hard to apprehend the whole idea at first, but slowly she grasped it.",
+   ex2:"A child can apprehend kindness even before learning to read.",
+   en:"to understand or grasp with the mind (also: to arrest)", ko:"이해하다, 파악하다; 체포하다",
+   line:"fantasies, that apprehend more than cool reason"},
+  {word:"lunatic", pos:"명사/형용사", act:"5막 1장",
+   ex1:"People once called him a lunatic for saying the earth moves around the sun.",
+   ex2:"Driving that fast in the storm is a lunatic thing to do.",
+   en:"a wildly foolish or mad person; crazy", ko:"미치광이; 미친, 어리석은",
+   line:"The lunatic, the lover and the poet"},
+  {word:"tedious", pos:"형용사", act:"5막 1장",
+   ex1:"The long, tedious lecture dragged on, and we kept yawning.",
+   ex2:"Copying the whole list by hand was a tedious, dull task.",
+   en:"long and boring", ko:"지루한, 따분한",
+   line:"A tedious brief scene"},
+  {word:"broach", pos:"동사", act:"5막 1장",
+   ex1:"With his sword he broached the barrel, and wine poured out of the hole.",
+   ex2:"She gently broached the topic, opening up the hard conversation.",
+   en:"to pierce or open up (a container, or a subject)", ko:"(구멍을 내어) 따다, 찌르다; (화제를) 꺼내다",
+   line:"He bravely broach'd his boiling bloody breast"},
+  {word:"cranny", pos:"명사", act:"5막 1장",
+   ex1:"A tiny spider lived in a cranny in the old stone wall.",
+   ex2:"Cold air slipped in through every crack and cranny of the cabin.",
+   en:"a small narrow crack or opening", ko:"(좁은) 틈, 갈라진 구멍",
+   line:"And this the cranny is"},
+  {word:"sinister", pos:"형용사", act:"5막 1장",
+   ex1:"A sinister shadow crept along the wall, and she shivered with dread.",
+   ex2:"His sinister grin made everyone suspect he was up to no good.",
+   en:"giving a feeling of evil or harm; threatening (also: left-hand side)", ko:"불길한, 사악해 보이는; (고어) 왼쪽의",
+   line:"right and sinister"},
+  {word:"quake", pos:"동사", act:"5막 1장",
+   ex1:"She began to quake with fear when the floorboards creaked at night.",
+   ex2:"The ground quaked under the stomping of a thousand feet.",
+   en:"to shake or tremble", ko:"떨다, 흔들리다, 진동하다",
+   line:"May now perchance both quake and tremble"},
+  {word:"perchance", pos:"부사(고어)", act:"5막 1장",
+   ex1:"Wait here, and perchance the lost dog will find its way back.",
+   ex2:"Perchance, if it's sunny, we'll picnic by the river.",
+   en:"maybe; perhaps (old word)", ko:"아마, 어쩌면(고어)",
+   line:"May now perchance both quake"},
+  {word:"dole", pos:"명사(고어)", act:"5막 1장",
+   ex1:"A scene of such dole — grief and sorrow — that the whole crowd wept.",
+   ex2:"She gazed in dole at the wilted flowers she had loved.",
+   en:"sorrow; grief (old word)", ko:"비탄, 슬픔(고어)",
+   line:"What dreadful dole is here!"},
+  {word:"amends", pos:"명사", act:"5막 1장",
+   ex1:"To make amends for the broken vase, he saved up and bought a new one.",
+   ex2:"She apologized and made amends with the friend she had hurt.",
+   en:"something done to make up for a wrong", ko:"보상, 배상; 잘못을 바로잡기",
+   line:"Robin shall restore amends"},
+  {word:"abridgement", pos:"명사", act:"5막 1장",
+   ex1:"What abridgement have you, some pastime to shorten the long evening?",
+   ex2:"A little music made a pleasant abridgement of the wait.",
+   en:"a pastime or entertainment that makes time pass", ko:"심심풀이, 오락거리",
+   line:"What abridgement have you for this evening?"},
+  {word:"palpable", pos:"형용사", act:"5막 1장",
+   ex1:"The tension in the room was palpable; you could almost touch it.",
+   ex2:"His relief was palpable, plain on his face for all to see.",
+   en:"so obvious it can almost be touched or felt", ko:"손에 잡힐 듯 뚜렷한, 명백한",
+   line:"This palpable-gross play"},
+  {word:"gait", pos:"명사", act:"5막 1장",
+   ex1:"You could know him by his gait, the slow, heavy way he walked.",
+   ex2:"The horse changed its gait from a walk to a smooth trot.",
+   en:"a way or pace of walking", ko:"걸음걸이, 걸음새",
+   line:"the heavy gait of night"},
+  {word:"chink", pos:"명사", act:"5막 1장",
+   ex1:"The lovers whispered through a chink, a narrow crack in the wall.",
+   ex2:"A thin chink of light slipped under the closed door.",
+   en:"a narrow crack, gap, or opening", ko:"틈, 갈라진 금",
+   line:"through the chink of a wall"},
+  {word:"mantle", pos:"명사", act:"5막 1장",
+   ex1:"He found her mantle, her fallen cloak, stained upon the ground.",
+   ex2:"She wrapped a warm mantle around her shoulders against the cold.",
+   en:"a loose cloak or cape", ko:"망토, 겉옷",
+   line:"his mantle... here she comes"},
+  {word:"sprite", pos:"명사", act:"5막 1장",
+   ex1:"A tiny sprite, a woodland spirit, flickered among the leaves.",
+   ex2:"They believed a sprite guarded the spring deep in the forest.",
+   en:"a spirit, elf, or fairy", ko:"정령, 요정",
+   line:"every one lets forth his sprite"},
+  {word:"frolic", pos:"형용사/동사", act:"5막 1장",
+   ex1:"The fairies were frolic, merry and full of playful mischief.",
+   ex2:"The lambs began to frolic, leaping joyfully across the field.",
+   en:"merry and playful; to play happily", ko:"즐거운, 들뜬; 즐겁게 뛰놀다",
+   line:"Now are frolic"},
+  {word:"prodigious", pos:"형용사", act:"5막 1장",
+   ex1:"No prodigious mark, no monstrous or ominous sign, shall touch them.",
+   ex2:"The comet was seen as a prodigious omen of coming trouble.",
+   en:"unnatural and ominous; monstrous (also: huge)", ko:"불길한, 흉측한; (또한) 거대한",
+   line:"Nor mark prodigious"},
+  {word:"seething", pos:"형용사", act:"5막 1장",
+   ex1:"His seething brain, boiling with wild ideas, gave him no rest.",
+   ex2:"A seething crowd, hot with anger, surged toward the gates.",
+   en:"boiling, agitated, or churning", ko:"들끓는, 부글거리는, 격앙된",
+   line:"Lovers and madmen have such seething brains"},
+  {word:"compact", pos:"형용사", act:"5막 1장",
+   ex1:"The poem is compact of bright images, made up wholly of vivid pictures.",
+   ex2:"Her courage seemed compact of pure, stubborn will.",
+   en:"made up of; composed of (false friend, not 'small and dense' here)", ko:"~으로 이루어진, 구성된 (false friend)",
+   line:"of imagination all compact"},
+  {word:"constancy", pos:"명사", act:"5막 1장",
+   ex1:"The story's constancy, its steady agreement throughout, proved it true.",
+   ex2:"His constancy never wavered; he stayed faithful to the end.",
+   en:"steadiness, consistency, or faithfulness", ko:"한결같음, 일관성, 변함없음",
+   line:"grows to something of great constancy"},
+  {word:"idle", pos:"형용사", act:"5막 1장",
+   ex1:"Pay no mind to such idle talk; it is worthless and means nothing.",
+   ex2:"It was an idle rumour, empty and not worth a moment's thought.",
+   en:"trivial, worthless, or empty (false friend, not just 'lazy' here)", ko:"하찮은, 쓸데없는, 헛된 (false friend)",
+   line:"this weak and idle theme"},
+  {word:"quell", pos:"동사", act:"5막 1장",
+   ex1:"The brave knight came to quell the beast, to kill and crush it.",
+   ex2:"Soldiers were sent to quell the revolt and put it down by force.",
+   en:"to kill, crush, or put down", ko:"죽이다, 진압하다, 짓누르다",
+   line:"crush, conclude, and quell"},
+  {word:"shroud", pos:"명사", act:"5막 1장",
+   ex1:"The body was wrapped in a white shroud, a burial cloth.",
+   ex2:"The screech-owl's cry made him think of a grave and a shroud.",
+   en:"a cloth used to wrap a dead body for burial", ko:"수의, 시신을 싸는 천",
+   line:"in remembrance of a shroud"},
+  {word:"masque", pos:"명사", act:"5막 1장",
+   ex1:"The court enjoyed a masque, a fancy show of music, dance, and costume.",
+   ex2:"For the wedding they planned a grand masque to entertain the guests.",
+   en:"a courtly entertainment with dancing, music, and costumes", ko:"가면극, 궁정 여흥(춤·음악)",
+   line:"what masques, what dances shall we have"},
+  {word:"brief", pos:"명사", act:"5막 1장",
+   ex1:"Here is a brief, a short list, of all the plays we might choose.",
+   ex2:"The clerk read out the brief of cases set for that day.",
+   en:"a short written list or summary (false friend, not the adjective)", ko:"목록, 요약문 (false friend)",
+   line:"there is a brief how many sports are ripe"},
+  {word:"government", pos:"명사", act:"5막 1장",
+   ex1:"He spoke with no government, his words tumbling out in wild disorder.",
+   ex2:"Good government of the tongue means choosing each word with care.",
+   en:"control or self-command (false friend, not the state here)", ko:"통제, 절제, 다스림 (false friend)",
+   line:"a sound, but not in government"}
+];
+const PHRASES = [
+  {kind:"phrase", word:"for aught I know", pos:"숙어", act:"1막 1장",
+   ex1:"For aught I know, they may have already left the city.",
+   ex2:"She could be anywhere by now, for aught I know.",
+   en:"as far as I know; for all I know", ko:"내가 아는 한; 어쩌면",
+   line:"for aught that I could ever read", hl:["for aught I know","for aught I knew"]},
+  {kind:"phrase", word:"die the death", pos:"숙어", act:"1막 1장",
+   ex1:"Under the old law, a thief might die the death for a small crime.",
+   ex2:"He swore he would rather die the death than betray his friends.",
+   en:"to be put to death; to be executed", ko:"처형되다, 사형당하다",
+   line:"Either to die the death", hl:["die the death","died the death","dying the death"]},
+  {kind:"phrase", word:"look to", pos:"구동사", act:"1막 2장",
+   ex1:"Look to your purse in a crowded market, or it may be stolen.",
+   ex2:"She looks to the younger children while their parents are at work.",
+   en:"to take care of; to watch out for", ko:"조심하다; 돌보다, 신경 쓰다",
+   line:"let the audience look to their eyes", hl:["look to","looks to","looking to","looked to"]},
+  {kind:"phrase", word:"every mother's son", pos:"숙어", act:"1막 2장",
+   ex1:"When the alarm rang, every mother's son ran for the door.",
+   ex2:"They cheered, every mother's son of them, until they were hoarse.",
+   en:"every single person, without exception", ko:"하나도 빠짐없이 모두",
+   line:"That would hang us, every mother's son", hl:["every mother's son"]},
+  {kind:"phrase", word:"ill met", pos:"숙어", act:"2막 1장",
+   ex1:"‘Ill met!’ he muttered, sorry to run into his rival yet again.",
+   ex2:"It was an ill met chance that brought the two enemies face to face.",
+   en:"an unwelcome or unlucky meeting (opposite: well met = a glad meeting)", ko:"반갑지 않은 마주침 (반대말 well met = 반가운 만남)",
+   line:"Ill met by moonlight, proud Titania", hl:["ill met","well met"]},
+  {kind:"phrase", word:"of all loves", pos:"숙어", act:"2막 2장",
+   ex1:"Speak to me, of all loves, and tell me what is wrong!",
+   ex2:"Of all loves, do not leave me here alone in the dark.",
+   en:"for love's sake — please, I beg you (an earnest plea)", ko:"제발, 부디 (간절한 부탁)",
+   line:"Speak, of all loves!", hl:["of all loves"]},
+  {kind:"phrase", word:"stir up", pos:"구동사", act:"3막 2장",
+   ex1:"Careless words can stir up a quarrel between old friends.",
+   ex2:"The speech stirred up the crowd until they cheered wildly.",
+   en:"to provoke, excite, or incite", ko:"부추기다, 자극하다, 불러일으키다",
+   line:"stir Demetrius up with bitter wrong", hl:["stir up","stirs up","stirred up","stirring up"]},
+  {kind:"phrase", word:"give over", pos:"구동사", act:"3막 2장",
+   ex1:"He refused to give over, working on the puzzle late into the night.",
+   ex2:"After many failures she gave over and tried a brand-new plan.",
+   en:"to stop or give up (doing something)", ko:"그만두다, 단념하다, 포기하다",
+   line:"will you give her o'er?", hl:["give over","gives over","gave over","giving over","given over","give o'er"]},
+  {kind:"phrase", word:"make sport", pos:"숙어", act:"3막 2장",
+   ex1:"It is unkind to make sport of someone who is trying their best.",
+   ex2:"The two of them made sport all afternoon, laughing at silly games.",
+   en:"to make fun or amusement (sometimes at another's expense)", ko:"놀잇거리로 삼다, (남을) 놀리며 즐기다",
+   line:"that must needs be sport", hl:["make sport","makes sport","made sport","making sport"]},
+  {kind:"phrase", word:"go about to", pos:"구동사", act:"4막 1장",
+   ex1:"Don't go about to fix it alone; call someone who knows how.",
+   ex2:"Whoever goes about to cheat will be caught in the end.",
+   en:"to attempt or set out to do something", ko:"~하려고 하다, 애써 시도하다",
+   line:"if he go about to expound this dream", hl:["go about to","goes about to","going about to","went about to"]},
+  {kind:"phrase", word:"the wit of man", pos:"숙어", act:"4막 1장",
+   ex1:"The puzzle was beyond the wit of man; no one could ever solve it.",
+   ex2:"It would take more than the wit of man to explain such a wonder.",
+   en:"human cleverness or understanding", ko:"인간의 지혜·이해력",
+   line:"the wit of man... to expound this dream", hl:["the wit of man","wit of man"]},
+  {kind:"phrase", word:"a thing of naught", pos:"숙어", act:"4막 2장",
+   ex1:"To them it was a thing of naught, not worth a second glance.",
+   ex2:"He dismissed the gift as a thing of naught and threw it away.",
+   en:"a worthless or wicked thing", ko:"하찮은 것; 못된 것",
+   line:"a paramour is... a thing of naught", hl:["a thing of naught","thing of naught"]},
+  {kind:"phrase", word:"body forth", pos:"구동사", act:"5막 1장",
+   ex1:"A good poet can body forth feelings that have no name.",
+   ex2:"Her drawings body forth the strange creatures of her dreams.",
+   en:"to give shape or form to something imagined", ko:"(상상한 것에) 형체를 부여하다, 빚어내다",
+   line:"imagination bodies forth", hl:["body forth","bodies forth","bodied forth","bodying forth"]},
+  {kind:"phrase", word:"stand upon", pos:"구동사", act:"5막 1장",
+   ex1:"He stands upon good manners and will not excuse rudeness.",
+   ex2:"Let us not stand upon small details and miss the bigger point.",
+   en:"to insist on or be particular about", ko:"~을 따지다, 고집하다, 까다롭게 굴다",
+   line:"let him not stand upon points", hl:["stand upon","stands upon","standing upon","stood upon"]},
+  {kind:"phrase", word:"the man in the moon", pos:"숙어", act:"5막 1장",
+   ex1:"As a child she waved at the man in the moon every single night.",
+   ex2:"He pointed up and asked if the man in the moon was watching them.",
+   en:"the imaginary figure people 'see' on the moon's surface", ko:"달 속의 사람 (달 무늬를 사람처럼 본 것)",
+   line:"myself the man i' the moon", hl:["the man in the moon","man in the moon"]}
+];
+
+/* ---------- combined study deck: words + phrases, in reading order ---------- */
+var ITEMS = WORDS.concat(typeof PHRASES !== "undefined" ? PHRASES : []);
+(function sortItems() {
+  function k(it) { var m = /(\d+)막\s*(\d+)장/.exec(it.act); return m ? (parseInt(m[1], 10) * 10 + parseInt(m[2], 10)) : 999; }
+  ITEMS.forEach(function (it, i) { it.__i = i; });
+  ITEMS.sort(function (a, b) { return (k(a) - k(b)) || (a.__i - b.__i); });
+  ITEMS.forEach(function (it) { delete it.__i; });
+})();
+var WORD_ITEMS = ITEMS.filter(function (it) { return it.kind !== "phrase"; });
+
+/* ---------- storage shim (graceful fallback) ---------- */
+var store = (function () {
+  var mem = {};
+  function test() {
+    try {
+      var k = "__t" + Math.random();
+      localStorage.setItem(k, "1");
+      localStorage.removeItem(k);
+      return true;
+    } catch (e) { return false; }
+  }
+  var ok = test();
+  return {
+    get: function (k) {
+      try { return ok ? localStorage.getItem(k) : (k in mem ? mem[k] : null); }
+      catch (e) { return k in mem ? mem[k] : null; }
+    },
+    set: function (k, v) {
+      try { if (ok) localStorage.setItem(k, v); else mem[k] = v; }
+      catch (e) { mem[k] = v; }
+    }
+  };
+})();
+
+var PKEY = "midsummer_progress_v1";
+var progress = (function () {
+  try { return JSON.parse(store.get(PKEY)) || {}; }
+  catch (e) { return {}; }
+})();
+function saveProgress() { store.set(PKEY, JSON.stringify(progress)); }
+function rec(word) {
+  if (!progress[word]) progress[word] = { status: "new", seen: 0, correct: 0, wrong: 0 };
+  return progress[word];
+}
+function isMastered(word) {
+  var r = progress[word];
+  return !!r && r.status === "known";
+}
+
+/* ---------- helpers ---------- */
+function shuffle(a) {
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+}
+function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+/* inflection-aware highlighter: builds a set of plausible surface forms */
+function highlight(sentence, word, hlForms) {
+  var list;
+  if (hlForms && hlForms.length) {
+    list = hlForms.slice().sort(function (a, b) { return b.length - a.length; });
+  } else {
+    var w = word.toLowerCase();
+    var forms = {};
+    function add(f) { if (f && f.length > 1) forms[f] = true; }
+    add(w);
+    add(w + "s"); add(w + "es"); add(w + "d"); add(w + "ed"); add(w + "ing");
+    add(w + "'d"); add(w + "'s"); add(w + "'");
+    if (/e$/.test(w)) { var st = w.slice(0, -1); add(st + "ing"); add(st + "ed"); }
+    if (/y$/.test(w)) { var sy = w.slice(0, -1); add(sy + "ies"); add(sy + "ied"); }
+    if (/[^aeiou][aeiou][^aeiouwxy]$/.test(w)) {
+      var d = w + w.charAt(w.length - 1);
+      add(d + "ing"); add(d + "ed");
+    }
+    list = Object.keys(forms).sort(function (a, b) { return b.length - a.length; });
+  }
+  var re = new RegExp("\\b(" + list.map(escRe).join("|") + ")\\b", "gi");
+  return esc(sentence).replace(re, function (m) { return '<mark>' + m + '</mark>'; });
+}
+
+/* ---------- speech ---------- */
+function speak(word) {
+  try {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(word);
+    u.lang = "en-US"; u.rate = 0.9;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ---------- motes (fairy lights) ---------- */
+(function makeMotes() {
+  var host = document.getElementById("motes");
+  if (!host) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var n = reduce ? 0 : 26;
+  for (var i = 0; i < n; i++) {
+    var d = document.createElement("span");
+    d.className = "mote";
+    var s = 2 + Math.random() * 4;
+    d.style.width = s + "px"; d.style.height = s + "px";
+    d.style.left = Math.random() * 100 + "%";
+    d.style.top = Math.random() * 100 + "%";
+    d.style.animationDuration = (9 + Math.random() * 12) + "s";
+    d.style.animationDelay = (-Math.random() * 18) + "s";
+    d.style.opacity = 0.2 + Math.random() * 0.5;
+    host.appendChild(d);
+  }
+})();
+
+/* ---------- progress bar ---------- */
+function updateProgress() {
+  var m = 0;
+  for (var i = 0; i < ITEMS.length; i++) if (isMastered(ITEMS[i].word)) m++;
+  var pct = Math.round((m / ITEMS.length) * 100);
+  document.getElementById("masteredN").textContent = m;
+  document.getElementById("progPct").textContent = pct + "%";
+  document.getElementById("progFill").style.width = pct + "%";
+}
+
+/* ---------- app shell ---------- */
+var app = document.getElementById("app");
+var mode = "learn";
+
+var tabs = document.getElementById("tabs");
+tabs.addEventListener("click", function (e) {
+  var b = e.target.closest(".tab");
+  if (!b) return;
+  setMode(b.getAttribute("data-mode"));
+});
+function setMode(m) {
+  mode = m;
+  var bs = tabs.querySelectorAll(".tab");
+  for (var i = 0; i < bs.length; i++) {
+    var on = bs[i].getAttribute("data-mode") === m;
+    bs[i].setAttribute("aria-selected", on ? "true" : "false");
+  }
+  render();
+}
+
+/* ===================================================================
+   LEARN MODE
+=================================================================== */
+var learnDeck = ITEMS.slice();
+var learnIdx = 0;
+
+function renderLearn() {
+  if (learnIdx < 0) learnIdx = 0;
+  if (learnIdx >= learnDeck.length) learnIdx = learnDeck.length - 1;
+  var w = learnDeck[learnIdx];
+  var r = rec(w.word);
+  r.seen++; saveProgress();
+
+  var ratingClass = isMastered(w.word) ? ' is-known' : '';
+  app.innerHTML =
+    '<div class="card learn' + ratingClass + '">' +
+      '<div class="card-top">' +
+        '<span class="act-tag">' + esc(w.act) + '</span>' +
+        '<span class="counter">' + (learnIdx + 1) + ' / ' + learnDeck.length + '</span>' +
+      '</div>' +
+      '<div class="headword-row top">' +
+        '<span class="headword">' + esc(w.word) + '</span>' +
+        '<button class="speak" id="speakBtn" aria-label="발음 듣기" title="발음 듣기 (L)">🔊</button>' +
+        '<span class="pos">' + esc(w.pos) + '</span>' +
+      '</div>' +
+      '<div class="ex-block">' +
+        '<p class="ex-hint">예문을 보고 뜻을 떠올려 보세요</p>' +
+        '<p class="ex">' + highlight(w.ex1, w.word, w.hl) + '</p>' +
+        '<p class="ex">' + highlight(w.ex2, w.word, w.hl) + '</p>' +
+      '</div>' +
+      '<div class="reveal" id="revealZone">' +
+        '<button class="btn reveal-btn" id="showEn">영어 뜻 보기 <kbd>Space</kbd></button>' +
+      '</div>' +
+      '<div class="rate" id="rateRow" hidden>' +
+        '<span class="rate-q">스스로 평가해 볼까요?</span>' +
+        '<div class="rate-btns">' +
+          '<button class="rate-b good" data-r="known"><kbd>1</kbd> 알겠어요</button>' +
+          '<button class="rate-b mid" data-r="learning"><kbd>2</kbd> 애매해요</button>' +
+          '<button class="rate-b bad" data-r="unknown"><kbd>3</kbd> 모르겠어요</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="nav-row">' +
+        '<button class="btn ghost" id="prevBtn">← 이전</button>' +
+        '<button class="btn ghost" id="shufBtn">🔀 섞기</button>' +
+        '<button class="btn" id="nextBtn">다음 →</button>' +
+      '</div>' +
+      '<p class="kbd-hint">단축키 — <kbd>Space</kbd> 뜻 펼치기 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 평가 · <kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>S</kbd> 섞기 · <kbd>L</kbd> 발음</p>' +
+    '</div>';
+
+  document.getElementById("speakBtn").addEventListener("click", function () { speak(w.word); });
+
+  var revealZone = document.getElementById("revealZone");
+  document.getElementById("showEn").addEventListener("click", function () {
+    revealZone.innerHTML =
+      '<div class="word-reveal">' +
+        '<p class="en-def">' + esc(w.en) + '</p>' +
+        '<button class="btn reveal-btn" id="showKo">한국어 뜻 보기 <kbd>Space</kbd></button>' +
+      '</div>';
+    document.getElementById("showKo").addEventListener("click", function () {
+      var kz = document.querySelector(".word-reveal");
+      var ko = document.createElement("div");
+      ko.className = "ko-block";
+      ko.innerHTML =
+        '<p class="ko-def">' + esc(w.ko) + '</p>' +
+        '<p class="line"><span class="line-label">원문</span>“' + esc(w.line) + '”</p>';
+      document.getElementById("showKo").remove();
+      kz.appendChild(ko);
+      document.getElementById("rateRow").hidden = false;
+    });
+  });
+
+  var rr = document.getElementById("rateRow");
+  rr.addEventListener("click", function (e) {
+    var b = e.target.closest(".rate-b");
+    if (!b) return;
+    var v = b.getAttribute("data-r");
+    rec(w.word).status = v;
+    saveProgress(); updateProgress();
+    if (v === "known") {
+      learnDeck.splice(learnIdx, 1);                 /* mastered → leaves the deck */
+      if (learnDeck.length === 0) { renderAllKnown(); return; }
+      if (learnIdx >= learnDeck.length) { renderRoundDone(); return; }
+      renderLearn();                                  /* next card now sits at this index */
+    } else {
+      if (learnIdx < learnDeck.length - 1) { learnIdx++; renderLearn(); }
+      else renderRoundDone();                          /* not-known cards stay for the next round */
+    }
+  });
+
+  document.getElementById("prevBtn").addEventListener("click", function () {
+    if (learnIdx > 0) { learnIdx--; renderLearn(); }
+  });
+  document.getElementById("nextBtn").addEventListener("click", function () {
+    if (learnIdx < learnDeck.length - 1) { learnIdx++; renderLearn(); }
+    else renderRoundDone();
+  });
+  document.getElementById("shufBtn").addEventListener("click", function () {
+    learnDeck = shuffle(learnDeck); learnIdx = 0; renderLearn();
+  });
+}
+
+function notKnownDeck() {
+  return ITEMS.filter(function (it) { return !isMastered(it.word); });
+}
+
+function renderRoundDone() {
+  var remaining = learnDeck.length;
+  if (remaining === 0) { renderAllKnown(); return; }
+  app.innerHTML =
+    '<div class="card center">' +
+      '<div class="big-num">🌙</div>' +
+      '<h2 class="done-h">한 바퀴 끝!</h2>' +
+      '<p>아직 <b style="color:var(--gold)">' + remaining + '개</b>가 남았어요. “알겠어요”를 누른 단어는 빠지고, 나머지는 계속 남아 다시 나와요.</p>' +
+      '<div class="nav-row" style="justify-content:center;margin-top:18px">' +
+        '<button class="btn" id="againBtn">남은 단어 다시 보기 →</button>' +
+        '<button class="btn ghost" id="shufAgain">🔀 섞어서 다시</button>' +
+        '<button class="btn ghost" id="toMc">객관식 풀기</button>' +
+      '</div>' +
+    '</div>';
+  document.getElementById("againBtn").addEventListener("click", function () { learnIdx = 0; renderLearn(); });
+  document.getElementById("shufAgain").addEventListener("click", function () { learnDeck = shuffle(learnDeck); learnIdx = 0; renderLearn(); });
+  document.getElementById("toMc").addEventListener("click", function () { setMode("mc"); });
+}
+
+function renderAllKnown() {
+  app.innerHTML =
+    '<div class="card center">' +
+      '<div class="big-num">🌟</div>' +
+      '<h2 class="done-h">모두 익혔어요!</h2>' +
+      '<p>' + ITEMS.length + '개 단어·표현을 전부 “알겠어요”로 표시했어요. 정말 잘했어요! 퀴즈로 확인하거나, 전체를 한 번 더 복습할 수 있어요.</p>' +
+      '<div class="nav-row" style="justify-content:center;margin-top:18px">' +
+        '<button class="btn" id="reviewAll">전체 다시 보기</button>' +
+        '<button class="btn ghost" id="toMc2">객관식 풀기 →</button>' +
+      '</div>' +
+    '</div>';
+  document.getElementById("reviewAll").addEventListener("click", function () {
+    learnDeck = ITEMS.slice(); learnIdx = 0; renderLearn();
+  });
+  document.getElementById("toMc2").addEventListener("click", function () { setMode("mc"); });
+}
+
+/* ===================================================================
+   QUIZ ENGINE (shared)
+=================================================================== */
+function buildQuiz(pool) {
+  return { deck: shuffle(pool), i: 0, score: 0, done: 0 };
+}
+
+/* ----- Multiple choice: English word + example -> Korean meaning ----- */
+function renderMC() { renderQuizMode("mc"); }
+function renderShort() { renderQuizMode("short"); }
+function renderCloze() { renderQuizMode("cloze"); }
+
+var quizState = null;
+var quizMode = null;
+
+function renderQuizMode(qm) {
+  var pool = (qm === "short") ? WORD_ITEMS.slice() : ITEMS.slice();
+  if (!quizState || quizMode !== qm) {
+    quizMode = qm;
+    quizState = buildQuiz(pool);
+  }
+  drawQuizCard();
+}
+
+function drawQuizCard() {
+  var qs = quizState;
+  if (qs.i >= qs.deck.length) return renderQuizDone();
+  var w = qs.deck[qs.i];
+
+  var header =
+    '<div class="card-top">' +
+      '<span class="act-tag">' + esc(w.act) + '</span>' +
+      '<span class="counter">' + (qs.i + 1) + ' / ' + qs.deck.length + ' · 점수 ' + qs.score + '</span>' +
+    '</div>';
+
+  if (quizMode === "mc") {
+    var others = shuffle(ITEMS.filter(function (x) { return x.ko !== w.ko; })).slice(0, 3);
+    var opts = shuffle([w.ko].concat(others.map(function (x) { return x.ko; })));
+    app.innerHTML =
+      '<div class="card quiz">' + header +
+        '<p class="q-prompt">다음 단어의 뜻으로 알맞은 것은?</p>' +
+        '<div class="q-word"><span class="headword">' + esc(w.word) + '</span>' +
+          '<button class="speak" id="qSpeak" aria-label="발음 듣기">🔊</button></div>' +
+        '<p class="q-ex">' + highlight(w.ex1, w.word, w.hl) + '</p>' +
+        '<div class="options" id="opts"></div>' +
+        '<div class="feedback" id="fb"></div>' +
+        '<p class="kbd-hint">단축키 — <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 보기 선택 · <kbd>Enter</kbd> 다음</p>' +
+      '</div>';
+    document.getElementById("qSpeak").addEventListener("click", function () { speak(w.word); });
+    var oc = document.getElementById("opts");
+    opts.forEach(function (txt, i) {
+      var b = document.createElement("button");
+      b.className = "opt"; b.setAttribute("data-val", txt);
+      var key = document.createElement("span"); key.className = "key"; key.textContent = (i + 1);
+      var lbl = document.createElement("span"); lbl.textContent = txt;
+      b.appendChild(key); b.appendChild(lbl);
+      b.addEventListener("click", function () { answerChoice(b, txt === w.ko, w, opts, "ko"); });
+      oc.appendChild(b);
+    });
+  }
+
+  else if (quizMode === "cloze") {
+    var others2 = shuffle(ITEMS.filter(function (x) { return x.word !== w.word; })).slice(0, 3);
+    var opts2 = shuffle([w.word].concat(others2.map(function (x) { return x.word; })));
+    var blanked = highlight(w.ex1, w.word, w.hl).replace(/<mark>.*?<\/mark>/i, '<span class="blank">____</span>');
+    app.innerHTML =
+      '<div class="card quiz">' + header +
+        '<p class="q-prompt">빈칸에 들어갈 단어는?</p>' +
+        '<p class="q-ex">' + blanked + '</p>' +
+        '<p class="q-ko-hint">뜻: ' + esc(w.ko) + '</p>' +
+        '<div class="options" id="opts"></div>' +
+        '<div class="feedback" id="fb"></div>' +
+        '<p class="kbd-hint">단축키 — <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 보기 선택 · <kbd>Enter</kbd> 다음</p>' +
+      '</div>';
+    var oc2 = document.getElementById("opts");
+    opts2.forEach(function (txt, i) {
+      var b = document.createElement("button");
+      b.className = "opt mono"; b.setAttribute("data-val", txt);
+      var key = document.createElement("span"); key.className = "key"; key.textContent = (i + 1);
+      var lbl = document.createElement("span"); lbl.textContent = txt;
+      b.appendChild(key); b.appendChild(lbl);
+      b.addEventListener("click", function () { answerChoice(b, txt === w.word, w, opts2, "word"); });
+      oc2.appendChild(b);
+    });
+  }
+
+  else { /* short answer */
+    var blanked2 = highlight(w.ex1, w.word, w.hl).replace(/<mark>.*?<\/mark>/i, '<span class="blank">____</span>');
+    app.innerHTML =
+      '<div class="card quiz">' + header +
+        '<p class="q-prompt">뜻을 보고 빈칸에 알맞은 <b>영어 단어</b>를 직접 적어 보세요.</p>' +
+        '<p class="q-ko-big">' + esc(w.ko) + '</p>' +
+        '<p class="q-ex">' + blanked2 + '</p>' +
+        '<div class="answer-box">' +
+          '<input type="text" id="ansIn" placeholder="영어 단어 입력…" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+          '<button class="btn" id="ansBtn">확인</button>' +
+        '</div>' +
+        '<div class="feedback" id="fb"></div>' +
+        '<p class="kbd-hint">단축키 — <kbd>Enter</kbd> 제출 / 다음</p>' +
+      '</div>';
+    var inp = document.getElementById("ansIn");
+    inp.focus();
+    var submit = function () { answerShort(inp.value, w); };
+    document.getElementById("ansBtn").addEventListener("click", submit);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
+  }
+}
+
+function lockOptions() {
+  var bs = app.querySelectorAll(".opt");
+  for (var i = 0; i < bs.length; i++) bs[i].disabled = true;
+}
+
+function answerChoice(btn, correct, w, opts, field) {
+  lockOptions();
+  var r = rec(w.word);
+  var bs = app.querySelectorAll(".opt");
+  for (var i = 0; i < bs.length; i++) {
+    if (bs[i].getAttribute("data-val") === w[field]) bs[i].classList.add("correct");
+  }
+  var fb = document.getElementById("fb");
+  if (correct) {
+    btn.classList.add("correct");
+    r.correct++; r.status = "known"; quizState.score++;
+    fb.innerHTML = '<span class="fb-ok">잘했어요! ✦</span>';
+  } else {
+    btn.classList.add("wrong");
+    r.wrong++; if (r.status !== "known") r.status = "learning";
+    fb.innerHTML = '<span class="fb-no">아쉬워요.</span> 정답: <b>' + esc(w[field]) + '</b>' +
+      ' <span class="fb-extra">(' + esc(w.word) + ' — ' + esc(w.ko) + ')</span>';
+  }
+  saveProgress(); updateProgress();
+  addNext(fb);
+}
+
+function answerShort(val, w) {
+  var clean = (val || "").trim().toLowerCase();
+  if (!clean) { document.getElementById("ansIn").focus(); return; }
+  var r = rec(w.word);
+  var ok = clean === w.word.toLowerCase();
+  document.getElementById("ansIn").disabled = true;
+  document.getElementById("ansBtn").disabled = true;
+  var fb = document.getElementById("fb");
+  if (ok) {
+    r.correct++; r.status = "known"; quizState.score++;
+    fb.innerHTML = '<span class="fb-ok">정확해요! ✦</span> <b>' + esc(w.word) + '</b>';
+  } else {
+    r.wrong++; if (r.status !== "known") r.status = "learning";
+    fb.innerHTML = '<span class="fb-no">정답은</span> <b>' + esc(w.word) + '</b>' +
+      ' <span class="fb-extra">— ' + esc(w.en) + '</span>';
+  }
+  saveProgress(); updateProgress();
+  addNext(fb);
+}
+
+function addNext(fb) {
+  var row = document.createElement("div");
+  row.className = "nav-row"; row.style.marginTop = "16px"; row.style.justifyContent = "flex-end";
+  var b = document.createElement("button");
+  b.className = "btn"; b.textContent = (quizState.i + 1 >= quizState.deck.length) ? "결과 보기 →" : "다음 →";
+  b.addEventListener("click", function () { quizState.i++; drawQuizCard(); });
+  row.appendChild(b);
+  fb.appendChild(row);
+  b.focus();
+}
+
+function renderQuizDone() {
+  var qs = quizState;
+  var pct = Math.round((qs.score / qs.deck.length) * 100);
+  var msg = pct >= 90 ? "요정 여왕도 감탄할 실력이에요!" :
+            pct >= 70 ? "아주 좋아요. 조금만 더 다듬으면 완벽해요." :
+            pct >= 40 ? "절반은 넘었어요. 배우기로 한 번 더 다져 봐요." :
+                        "괜찮아요. 배우기 모드로 한 번 더 둘러볼까요?";
+  app.innerHTML =
+    '<div class="card center">' +
+      '<div class="big-num">' + qs.score + '<span style="font-size:1.4rem;color:var(--muted)"> / ' + qs.deck.length + '</span></div>' +
+      '<p style="color:var(--gold);font-family:\'Cormorant Garamond\',serif;font-size:1.5rem;margin:4px 0">' + pct + '%</p>' +
+      '<p>' + msg + '</p>' +
+      '<div class="nav-row" style="justify-content:center;margin-top:18px">' +
+        '<button class="btn ghost" id="retry">다시 풀기</button>' +
+        '<button class="btn" id="toList">단어 목록 보기 →</button>' +
+      '</div>' +
+    '</div>';
+  document.getElementById("retry").addEventListener("click", function () {
+    quizState = buildQuiz((quizMode === "short") ? WORD_ITEMS.slice() : ITEMS.slice()); drawQuizCard();
+  });
+  document.getElementById("toList").addEventListener("click", function () { setMode("list"); });
+}
+
+/* ===================================================================
+   WORD LIST
+=================================================================== */
+function renderList() {
+  var rows = "";
+  ITEMS.forEach(function (it, i) {
+    var phraseTag = it.kind === "phrase" ? ' <span class="l-kind">' + esc(it.pos) + '</span>' : '';
+    rows +=
+      '<div class="lrow">' +
+        '<div class="lhead">' +
+          '<span class="lnum">' + (i + 1) + '</span>' +
+          '<span class="lword">' + esc(it.word) + '</span>' +
+          '<button class="speak l-speak" data-w="' + esc(it.word) + '" aria-label="발음 듣기">🔊</button>' +
+          (it.kind === "phrase" ? phraseTag : '<span class="l-kind">' + esc(it.pos) + '</span>') +
+          '<span class="l-act">' + esc(it.act) + '</span>' +
+        '</div>' +
+        '<div class="lmeans">' +
+          '<div class="lmean en"><span class="l-lbl">EN</span><span class="l-text en-cell">' + esc(it.en) + '</span></div>' +
+          '<div class="lmean ko"><span class="l-lbl">KO</span><span class="l-text ko-cell">' + esc(it.ko) + '</span></div>' +
+        '</div>' +
+      '</div>';
+  });
+
+  app.innerHTML =
+    '<div class="card listcard">' +
+      '<div class="list-top">' +
+        '<p class="list-intro">전체 <b>' + ITEMS.length + '개</b>. 뜻은 가려져 있어요 — 아래 버튼으로 한꺼번에 켜거나, 가려진 뜻을 <b>탭하면</b> 하나만 볼 수 있어요.</p>' +
+        '<div class="list-toggles">' +
+          '<button class="ltoggle" id="tgEn" aria-pressed="false">👁 영어뜻</button>' +
+          '<button class="ltoggle" id="tgKo" aria-pressed="false">👁 한국어뜻</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="wlist" id="wlist">' + rows + '</div>' +
+    '</div>';
+
+  var wlist = document.getElementById("wlist");
+  var tgEn = document.getElementById("tgEn");
+  var tgKo = document.getElementById("tgKo");
+  tgEn.addEventListener("click", function () {
+    var on = wlist.classList.toggle("show-en");
+    tgEn.setAttribute("aria-pressed", on ? "true" : "false");
+    tgEn.classList.toggle("on", on);
+  });
+  tgKo.addEventListener("click", function () {
+    var on = wlist.classList.toggle("show-ko");
+    tgKo.setAttribute("aria-pressed", on ? "true" : "false");
+    tgKo.classList.toggle("on", on);
+  });
+  wlist.addEventListener("click", function (e) {
+    var sp = e.target.closest(".l-speak");
+    if (sp) { speak(sp.getAttribute("data-w")); return; }
+    var cell = e.target.closest(".en-cell, .ko-cell");
+    if (cell) { cell.classList.toggle("revealed"); }
+  });
+}
+
+/* ===================================================================
+   GRAMMAR HELPER
+=================================================================== */
+function gTable(cols, rows) {
+  var h = '<table class="gtbl"><thead><tr>';
+  cols.forEach(function (c) { h += '<th>' + c + '</th>'; });
+  h += '</tr></thead><tbody>';
+  rows.forEach(function (r) {
+    h += '<tr>';
+    r.forEach(function (cell, i) { h += '<td' + (i === 0 ? ' class="g-key"' : '') + '>' + cell + '</td>'; });
+    h += '</tr>';
+  });
+  return h + '</tbody></table>';
+}
+function gSection(num, title, sub, body) {
+  return '<section class="gsec">' +
+    '<h3><span class="gnum">' + num + '</span>' + title + '</h3>' +
+    (sub ? '<p class="gsub">' + sub + '</p>' : '') + body + '</section>';
+}
+
+function renderGrammar() {
+  var pronouns = gTable(["옛말", "뜻 (격)", "현대 영어", "예문"], [
+    ["thou", "너 (주격)", "you", "<i>thou art</i> = you are"],
+    ["thee", "너를·너에게 (목적격)", "you", "<i>I love thee</i> = I love you"],
+    ["thy", "너의 (자음 앞)", "your", "<i>thy hand</i> = your hand"],
+    ["thine", "너의 (모음 앞)·너의 것", "your·yours", "<i>thine eyes</i>; <i>it is thine</i>"],
+    ["ye", "너희 (옛 복수·주격)", "you", "<i>ye gods</i> = you gods"]
+  ]);
+
+  var endings = gTable(["주어", "동사 어미", "예 (옛말 → 현대)"], [
+    ["thou", "-(e)st", "thou go<b>est</b> → you go · thou know<b>est</b> → you know"],
+    ["he/she/it", "-eth / -th", "he go<b>eth</b> → he goes · he ha<b>th</b> → he has"]
+  ]);
+
+  var verbs = gTable(["옛말", "현대 영어", "옛말", "현대 영어"], [
+    ["art", "are", "wert", "were"],
+    ["hast", "have (너)", "hath", "has (그/그녀)"],
+    ["dost", "do (너)", "doth", "does"],
+    ["shalt", "shall", "wilt", "will"],
+    ["canst", "can", "mayst", "may"],
+    ["wouldst", "would", "couldst", "could"]
+  ]);
+
+  var contr = gTable(["축약형", "원래말", "뜻"], [
+    ["'tis", "it is", "~이다"],
+    ["'twas", "it was", "~였다"],
+    ["o'er", "over", "~위로, 넘어"],
+    ["ne'er", "never", "결코 ~않다"],
+    ["e'er", "ever", "언제나, 한 번이라도"],
+    ["e'en", "even / evening", "~조차 / 저녁"],
+    ["'gainst", "against", "~에 맞서"],
+    ["ope", "open", "열다"]
+  ]);
+
+  var oldwords = gTable(["옛 단어", "뜻", "메모"], [
+    ["ere", "~전에 (before)", "<i>ere night</i> = 밤이 되기 전에"],
+    ["oft", "자주 (often)", ""],
+    ["anon", "곧, 잠시 후 (soon)", ""],
+    ["hence", "여기서부터·물러가라", "<i>get thee hence</i> = 여기서 나가라"],
+    ["thence", "거기서부터", ""],
+    ["whence", "어디서부터", ""],
+    ["hither", "이리로 (to here)", ""],
+    ["thither", "저리로 (to there)", ""],
+    ["whither", "어디로 (to where)", ""],
+    ["yonder", "저기 (over there)", ""],
+    ["wherefore", "<b>왜</b> (why)", "⚠ ‘어디’가 아니라 <b>왜</b>!"],
+    ["methinks", "내 생각엔 (it seems to me)", ""],
+    ["prithee", "부디 (please = I pray thee)", ""],
+    ["marry", "참으로, 원 (가벼운 감탄)", ""],
+    ["forsooth", "정말로, 참으로", ""],
+    ["fie", "에잇!, 쯧쯧 (역겨움·꾸짖음)", ""],
+    ["aye / nay", "예 / 아니오", ""],
+    ["mark / list / hark", "잘 보라 / 들어라", "주의를 끄는 말"]
+  ]);
+
+  var syntax =
+    '<ul class="glist">' +
+    '<li><b>어순 도치</b> — 주어·동사가 자주 뒤집혀요. <i>“Met we”</i> = We met, <i>“loved I not”</i> = if I did not love.</li>' +
+    '<li><b>강조의 do/did</b> — <i>“I do entreat”</i>는 그냥 <i>I entreat</i>(간청한다)의 강조형이에요.</li>' +
+    '<li><b>이중 비교·최상급</b> — <i>“more better”</i>, <i>“most unkindest”</i>처럼 겹쳐 써서 <b>강조</b>해요. 현대 문법에선 틀리지만 셰익스피어에선 정상.</li>' +
+    '<li><b>이중 부정</b>도 강조용이에요 (부정이 풀리지 않아요).</li>' +
+    '<li><b>옛 복수형</b> — <i>eyne</i> = eyes(눈들)처럼 -n 복수가 나오기도 해요.</li>' +
+    '<li><b>thou vs you</b> — thou/thee는 친한 사이나 아랫사람에게, you는 정중하게. 연인이 싸울 때 <b>you → thou</b>로 바뀌면 그만큼 감정이 격해졌다는 신호!</li>' +
+    '</ul>';
+
+  var myth = gTable(["이름", "누구·무엇", "작품에서의 의미"], [
+    ["Cupid", "사랑의 신 (활을 쏨)", "눈 먼 채 화살을 쏨 → ‘사랑은 맹목적’이라는 주제"],
+    ["Venus", "사랑·미의 여신", "사랑·욕망의 상징"],
+    ["Diana / Phoebe", "달·순결의 여신", "수녀가 되라는 말, ‘차가운 달’ 이미지와 연결"],
+    ["Apollo &amp; Daphne", "쫓는 신 / 도망친 님프", "‘쫓고 쫓기는 사랑’ 비유 (헬레나·디미트리어스)"],
+    ["Hercules / Cadmus", "그리스 영웅들", "사냥 장면을 웅장하게 빗댐 (4막)"],
+    ["the Fates / Furies", "운명·복수의 여신들", "직공들의 비극 패러디(피라무스)에서 과장되게 등장"],
+    ["Aurora", "새벽의 여신", "동틀 녘을 가리킴"],
+    ["Theseus / Hippolyta", "아테네 공작 / 아마존 여왕", "결혼을 앞둔 두 사람, 극의 틀이 되는 인물"]
+  ]);
+
+  app.innerHTML =
+    '<div class="card grammar">' +
+      '<div class="card-top"><span class="act-tag">원문 읽기 도우미</span></div>' +
+      '<p class="g-intro">원문이 어려운 진짜 이유는 단어보다 <b>옛 문법</b>인 경우가 많아요. 아래만 익혀 두면 셰익스피어 영어가 훨씬 잘 읽힙니다. (IGCSE 지문은 원문 그대로 출제돼요.)</p>' +
+      gSection("1", "옛 인칭대명사 thou·thee·thy·thine", "‘너’를 가리키는 옛 표현이에요.", pronouns) +
+      gSection("2", "옛 동사 어미 -est · -eth(-th)", "주어에 따라 동사 끝이 달라져요.", endings) +
+      gSection("3", "자주 나오는 옛 동사형", "hath=has, doth=does처럼 짝지어 외우면 빨라요.", verbs) +
+      gSection("4", "축약형", "아포스트로피(’)로 글자가 빠진 형태예요.", contr) +
+      gSection("5", "자주 나오는 옛 단어 (방향·시간·감탄)", "이 단어들은 카드 대신 여기서 한 번에 익혀요.", oldwords) +
+      gSection("6", "까다로운 어순·문법 포인트", "", syntax) +
+      gSection("7", "신화·고전 이름 빠른 사전", "작품 속 비유(알루전)를 이해하는 열쇠예요.", myth) +
+      '<p class="g-foot">팁 — 모르는 줄을 만나면 ① 옛 대명사·동사형을 현대어로 바꿔 읽고 ② 도치된 어순을 평서문으로 풀어 보세요. 그래도 막히면 단어 탭에서 뜻을 확인하면 돼요.</p>' +
+    '</div>';
+}
+
+/* ===================================================================
+   ROUTER
+=================================================================== */
+function render() {
+  if (mode === "learn") {
+    learnDeck = notKnownDeck();
+    learnIdx = 0;
+    if (learnDeck.length === 0) { renderAllKnown(); }
+    else { renderLearn(); }
+  }
+  else if (mode === "list") renderList();
+  else if (mode === "mc") renderMC();
+  else if (mode === "short") renderShort();
+  else if (mode === "cloze") renderCloze();
+  else if (mode === "grammar") renderGrammar();
+}
+
+/* ===================================================================
+   KEYBOARD SHORTCUTS
+=================================================================== */
+function clickIf(id) { var el = document.getElementById(id); if (el && !el.disabled) { el.click(); return true; } return false; }
+
+document.addEventListener("keydown", function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var t = e.target || {};
+  var tag = (t.tagName || "").toLowerCase();
+  var typing = tag === "input" || tag === "textarea";
+  var k = e.key;
+  var focusedAppBtn = t.closest && t.closest("#app button");
+
+  if (mode === "learn") {
+    if (typing) return;
+    if (k === " " || k === "Enter") {
+      if (focusedAppBtn) return;            /* let a focused button handle it natively */
+      e.preventDefault();
+      if (clickIf("showEn")) return;
+      if (clickIf("showKo")) return;
+      clickIf("nextBtn");
+      return;
+    }
+    if (k === "ArrowRight") { e.preventDefault(); clickIf("nextBtn"); return; }
+    if (k === "ArrowLeft")  { e.preventDefault(); clickIf("prevBtn"); return; }
+    if (k === "s" || k === "S" || k === "ㄴ") { e.preventDefault(); clickIf("shufBtn"); return; }
+    if (k === "l" || k === "L" || k === "ㅣ") { e.preventDefault(); clickIf("speakBtn"); return; }
+    if (k === "1" || k === "2" || k === "3") {
+      var rr = document.getElementById("rateRow");
+      if (rr && !rr.hidden) {
+        e.preventDefault();
+        var map = { "1": "known", "2": "learning", "3": "unknown" };
+        var b = rr.querySelector('.rate-b[data-r="' + map[k] + '"]');
+        if (b) b.click();
+      }
+      return;
+    }
+    return;
+  }
+
+  if (mode === "mc" || mode === "cloze") {
+    if (typing) return;
+    if (k >= "1" && k <= "4") {
+      var opts = document.querySelectorAll("#opts .opt");
+      var idx = parseInt(k, 10) - 1;
+      if (opts[idx] && !opts[idx].disabled) { e.preventDefault(); opts[idx].click(); }
+      return;
+    }
+    if (k === " " || k === "Enter" || k === "ArrowRight") {
+      if (focusedAppBtn) return;            /* focused next button activates natively */
+      var nb = document.querySelector("#fb .btn");
+      if (nb) { e.preventDefault(); nb.click(); }
+      return;
+    }
+    return;
+  }
+
+  if (mode === "short") {
+    if (typing) return;                     /* Enter in the input only submits (input's own handler) */
+    if (k === "Enter") {
+      if (focusedAppBtn) return;            /* next button activates natively */
+      var done = document.querySelector("#fb .btn");
+      if (done) { e.preventDefault(); done.click(); }
+      return;
+    }
+    return;
+  }
+});
+
+updateProgress();
+render();
+
+</script>
+</body>
+</html>
